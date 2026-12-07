@@ -1,0 +1,70 @@
+GET http://localhost:8091/invoices/search?q=aqa66a0dfed65fc
+HTTP/1.1 200 OK
+Time: 72 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:00:29 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01m998bhqc9421r0j9az1e98ew",
+            "user_id": "01m998ax5xypkyr87k8adv31rd",
+            "invoice_number": "INV-2026000024",
+            "invoice_date": "2026-12-07 22:00:28",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 40,
+            "subtotal": 40,
+            "billing_street": "AQA aqa66a0dfed65fc street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01m998bhqnnra3yfh9abqwcypd",
+                    "invoice_id": "01m998bhqc9421r0j9az1e98ew",
+                    "product_id": "01m998axh2kdx9k1r746a3n6j4",
+                    "unit_price": 20,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01m998axh2kdx9k1r746a3n6j4",
+                        "name": "aqab70406898abc Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01M9989SJWC8XE7G4YKQ0DDZWQ",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 1,
+    "per_page": 15,
+    "to": 1,
+    "total": 1
+}

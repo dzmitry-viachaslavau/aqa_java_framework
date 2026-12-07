@@ -1,0 +1,49 @@
+<div>POST to http://localhost:8091/invoices</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;payment_method&quot;: &quot;credit-card&quot;,
+    &quot;payment_details&quot;: {
+        &quot;expiration_date&quot;: &quot;12/2028&quot;,
+        &quot;cvv&quot;: &quot;123&quot;,
+        &quot;credit_card_number&quot;: &quot;1111-1111-1111-1111&quot;,
+        &quot;card_holder_name&quot;: &quot;John Doe&quot;
+    },
+    &quot;billing_street&quot;: &quot;AQA aqa52ae8646859d street&quot;,
+    &quot;billing_city&quot;: &quot;Mittersill&quot;,
+    &quot;billing_state&quot;: &quot;Vorarlberg&quot;,
+    &quot;billing_country&quot;: &quot;AT&quot;,
+    &quot;billing_postal_code&quot;: &quot;1010&quot;,
+    &quot;cart_id&quot;: &quot;01m998bx1x4bv2r15j5z1cfmdz&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://localhost:8091/invoices&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;payment_method&quot;: &quot;credit-card&quot;,
+    &quot;payment_details&quot;: {
+        &quot;expiration_date&quot;: &quot;12/2028&quot;,
+        &quot;cvv&quot;: &quot;123&quot;,
+        &quot;credit_card_number&quot;: &quot;1111-1111-1111-1111&quot;,
+        &quot;card_holder_name&quot;: &quot;John Doe&quot;
+    },
+    &quot;billing_street&quot;: &quot;AQA aqa52ae8646859d street&quot;,
+    &quot;billing_city&quot;: &quot;Mittersill&quot;,
+    &quot;billing_state&quot;: &quot;Vorarlberg&quot;,
+    &quot;billing_country&quot;: &quot;AT&quot;,
+    &quot;billing_postal_code&quot;: &quot;1010&quot;,
+    &quot;cart_id&quot;: &quot;01m998bx1x4bv2r15j5z1cfmdz&quot;
+}&#39;
+    </div>
+

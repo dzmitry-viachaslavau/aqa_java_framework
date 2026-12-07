@@ -1,0 +1,25 @@
+GET http://localhost:8091/products/search
+HTTP/1.1 200 OK
+Time: 56 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 22:00:55 GMT
+ETag: "5b9bc7235ce5ec229115859c1e170b7f"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        
+    ],
+    "from": null,
+    "last_page": 1,
+    "per_page": 9,
+    "to": null,
+    "total": 0
+}

@@ -1,0 +1,21 @@
+GET http://localhost:8091/postcode-lookup?country=AT&postcode=1010
+HTTP/1.1 200 OK
+Time: 19 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:01:08 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "street": "Marvin-Krenn-Gasse",
+    "house_number": "125",
+    "city": "Mittersill",
+    "state": "Vorarlberg",
+    "country": "AT",
+    "postcode": "1010"
+}
