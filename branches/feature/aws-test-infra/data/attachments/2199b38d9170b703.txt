@@ -1,0 +1,43 @@
+POST http://localhost:8091/products
+HTTP/1.1 201 Created
+Time: 93 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:20:29 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "name": "aqa139028dcb027 Hammer",
+    "description": "Product created by an API test",
+    "price": 40.66,
+    "is_location_offer": false,
+    "is_rental": false,
+    "id": "01m999g6k7a5qf93v2qybf2x5a",
+    "in_stock": null,
+    "is_eco_friendly": false,
+    "product_image": {
+        "id": "01M999CY00SV631X2TW60N2Y4Z",
+        "by_name": "iMattSmart",
+        "by_url": "https://unsplash.com/@imattsmart",
+        "source_name": "Unsplash",
+        "source_url": "https://unsplash.com/photos/jaLaLQdkBOE",
+        "file_name": "hammer01.avif",
+        "title": "Claw Hammer"
+    },
+    "category": {
+        "id": "01M999CXZV1FXCN1FRB6MEXC2Z",
+        "name": "Hammer",
+        "slug": "hammer",
+        "parent_id": "01M999CXZRHZGGS5MP34MHY9WW"
+    },
+    "brand": {
+        "id": "01M999CXQKEVPZS6H89BT9Y3VJ",
+        "name": "ForgeFlex Tools",
+        "slug": "forgeflex-tools"
+    }
+}

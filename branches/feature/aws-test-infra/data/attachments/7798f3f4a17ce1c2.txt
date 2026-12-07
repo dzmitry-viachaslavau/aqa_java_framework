@@ -1,0 +1,21 @@
+POST http://localhost:8091/products/01m999era4sz7vv4ypydkgf34v/specs
+HTTP/1.1 422 Unprocessable Content
+Time: 66 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:19:42 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The spec value field is required.",
+    "errors": {
+        "spec_value": [
+            "The spec value field is required."
+        ]
+    }
+}

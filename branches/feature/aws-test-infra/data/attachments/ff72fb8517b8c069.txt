@@ -1,0 +1,16 @@
+PUT http://localhost:8091/invoices/01m999fwg6v5v3w49ps9d0zgwy/status
+HTTP/1.1 401 Unauthorized
+Time: 50 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:20:19 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Unauthorized"
+}

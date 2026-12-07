@@ -1,0 +1,285 @@
+GET http://localhost:8091/products?page=5
+HTTP/1.1 200 OK
+Time: 33 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 22:20:29 GMT
+ETag: "31ded719589cae004a632e796301833b"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 5,
+    "data": [
+        {
+            "id": "01M999CY1RF5R7HKCGXTPQFMW8",
+            "name": "Washers",
+            "description": "Assorted pack of 150 zinc-plated steel flat washers in popular metric sizes ranging from M4 to M10, covering the most commonly needed sizes for workshop, garage, and job site fastener work. These washers distribute the clamping force of bolts and nuts over a larger surface area, preventing damage to soft materials like wood, plastic, and painted or powder-coated metal surfaces. The smooth, burr-free finish on both faces ensures a flat, stable seating surface that maximizes friction and prevents fastener loosening under vibration. Each washer is stamped from precision-rolled steel strip to consistent thickness tolerances, ensuring predictable bolt stretch and joint behavior across multiple fastening points. The zinc plating provides reliable corrosion protection for indoor use and sheltered outdoor applications. An indispensable consumable for any workshop, garage, or maintenance department handling regular fastener assembly and repair work.",
+            "price": 3.55,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "C",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M999CY00SV631X2TW60N2Y68",
+                "by_name": "Robert Ruggiero",
+                "by_url": "https://unsplash.com/@robert2301",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/a-pile-of-different-colored-washers-sitting-on-top-of-a-table-oY6774he6GQ",
+                "file_name": "fasteners06.avif",
+                "title": "Washers"
+            },
+            "category": {
+                "id": "01M999CXZV1FXCN1FRB6MEXC3E",
+                "name": "Fasteners",
+                "slug": "fasteners"
+            },
+            "brand": {
+                "id": "01M999CXQKEVPZS6H89BT9Y3VJ",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M999CY1SHWCM22YHJ11AT11T",
+            "name": "Drawer Tool Cabinet",
+            "description": "Professional rolling tool cabinet featuring five full-extension ball-bearing drawer slides rated for smooth, quiet, jam-free operation even when loaded to their 25kg per-drawer capacity. Constructed entirely from cold-rolled 18-gauge steel with a durable powder-coated finish that resists scratches, workshop chemicals, solvent splashes, and surface rust. Each drawer includes textured anti-slip liners to keep tools organized and prevent them from sliding around during transport between work areas. A central keyed cylinder lock simultaneously secures all five drawers, protecting your valuable tool investment from unauthorized access on shared job sites. The 680x460x1000mm cabinet rolls on four swivel casters with brakes, allowing easy repositioning around any workshop or garage floor. With a combined 200kg load capacity and a solid steel worktop surface, this cabinet serves as both mobile storage and an auxiliary work surface.",
+            "price": 89.55,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M999CY00SV631X2TW60N2Y6A",
+                "by_name": "Tekton",
+                "by_url": "https://unsplash.com/@tekton_tools",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/black-and-gray-metal-tool-LtphNTXHQAc",
+                "file_name": "toolcabinet02.avif",
+                "title": "Drawer Tool Cabinet"
+            },
+            "category": {
+                "id": "01M999CXZV1FXCN1FRB6MEXC3B",
+                "name": "Storage Solutions",
+                "slug": "storage solutions"
+            },
+            "brand": {
+                "id": "01M999CXQKEVPZS6H89BT9Y3VK",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01M999CY1VW1QZT7R4JZ1M3CSC",
+            "name": "Tool Cabinet",
+            "description": "Versatile wall-mounted or freestanding tool cabinet built from heavy-gauge welded steel with three spacious drawers and an upper compartment for organized, secure tool storage. The textured powder-coated exterior resists workshop chemicals, oil stains, and everyday bumps and scrapes, maintaining a professional appearance through years of hard use. A keyed cylinder lock secures the entire cabinet, keeping expensive hand tools and precision instruments safe from unauthorized access in shared workshops. Adjustable drawer dividers allow you to customize compartment sizes for different tool collections, from small precision instruments to bulky power tool accessories. Pre-drilled mounting holes on the back panel allow quick, secure wall attachment using standard lag screws or wall anchors. A compact 600x400x800mm footprint makes this cabinet ideal for smaller workshops, garage walls, service vans, and mobile repair stations.",
+            "price": 86.71,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M999CY00SV631X2TW60N2Y6B",
+                "by_name": "Georg Eiermann",
+                "by_url": "https://unsplash.com/@georgeiermann",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/a-group-of-wooden-objects-uXWbowHdJqk",
+                "file_name": "toolcabinet01.avif",
+                "title": "Tool Cabinet"
+            },
+            "category": {
+                "id": "01M999CXZV1FXCN1FRB6MEXC3B",
+                "name": "Storage Solutions",
+                "slug": "storage solutions"
+            },
+            "brand": {
+                "id": "01M999CXQKEVPZS6H89BT9Y3VJ",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M999CY1W0BYAHGW6Z0CPRV8E",
+            "name": "Workbench with Drawers",
+            "description": "Heavy-duty workbench combining a solid hardwood laminate top with an integrated steel frame that supports working loads up to 500kg for the toughest assembly, fabrication, and repair tasks. Four full-extension lockable drawers on ball-bearing slides provide convenient storage for hand tools, fasteners, measuring instruments, and project components within easy arms reach. The 1500x600mm work surface offers generous space for clamping, assembly, soldering, and detailed work, while the hardwood top resists dents, scratches, and chemical spills better than particleboard alternatives. A lower shelf provides additional storage for power tools, parts bins, and heavy equipment. Adjustable leveling feet compensate for uneven workshop floors, ensuring a perfectly stable, wobble-free work platform. The ideal centerpiece for professional workshops, maker spaces, and serious home garages where a reliable work surface is essential.",
+            "price": 178.2,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M999CY00SV631X2TW60N2Y6C",
+                "by_name": "Matteo Minoglio",
+                "by_url": "https://unsplash.com/@ilmino",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/opened-brown-wooden-drawers-m8-NX7WxbpM",
+                "file_name": "workbench02.avif",
+                "title": "Workbench with Drawers"
+            },
+            "category": {
+                "id": "01M999CXZV1FXCN1FRB6MEXC3C",
+                "name": "Workbench",
+                "slug": "workbench"
+            },
+            "brand": {
+                "id": "01M999CXQKEVPZS6H89BT9Y3VJ",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M999CY1XMXBDE92NZA6HPE8H",
+            "name": "Wooden Workbench",
+            "description": "Traditional solid European beech wood workbench built with time-tested mortise-and-tenon joinery and hardwood dowel pins for exceptional rigidity and a working lifetime measured in decades rather than years. The 1400x500mm work surface is planed smooth, sanded to a fine finish, and treated with penetrating linseed oil to resist moisture, glue, and common workshop stains without building up a slippery film. A built-in tool well running the full length of the back edge keeps chisels, pencils, marking gauges, and small parts from rolling off the work surface during use. The substantial underframe includes a full-width lower shelf for storing planes, saws, and workshop accessories within easy reach. Rated for a 300kg distributed load capacity, this bench handles heavy timber, metalwork clamping, and power tool operations without flexing. The timeless design and natural beauty of solid beech make this workbench both a serious working tool and the proud centerpiece of any craft workshop.",
+            "price": 172.52,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M999CY00SV631X2TW60N2Y6D",
+                "by_name": "Brett Garwood",
+                "by_url": "https://unsplash.com/@brettgarwood",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/brown-wooden-stick-on-brown-wooden-table-asZVvgMGshc",
+                "file_name": "workbench01.avif",
+                "title": "Wooden Workbench"
+            },
+            "category": {
+                "id": "01M999CXZV1FXCN1FRB6MEXC3C",
+                "name": "Workbench",
+                "slug": "workbench"
+            },
+            "brand": {
+                "id": "01M999CXQKEVPZS6H89BT9Y3VK",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01M999CY1Z9WGG97CC6J11S749",
+            "name": "Leather toolbelt",
+            "description": "Professional-grade tool belt handcrafted from full-grain saddle leather that develops a rich, distinctive patina with use while actually growing stronger and more supple over time. Eleven pockets, loops, and holders are specifically sized and positioned for quick access to hammers, tape measures, pliers, screwdrivers, nail sets, pencils, and assorted fasteners without looking down. The adjustable waist strap fits waist sizes from 32 to 44 inches comfortably over heavy work clothing and distributes weight evenly across the hips to minimize lower back strain during long working days. Double-stitched seams with heavy waxed nylon thread and copper-riveted stress points ensure this belt endures years of daily professional use on construction sites, rooftops, and renovation projects. The leather is vegetable-tanned without harsh chemicals, making it both environmentally responsible and pleasantly aromatic. An heirloom-quality working tool that many tradespeople pass down through generations of continued daily service.",
+            "price": 61.16,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M999CY00SV631X2TW60N2Y6E",
+                "by_name": "jesse orrico",
+                "by_url": "https://unsplash.com/@jessedo81",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/brown-handled-hammer-and-with-tool-belt-L94dWXNKwrY",
+                "file_name": "toolbelt01.avif",
+                "title": "Leather toolbelt"
+            },
+            "category": {
+                "id": "01M999CXZV1FXCN1FRB6MEXC3A",
+                "name": "Tool Belts",
+                "slug": "tool-belts"
+            },
+            "brand": {
+                "id": "01M999CXQKEVPZS6H89BT9Y3VJ",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M999CY21NSKQKKJS5S04720K",
+            "name": "Sheet Sander",
+            "description": "Electric sheet sander delivering 12,000 orbits per minute for fast, controlled surface finishing on wood, painted surfaces, metal, and composite materials. The 240W motor provides consistent sanding power from rough 60-grit material removal through to ultra-fine 240-grit finishing, all using standard 112x102mm sanding sheets that are widely available and economical. An integrated dust collection port connects directly to a shop vacuum for a virtually dust-free work environment, or the included cloth dust bag captures fine particles when vacuum extraction is not available. The paper clamping system accepts both pre-punched and plain sanding sheets, giving you maximum flexibility in abrasive selection. At just 1.8kg, this sander is light enough for extended one-handed use on vertical surfaces, overhead work, and detailed finishing tasks. Low vibration levels and an ergonomic palm-grip design reduce hand fatigue, making this tool a pleasure to use for beginners and professionals alike.",
+            "price": 58.48,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "E",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M999CY00SV631X2TW60N2Y5C",
+                "by_name": "subvertivo _lab",
+                "by_url": "https://unsplash.com/@subvertivo_lab",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/G6yracEEm8A",
+                "file_name": "sander01.avif",
+                "title": "Sheet sander"
+            },
+            "category": {
+                "id": "01M999CXZV1FXCN1FRB6MEXC37",
+                "name": "Sander",
+                "slug": "sander"
+            },
+            "brand": {
+                "id": "01M999CXQKEVPZS6H89BT9Y3VJ",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M999CY220G4JRJG8P2GVDX1G",
+            "name": "Belt Sander",
+            "description": "Powerful 800W belt sander engineered for aggressive material removal on large flat surfaces including tabletops, doors, hardwood flooring, and timber decking. The 76x533mm sanding belt travels at an impressive 380 meters per minute, enabling rapid stock removal, paint stripping, and surface leveling in a fraction of the time required by orbital sanders. A precision front roller nose allows flush sanding against walls, inside corners, and perpendicular surfaces for complete coverage without leaving unsanded edges. The quick-release belt change mechanism allows swapping abrasive grits in seconds without tools, keeping workflow interruptions to a minimum. A secondary handle on the front provides two-handed control and even pressure distribution across the full width of the belt. The dust extraction bag and auxiliary vacuum port work together to capture the large volume of fine particles generated during aggressive sanding operations.",
+            "price": 73.59,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "E",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M999CY00SV631X2TW60N2Y5D",
+                "by_name": "Luther.M.E. Bottrill",
+                "by_url": "https://unsplash.com/@luthermeb",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/7kHN1-9dD_4",
+                "file_name": "sander02.avif",
+                "title": "Belt sander"
+            },
+            "category": {
+                "id": "01M999CXZV1FXCN1FRB6MEXC37",
+                "name": "Sander",
+                "slug": "sander"
+            },
+            "brand": {
+                "id": "01M999CXQKEVPZS6H89BT9Y3VK",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01M999CY23MZVQT7CBYFWGSCDW",
+            "name": "Circular Saw",
+            "description": "Portable circular saw powered by a robust 1400W motor that drives a 190mm carbide-tipped blade at 5,500 RPM for clean, fast, straight cuts through solid timber, plywood, MDF, and sheet materials up to 67mm thick. The precision-machined aluminum base plate provides a flat, stable reference surface and adjusts smoothly for bevel cuts from 0 to 45 degrees with a positive detent at the most commonly used angles. An integrated dust blower directs a stream of air ahead of the blade to keep the pencil line visible under the constant shower of sawdust generated during cutting. The spindle lock allows quick, safe blade changes with a single wrench, while the electric brake stops the blade within seconds of releasing the trigger for added safety between cuts. An ergonomic soft-grip main handle and auxiliary front handle provide confident two-handed control for both plunge cuts and guided rip cuts. Essential for framing carpenters, renovation contractors, and DIY builders who need a portable, powerful saw for on-site timber work.",
+            "price": 80.19,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M999CY00SV631X2TW60N2Y5E",
+                "by_name": "Luther.M.E. Bottrill",
+                "by_url": "https://unsplash.com/@luthermeb",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/EgIT3YHBo9E",
+                "file_name": "saw02.avif",
+                "title": "Saw"
+            },
+            "category": {
+                "id": "01M999CXZV1FXCN1FRB6MEXC38",
+                "name": "Saw",
+                "slug": "saw"
+            },
+            "brand": {
+                "id": "01M999CXQKEVPZS6H89BT9Y3VJ",
+                "name": "ForgeFlex Tools"
+            }
+        }
+    ],
+    "from": 37,
+    "last_page": 6,
+    "per_page": 9,
+    "to": 45,
+    "total": 54
+}
