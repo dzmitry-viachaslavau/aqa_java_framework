@@ -36,3 +36,24 @@ variable "alert_email" {
   type        = string
   default     = ""
 }
+
+variable "runner_zip" {
+  description = "Path to the test-runner Lambda package (mvn package -Plambda -DskipTests)"
+  type        = string
+  default     = "../../target/aqa-tests-lambda.zip"
+}
+
+variable "api_url" {
+  description = "Toolshop API the runner tests: the stand on the CI runner for LocalStack, the public site in AWS"
+  type        = string
+  default     = "https://api.practicesoftwaretesting.com"
+}
+
+# Accounts of the stand (CUSTOMER_EMAIL, CUSTOMER_PASSWORD, ADMIN_EMAIL, ADMIN_PASSWORD) as Lambda variables.
+# Good enough for the demo accounts of Toolshop; real secrets would go to Secrets Manager.
+variable "test_env" {
+  description = "Extra environment variables of the test runner (accounts of the stand)"
+  type        = map(string)
+  default     = {}
+  sensitive   = true
+}

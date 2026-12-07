@@ -3,7 +3,7 @@ name: AWS infra
 on:
   pull_request:
     branches: [main]
-    paths: ["infra/**", "aws-lambda/**", ".github/workflows/aws.yml"]
+    paths: ["infra/**", "aws-lambda/**", "src/lambda/**", "pom.xml", ".github/workflows/aws.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,13 +17,14 @@ jobs:
   localstack:
     name: Terraform + pipeline in LocalStack
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       AWS_ACCESS_KEY_ID: test # LocalStack accepts any keys
       AWS_SECRET_ACCESS_KEY: test
       AWS_DEFAULT_REGION: eu-central-1
       AWS_ENDPOINT_URL: http://localhost:4566 # aws CLI and tflocal send requests here
       RUN_ID: ci-${{ github.run_id }}-${{ github.run_attempt }}
+      SPRINT: sprint5 # images of the Toolshop stand
     steps:
       - uses: actions/checkout@v7
 
@@ -32,11 +33,30 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-          cache-dependency-path: aws-lambda/pom.xml
+          cache-dependency-path: |
+            pom.xml
+            aws-lambda/pom.xml
 
       # unit tests of the parser run here too, before anything is deployed
       - name: Build results-parser Lambda
         run: mvn -B -ntp -f aws-lambda/pom.xml package
+
+      # the API tests of the framework as a Lambda package (target/aqa-tests-lambda.zip)
+      - name: Build test-runner Lambda
+        run: mvn -B -ntp package -Plambda -DskipTests
+
+      - name: Write .env (accounts of the stand)
+        env:
+          DOTENV: ${{ secrets.DOTENV_FILE }}
+        run: |
+          if [ -z "$DOTENV" ]; then
+            echo "::error::Secret DOTENV_FILE is not set: it must hold the .env of the local stand"
+            exit 1
+          fi
+          printf '%s\n' "$DOTENV" > .env
+
+      # the runner Lambda tests this stand; it runs on the runner's Docker, next to LocalStack
+      - uses: ./.github/actions/toolshop-stand
 
       - uses: hashicorp/setup-terraform@v3
         with:
@@ -66,9 +86,14 @@ jobs:
       - name: Terraform apply
         working-directory: infra/terraform
         run: |
+          # Lambda containers of LocalStack sit on the default bridge: the stand is on its gateway (the host)
+          gateway=$(docker network inspect bridge -f '{{(index .IPAM.Config 0).Gateway}}')
+          # accounts of the stand from .env (KEY=value lines), as a JSON map for var.test_env
+          export TF_VAR_test_env=$(grep -E '^(CUSTOMER|ADMIN)_(EMAIL|PASSWORD)=' ../../.env | tr -d '\r' \
+            | jq -R -n '[inputs | capture("^(?<key>[^=]+)=(?<value>.*)$")] | from_entries')
           tflocal init -input=false
           tflocal validate
-          tflocal apply -auto-approve -input=false -var lambda_architecture=x86_64
+          tflocal apply -auto-approve -input=false -var lambda_architecture=x86_64 -var "api_url=http://$gateway:8091"
 
       # the whole chain: results + run.json in S3 -> SQS -> parser Lambda -> summary.json + CloudWatch metrics
       - name: Pipeline smoke
@@ -93,6 +118,34 @@ jobs:
           aws cloudwatch list-metrics --namespace AQA/TestRuns --metric-name PassRate \
             --query 'Metrics[].Dimensions[].Value' --output text | grep -qw api
 
+      # the whole run as in AWS: the state machine runs the smoke API tests in the runner Lambda against the
+      # stand, writes the run.json marker, and the parser turns the results into summary.json
+      - name: Step Functions test run
+        working-directory: infra/terraform
+        run: |
+          bucket=$(terraform output -raw results_bucket)
+          run="$RUN_ID-sfn"
+          input=$(jq -nc --arg run "$run" '{runId: $run, suites: [{suite: "smoke", tags: "smoke & !db"}]}')
+          arn=$(aws stepfunctions start-execution --state-machine-arn "$(terraform output -raw test_run_state_machine)" \
+            --name "$run" --input "$input" --query executionArn --output text)
+
+          # the first call pulls the Lambda image and starts the JVM, so the wait is long
+          for i in $(seq 1 100); do
+            status=$(aws stepfunctions describe-execution --execution-arn "$arn" --query status --output text)
+            [ "$status" != RUNNING ] && break
+            sleep 6
+          done
+          aws stepfunctions describe-execution --execution-arn "$arn" --query '{status: status, output: output, error: error, cause: cause}'
+          test "$status" = SUCCEEDED
+
+          for i in $(seq 1 40); do
+            aws s3 cp "s3://$bucket/runs/$run/summary.json" /tmp/summary.json 2>/dev/null && break
+            sleep 3
+          done
+          aws s3 cp "s3://$bucket/runs/$run/run.json" - && echo
+          cat /tmp/summary.json
+          jq -e '.suite == "api" and .total > 0 and .failed == 0 and .broken == 0' /tmp/summary.json
+
       - name: DLQ is empty
         working-directory: infra/terraform
         run: |
@@ -104,4 +157,6 @@ jobs:
         if: failure()
         run: |
           aws logs tail /aws/lambda/aqa-results-parser --since 30m || true
+          aws logs tail /aws/lambda/aqa-test-runner --since 30m | tail -300 || true
+          aws stepfunctions list-executions --state-machine-arn "$(terraform -chdir=infra/terraform output -raw test_run_state_machine)" || true
           docker logs localstack 2>&1 | tail -200

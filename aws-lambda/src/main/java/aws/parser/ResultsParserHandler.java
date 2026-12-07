@@ -93,7 +93,7 @@ public class ResultsParserHandler implements RequestHandler<SQSEvent, SQSBatchRe
                 results.add(readJson(bucket, object.key()));
             }
         }
-        return AllureResults.summarize(S3Events.runId(markerKey), marker.path("suite").asText("all"), results);
+        return AllureResults.summarize(S3Events.runId(markerKey), S3Events.suite(marker), results);
     }
 
     private void publish(RunSummary summary) {
