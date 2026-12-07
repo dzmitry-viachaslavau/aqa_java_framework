@@ -1,0 +1,16 @@
+GET http://localhost:8091/invoices/INV-2026000024/download-pdf-status
+HTTP/1.1 200 OK
+Time: 56 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 19:59:18 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "status": "INITIATED"
+}

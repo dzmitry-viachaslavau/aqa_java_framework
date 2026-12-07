@@ -1,0 +1,25 @@
+GET http://localhost:8091/categories/search?q=ham
+HTTP/1.1 200 OK
+Time: 31 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 19:59:13 GMT
+ETag: "1468f0f5d411991c187202a950e50e41"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01M991B3C31NETRAR9XXVAZ1J0",
+        "name": "Hammer",
+        "slug": "hammer",
+        "parent_id": "01M991B3C07W8TBGV7PEJPFV01",
+        "sub_categories": [
+            
+        ]
+    }
+]
