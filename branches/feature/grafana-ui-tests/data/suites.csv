@@ -1,0 +1,82 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"1. A new customer buys a product through the API (precondition).
+2. Log in as the customer and open 'My invoices' from the user menu.
+3. Verify the row of the invoice: its number, the billing street, the date and the total.
+","28012","[UI]. Toolshop. Invoice list: a placed order is listed with its address, date and total","","2026-12-07","passed","2026-12-07","","ui.InvoiceListTest","ui.InvoiceListTest","placedOrderIsListedInMyInvoicesTest"
+"1. Open the Login page.
+2. Log in as the customer test account (credentials come from Config: -D, env or .env).
+3. Verify the user lands on the 'My account' page: heading text and '/account' URL.
+4. Open the user menu and sign out.
+5. Verify the user is redirected to the Login page and the header shows 'Sign in' again.
+","5675","[UI]. Toolshop. Session lifecycle: Login -> Logout","","2026-12-07","passed","2026-12-07","","ui.LoginTest","ui.LoginTest","customerCanLoginAndLogoutTest"
+"1. Prepare an empty .txt file and a valid contact form with a name, an email, a random
+   subject and a random message (precondition).
+2. Without logging in, open the 'Contact' page from the header.
+3. Fill in the name, the email, the subject and the message, attach the empty file and send
+   the form.
+4. Verify the page shows the confirmation message.
+","5256","[UI]. Toolshop. Contact: an anonymous user sends a message with an empty attachment","","2026-12-07","passed","2026-12-07","","ui.ContactTest","ui.ContactTest","userSendsMessageWithEmptyAttachmentTest"
+"1. Open the Login page.
+2. Submit the given email and password (see the test data table).
+3. Verify the expected validation message under each invalid field, and no message
+   under a valid one.
+4. Verify the user stays on the Login page ('/auth/login').
+","1730","[UI]. Toolshop. Login: invalid form input shows field validation messages Malformed email","","2026-12-07","passed","2026-12-07","","ui.LoginTest","ui.LoginTest","invalidFormInputShowsValidationMessagesTest"
+"1. Open the Login page.
+2. Submit the given email and password (see the test data table).
+3. Verify the expected validation message under each invalid field, and no message
+   under a valid one.
+4. Verify the user stays on the Login page ('/auth/login').
+","1789","[UI]. Toolshop. Login: invalid form input shows field validation messages Both fields empty","","2026-12-07","passed","2026-12-07","","ui.LoginTest","ui.LoginTest","invalidFormInputShowsValidationMessagesTest"
+"1. Open the Login page.
+2. Submit the given email and password (see the test data table).
+3. Verify the expected validation message under each invalid field, and no message
+   under a valid one.
+4. Verify the user stays on the Login page ('/auth/login').
+","4414","[UI]. Toolshop. Login: invalid form input shows field validation messages Empty email","","2026-12-07","passed","2026-12-07","","ui.LoginTest","ui.LoginTest","invalidFormInputShowsValidationMessagesTest"
+"1. A new customer buys a product through the API (precondition).
+2. Log in as the customer, open 'My invoices' and open the details of the invoice.
+3. Verify everything the page shows in one comparison: the number, the date, the total,
+   the billing address, the payment method and the product line (name, quantity, unit
+   price and line total).
+","8765","[UI]. Toolshop. Invoice details: the page shows the data of the placed order","","2026-12-07","passed","2026-12-07","","ui.InvoiceDetailsTest","ui.InvoiceDetailsTest","invoiceDetailsShowTheDataOfTheOrderTest"
+"1. Prepare an empty .txt file and a valid contact form with a random subject and message
+   (precondition). The form has no name and email fields for a logged-in user.
+2. Log in as the customer and open the 'Contact' page from the header.
+3. Select the subject, fill in the message, attach the empty file and send the form.
+4. Verify the page shows the confirmation message.
+","31703","[UI]. Toolshop. Contact: a logged-in user sends a message with an empty attachment","","2026-12-07","passed","2026-12-07","","ui.ContactTest","ui.ContactTest","loggedInUserSendsMessageWithEmptyAttachmentTest"
+"1. Open the Login page.
+2. Submit the given email and password (see the test data table).
+3. Verify the error 'Invalid email or password' is shown.
+4. Verify the user stays on the Login page ('/auth/login').
+5. Verify no session was created: the header still shows 'Sign in'.
+","25273","[UI]. Toolshop. Login: wrong credentials are rejected Wrong password for an existing account","","2026-12-07","passed","2026-12-07","","ui.LoginTest","ui.LoginTest","wrongCredentialsAreRejectedTest"
+"1. Open the Login page.
+2. Submit the given email and password (see the test data table).
+3. Verify the error 'Invalid email or password' is shown.
+4. Verify the user stays on the Login page ('/auth/login').
+5. Verify no session was created: the header still shows 'Sign in'.
+","8819","[UI]. Toolshop. Login: wrong credentials are rejected Unknown email","","2026-12-07","passed","2026-12-07","","ui.LoginTest","ui.LoginTest","wrongCredentialsAreRejectedTest"
+"1. Prepare a non-empty .txt file.
+2. Without logging in, open the 'Contact' page from the header.
+3. Attach the file, leave all other fields empty and click 'Send'.
+4. Verify each field shows its error: 'First name is required', 'Last name is required',
+   'Email is required', 'Subject is required', 'Message is required' and, for the
+   attachment, 'File should be empty.'.
+","5321","[UI]. Toolshop. Contact: an anonymous user sees validation errors when sending an empty form with a non-empty attachment","","2026-12-07","passed","2026-12-07","","ui.ContactTest","ui.ContactTest","attemptToSendMessageWithoutRequiredFieldsTest"
+"1. Register a customer and create a product in stock through the API (preconditions).
+2. Log in as the customer, find the product by its name and open it.
+3. Verify the price on the product page, add 5 units to the cart and open the cart.
+4. Verify the quantity, the unit price and the line price in the cart.
+5. Go through the checkout: sign-in, billing address, cash on delivery, confirm.
+6. Verify the confirmation message with the invoice number.
+7. Find the invoice by its number through the API and verify the address entered, the
+   payment method and the total.
+","23448","[UI]. Toolshop. Purchase: a customer buys a product and the order is placed","","2026-12-07","passed","2026-12-07","","ui.PurchaseProductTest","ui.PurchaseProductTest","customerCanPurchaseProductTest"
+"1. Open the Login page.
+2. Submit the given email and password (see the test data table).
+3. Verify the expected validation message under each invalid field, and no message
+   under a valid one.
+4. Verify the user stays on the Login page ('/auth/login').
+","1878","[UI]. Toolshop. Login: invalid form input shows field validation messages Empty password","","2026-12-07","passed","2026-12-07","","ui.LoginTest","ui.LoginTest","invalidFormInputShowsValidationMessagesTest"
