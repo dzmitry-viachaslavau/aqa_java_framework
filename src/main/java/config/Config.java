@@ -302,6 +302,18 @@ public final class Config {
   }
 
   /**
+   * InfluxDB bucket for load test results (Gatling statistics), separate from {@link #influxBucket()}
+   * so that the performance dashboard has its own retention and token.
+   *
+   * <p>Property {@code influxPerfBucket}, env {@code INFLUX_PERF_BUCKET}, default {@code perf}.
+   *
+   * @return bucket name
+   */
+  public static String influxPerfBucket() {
+    return get("influxPerfBucket", "INFLUX_PERF_BUCKET", "perf");
+  }
+
+  /**
    * JDBC URL of the Toolshop database, used by {@code db.DbClient}.
    *
    * <p>Property {@code dbUrl}, env {@code DB_URL}, default

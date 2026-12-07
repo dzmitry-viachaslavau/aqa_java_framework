@@ -326,6 +326,11 @@ jobs:
           report=$(ls -d target/gatling/*/ 2>/dev/null | head -1) || true
           if [ -n "$report" ]; then cp -r "$report" target/gatling-report; fi
           exit $status
+      # statistics of the report -> InfluxDB bucket perf -> Grafana "Performance"; also after a failed
+      # assertion (that is when the numbers matter most). Never fails the job: no secret = nothing sent
+      - name: Publish Gatling stats to InfluxDB
+        if: always() && env.INFLUX_URL != ''
+        run: mvn $MAVEN_CLI_OPTS -Pperf exec:java -Dgatling.simulationClass=perf.CheckoutSimulation -Dprofile=smoke
       - name: Stand logs
         if: failure()
         working-directory: /tmp/toolshop
