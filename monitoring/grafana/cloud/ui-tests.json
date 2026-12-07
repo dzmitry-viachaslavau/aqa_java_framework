@@ -1,0 +1,1487 @@
+{
+  "uid": "aqa-ui-tests",
+  "title": "UI tests",
+  "tags": [
+    "aqa",
+    "ui",
+    "selenium"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "refresh": "",
+  "editable": true,
+  "graphTooltip": 1,
+  "templating": {
+    "list": [
+      {
+        "name": "branch",
+        "label": "Branch",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "cg6kuhge51ibkf"
+        },
+        "query": "SELECT DISTINCT branch FROM ui_action WHERE $__timeFilter(time) ORDER BY branch",
+        "definition": "SELECT DISTINCT branch FROM ui_action WHERE $__timeFilter(time) ORDER BY branch",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "name": "job",
+        "label": "Job",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "cg6kuhge51ibkf"
+        },
+        "query": "SELECT DISTINCT job FROM ui_action WHERE $__timeFilter(time) ORDER BY job",
+        "definition": "SELECT DISTINCT job FROM ui_action WHERE $__timeFilter(time) ORDER BY job",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "name": "page",
+        "label": "Page Object",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "cg6kuhge51ibkf"
+        },
+        "query": "SELECT DISTINCT page FROM ui_action WHERE $__timeFilter(time) ORDER BY page",
+        "definition": "SELECT DISTINCT page FROM ui_action WHERE $__timeFilter(time) ORDER BY page",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "name": "baseline_runs",
+        "label": "Baseline runs",
+        "type": "custom",
+        "query": "5,10,20",
+        "current": {
+          "text": "10",
+          "value": "10"
+        },
+        "options": [
+          {
+            "text": "5",
+            "value": "5",
+            "selected": false
+          },
+          {
+            "text": "10",
+            "value": "10",
+            "selected": true
+          },
+          {
+            "text": "20",
+            "value": "20",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Last run",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "UI tests",
+      "description": "UI tests of the newest run of the chosen branches and jobs (first attempts).",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS tests FROM test_result WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND suite = 'ui' AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1) AND attempt = '1'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Pass rate (1st try)",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT 100.0 * SUM(CASE WHEN status = 'passed' THEN 1 ELSE 0 END) / COUNT(*) AS \"pass rate\"\nFROM test_result WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND suite = 'ui' AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1) AND attempt = '1' AND status IN ('passed', 'failed')"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 90
+              },
+              {
+                "color": "green",
+                "value": 100
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Flaky",
+      "description": "Tests that failed and then passed on a rerun in this run.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS flaky FROM (\n  SELECT class, test FROM test_result WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND suite = 'ui' AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1) AND status IN ('passed', 'failed')\n  GROUP BY class, test\n  HAVING SUM(CASE WHEN status = 'passed' THEN 1 ELSE 0 END) > 0 AND SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) > 0) f"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Action p95",
+      "description": "p95 of single WebDriver actions: get, click, sendKeys, clear, submit.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT approx_percentile_cont(duration_ms, 0.95) AS \"p95\" FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND page IN (${page:singlequote}) AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 500
+              },
+              {
+                "color": "red",
+                "value": 1000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Page load p95",
+      "description": "Navigation Timing loadEventEnd of the pages opened with driver.get.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT approx_percentile_cont(load_ms, 0.95) AS \"p95\" FROM ui_page_load WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 2000
+              },
+              {
+                "color": "red",
+                "value": 4000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Browser start p95",
+      "description": "How long DriverFactory.create took per test.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT approx_percentile_cont(start_ms, 0.95) AS \"p95\" FROM ui_session WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 3000
+              },
+              {
+                "color": "red",
+                "value": 6000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 8,
+      "type": "row",
+      "title": "Last run vs baseline",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Page Object methods vs baseline",
+      "description": "One line per Page Object method (found on the call stack of each WebDriver action); total = time of all its actions in the run. Baseline = median of the p95 in the last ${baseline_runs} main runs before the run on screen (30 days). trend: slower = p95 > 25 % AND > 20 ms above the baseline, watch = > 10 % AND > 10 ms, faster = 25 % and 20 ms below, new = no baseline yet. Both limits are needed: a step of a few ms jumps by % on noise.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (\n  SELECT page, method, COUNT(*) AS n, SUM(duration_ms) AS total, approx_percentile_cont(duration_ms, 0.5) AS p50, approx_percentile_cont(duration_ms, 0.95) AS p95, MAX(duration_ms) AS mx,\n    SUM(CASE WHEN outcome = 'error' THEN 1 ELSE 0 END) AS errors\n  FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND page IN (${page:singlequote}) AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1) GROUP BY page, method\n), per_run AS (\n  SELECT a.run_id, a.page, a.method, approx_percentile_cont(a.duration_ms, 0.95) AS p95\n  FROM ui_action a JOIN (SELECT run_id, MAX(time) AS t FROM ui_action\n  WHERE branch = 'main' AND job IN (${job:singlequote}) AND time >= now() - INTERVAL '30 days'\n    AND time < (SELECT MIN(time) FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1))\n  GROUP BY run_id ORDER BY t DESC LIMIT ${baseline_runs}) b ON a.run_id = b.run_id\n  WHERE a.branch = 'main' AND a.time >= now() - INTERVAL '30 days'\n  GROUP BY a.run_id, a.page, a.method\n), b AS (\n  SELECT page, method, median(p95) AS p95, COUNT(*) AS runs FROM per_run GROUP BY page, method\n), d AS (\n  SELECT c.*, b.p95 AS base, b.runs, c.p95 - b.p95 AS delta_ms,\n    CASE WHEN b.p95 > 0 THEN 100.0 * (c.p95 - b.p95) / b.p95 END AS delta_pct\n  FROM cur c LEFT JOIN b ON c.page = b.page AND c.method = b.method\n)\nSELECT page, method, n AS \"actions\", total AS \"total\", p50 AS \"p50\", p95 AS \"p95\", mx AS \"max\", base AS \"p95 baseline\",\n  delta_ms AS \"delta ms\", delta_pct AS \"delta %\", CASE WHEN base IS NULL THEN 'new' WHEN delta_pct > 25 AND delta_ms > 20 THEN 'slower' WHEN delta_pct > 10 AND delta_ms > 10 THEN 'watch'\n       WHEN delta_pct < -25 AND delta_ms < -20 THEN 'faster' ELSE 'ok' END AS \"trend\", errors AS \"errors\", runs AS \"baseline runs\"\nFROM d ORDER BY CASE WHEN base IS NULL THEN 1 WHEN delta_pct > 25 AND delta_ms > 20 THEN 0 WHEN delta_pct > 10 AND delta_ms > 10 THEN 1 ELSE 2 END, total DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(total|p50|p95|max|p95 baseline|delta ms)$"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "delta %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "trend"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "slower": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "watch": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "ok": {
+                        "color": "green",
+                        "index": 2
+                      },
+                      "faster": {
+                        "color": "blue",
+                        "index": 3
+                      },
+                      "new": {
+                        "color": "text",
+                        "index": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "errors"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Page loads vs baseline",
+      "description": "Pages opened with driver.get, url = path template. TTFB, first contentful paint, DOMContentLoaded and load from Navigation Timing. Angular renders the content after load, so FCP and the steps table say more about what the user waits for. Baseline = median of the load p95 in the last ${baseline_runs} main runs before the run on screen (30 days). trend: slower = p95 > 25 % AND > 20 ms above the baseline, watch = > 10 % AND > 10 ms, faster = 25 % and 20 ms below, new = no baseline yet. Both limits are needed: a step of a few ms jumps by % on noise.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (\n  SELECT url, COUNT(*) AS n, approx_percentile_cont(ttfb_ms, 0.95) AS ttfb, approx_percentile_cont(dom_ready_ms, 0.95) AS dom, approx_percentile_cont(fcp_ms, 0.95) AS fcp,\n    approx_percentile_cont(load_ms, 0.95) AS p95, AVG(transfer_kb) AS kb\n  FROM ui_page_load WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1) GROUP BY url\n), per_run AS (\n  SELECT l.run_id, l.url, approx_percentile_cont(l.load_ms, 0.95) AS p95\n  FROM ui_page_load l JOIN (SELECT run_id, MAX(time) AS t FROM ui_action\n  WHERE branch = 'main' AND job IN (${job:singlequote}) AND time >= now() - INTERVAL '30 days'\n    AND time < (SELECT MIN(time) FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1))\n  GROUP BY run_id ORDER BY t DESC LIMIT ${baseline_runs}) b ON l.run_id = b.run_id\n  WHERE l.branch = 'main' AND l.time >= now() - INTERVAL '30 days'\n  GROUP BY l.run_id, l.url\n), b AS (\n  SELECT url, median(p95) AS p95, COUNT(*) AS runs FROM per_run GROUP BY url\n), d AS (\n  SELECT c.*, b.p95 AS base, b.runs, c.p95 - b.p95 AS delta_ms,\n    CASE WHEN b.p95 > 0 THEN 100.0 * (c.p95 - b.p95) / b.p95 END AS delta_pct\n  FROM cur c LEFT JOIN b ON c.url = b.url\n)\nSELECT url, n AS \"loads\", ttfb AS \"TTFB p95\", fcp AS \"FCP p95\", dom AS \"DOM ready p95\", p95 AS \"load p95\",\n  base AS \"load baseline\", delta_ms AS \"delta ms\", delta_pct AS \"delta %\", CASE WHEN base IS NULL THEN 'new' WHEN delta_pct > 25 AND delta_ms > 20 THEN 'slower' WHEN delta_pct > 10 AND delta_ms > 10 THEN 'watch'\n       WHEN delta_pct < -25 AND delta_ms < -20 THEN 'faster' ELSE 'ok' END AS \"trend\", kb AS \"KB\", runs AS \"baseline runs\"\nFROM d ORDER BY CASE WHEN base IS NULL THEN 1 WHEN delta_pct > 25 AND delta_ms > 20 THEN 0 WHEN delta_pct > 10 AND delta_ms > 10 THEN 1 ELSE 2 END, p95 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(TTFB p95|FCP p95|DOM ready p95|load p95|load baseline|delta ms)$"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "delta %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "trend"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "slower": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "watch": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "ok": {
+                        "color": "green",
+                        "index": 2
+                      },
+                      "faster": {
+                        "color": "blue",
+                        "index": 3
+                      },
+                      "new": {
+                        "color": "text",
+                        "index": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "KB"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Slowest actions (last run)",
+      "description": "The 20 slowest single actions.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT time, page, method, action, outcome, class, test, duration_ms FROM ui_action\nWHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND page IN (${page:singlequote}) AND run_id = (SELECT run_id FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1) ORDER BY duration_ms DESC LIMIT 20"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^duration_ms$"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "outcome"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "error": {
+                        "color": "red",
+                        "index": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 12,
+      "type": "row",
+      "title": "Failures (time range)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 31,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 13,
+      "type": "barchart",
+      "title": "Failures by exception",
+      "description": "Exception of the failed test method, every attempt counted.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT exception, COUNT(*) AS failures FROM ui_failure WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) GROUP BY exception ORDER BY failures DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "xField": "exception",
+        "orientation": "horizontal",
+        "showValue": "always",
+        "legend": {
+          "showLegend": false
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": "table",
+      "title": "Where tests break",
+      "description": "Page Object method on the stack of the failure; page = test when the assertion in the test itself failed.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 32,
+        "w": 16,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT page, method, exception, COUNT(*) AS \"failures\", COUNT(DISTINCT class || '.' || test) AS \"tests\",\n  COUNT(DISTINCT run_id) AS \"runs\", MAX(time) AS \"last seen\"\nFROM ui_failure WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) GROUP BY page, method, exception ORDER BY \"failures\" DESC LIMIT 20"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 15,
+      "type": "table",
+      "title": "Recent failures",
+      "description": "Click run_id to open the GitHub run.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT time, class, test, attempt, exception, page, method, message, branch, job, run_id\nFROM ui_failure WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 30"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "run_id"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "GitHub run",
+                    "url": "https://github.com/dzmitry-viachaslavau/aqa_java_framework/actions/runs/${__value.raw}",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 16,
+      "type": "table",
+      "title": "Flaky UI tests",
+      "description": "Failed and passed in the same run (Surefire rerun).",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT class, test, COUNT(*) AS \"flaky runs\", MAX(last) AS \"last seen\" FROM (\n  SELECT run_id, class, test, MAX(time) AS last FROM test_result WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND suite = 'ui' AND status IN ('passed', 'failed')\n  GROUP BY run_id, class, test\n  HAVING SUM(CASE WHEN status = 'passed' THEN 1 ELSE 0 END) > 0 AND SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) > 0) f\nGROUP BY class, test ORDER BY \"flaky runs\" DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 17,
+      "type": "table",
+      "title": "Slowest UI tests",
+      "description": "Passed attempts only, over the time range.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT class, test, COUNT(DISTINCT run_id) AS \"runs\", approx_percentile_cont(duration_ms, 0.5) AS \"p50\", approx_percentile_cont(duration_ms, 0.95) AS \"p95\", MAX(duration_ms) AS \"max\"\nFROM test_result WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND suite = 'ui' AND status = 'passed' GROUP BY class, test ORDER BY \"p95\" DESC LIMIT 15"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(p50|p95|max)$"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 18,
+      "type": "row",
+      "title": "Trends (one point per run)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 56,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 19,
+      "type": "timeseries",
+      "title": "Action duration percentiles",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 57,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT MAX(time) AS time, approx_percentile_cont(duration_ms, 0.5) AS \"p50\", approx_percentile_cont(duration_ms, 0.95) AS \"p95\", approx_percentile_cont(duration_ms, 0.99) AS \"p99\"\nFROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND page IN (${page:singlequote}) GROUP BY run_id ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": true,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 20,
+      "type": "timeseries",
+      "title": "Page load p95 by page",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 57,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT MAX(time) AS time, url, approx_percentile_cont(load_ms, 0.95) AS load_p95\nFROM ui_page_load WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) GROUP BY run_id, url ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": true,
+            "lineWidth": 2
+          },
+          "displayName": "${__field.labels.url}"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "url"
+            ],
+            "keepFields": false,
+            "naming": {
+              "asLabels": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "type": "timeseries",
+      "title": "Browser start",
+      "description": "DriverFactory.create per test.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 65,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT MAX(time) AS time, approx_percentile_cont(start_ms, 0.5) AS \"start p50\", approx_percentile_cont(start_ms, 0.95) AS \"start p95\"\nFROM ui_session WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) GROUP BY run_id ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": true,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 22,
+      "type": "timeseries",
+      "title": "Actions per run by type",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 65,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT MAX(time) AS time, action, COUNT(*) AS actions\nFROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND page IN (${page:singlequote}) GROUP BY run_id, action ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          },
+          "displayName": "${__field.labels.action}"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "action"
+            ],
+            "keepFields": false,
+            "naming": {
+              "asLabels": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "type": "row",
+      "title": "Runs",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 73,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 24,
+      "type": "table",
+      "title": "Last 30 runs",
+      "description": "Click run_id to open the GitHub run.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 74,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH a AS (\n  SELECT run_id, branch, sha, job, MAX(time) AS time, COUNT(*) AS actions, approx_percentile_cont(duration_ms, 0.95) AS act_p95,\n    SUM(CASE WHEN outcome = 'error' THEN 1 ELSE 0 END) AS errors\n  FROM ui_action WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) GROUP BY run_id, branch, sha, job\n), l AS (\n  SELECT run_id, job, approx_percentile_cont(load_ms, 0.95) AS load_p95 FROM ui_page_load WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) GROUP BY run_id, job\n), s AS (\n  SELECT run_id, job, approx_percentile_cont(start_ms, 0.95) AS start_p95, MAX(browser_version) AS browser FROM ui_session WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) GROUP BY run_id, job\n), t AS (\n  SELECT run_id, job, SUM(CASE WHEN attempt = '1' THEN 1 ELSE 0 END) AS tests,\n    SUM(CASE WHEN attempt = '1' AND status = 'failed' THEN 1 ELSE 0 END) AS failed\n  FROM test_result WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND suite = 'ui' GROUP BY run_id, job\n)\nSELECT a.time, a.run_id, a.branch, a.sha, a.job, t.tests AS \"tests\", t.failed AS \"failed first try\", a.actions AS \"actions\",\n  a.errors AS \"action errors\", a.act_p95 AS \"action p95\", l.load_p95 AS \"load p95\", s.start_p95 AS \"browser start p95\", s.browser AS \"chrome\"\nFROM a LEFT JOIN l ON a.run_id = l.run_id AND a.job = l.job\n  LEFT JOIN s ON a.run_id = s.run_id AND a.job = s.job\n  LEFT JOIN t ON a.run_id = t.run_id AND a.job = t.job\nORDER BY a.time DESC LIMIT 30"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(action p95|load p95|browser start p95)$"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "failed first try"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "action errors"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "run_id"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "GitHub run",
+                    "url": "https://github.com/dzmitry-viachaslavau/aqa_java_framework/actions/runs/${__value.raw}",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    }
+  ]
+}

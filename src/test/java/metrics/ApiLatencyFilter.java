@@ -8,7 +8,6 @@ import io.restassured.specification.FilterableResponseSpecification;
 
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
 
 /**
@@ -42,7 +41,6 @@ public class ApiLatencyFilter implements Filter {
   private static final String MEASUREMENT = "api_request";
   private static final Pattern ID_SEGMENT = Pattern.compile(
       "(?i)^([0-9A-HJKMNP-TV-Z]{26}|\\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$");
-  private static final AtomicLong LAST_TIMESTAMP = new AtomicLong();
 
   @Override
   public Response filter(
@@ -60,7 +58,7 @@ public class ApiLatencyFilter implements Filter {
           + ",status_class=" + (status / 100) + "xx"
           + writer.runTags()
           + " duration_ms=" + result.getTimeIn(TimeUnit.MILLISECONDS) + "i"
-          + " " + nextTimestamp();
+          + " " + writer.uniqueTimestamp();
       writer.buffer(line);
     }
     return result;
@@ -86,16 +84,5 @@ public class ApiLatencyFilter implements Filter {
       out.append('/').append(ID_SEGMENT.matcher(segment).matches() ? "{id}" : segment);
     }
     return out.isEmpty() ? "/" : out.toString();
-  }
-
-  /**
-   * The current time in milliseconds, but always greater than the previous value handed out, so
-   * two points of one series never share a timestamp.
-   *
-   * @return unique, increasing millisecond timestamp
-   */
-  private static long nextTimestamp() {
-    long now = System.currentTimeMillis();
-    return LAST_TIMESTAMP.updateAndGet(last -> Math.max(now, last + 1));
   }
 }

@@ -1,10 +1,13 @@
 package config;
 
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WrapsDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.support.events.EventFiringDecorator;
+import org.openqa.selenium.support.events.WebDriverListener;
 
 /**
  * Creates, stores and closes the {@link WebDriver} used by tests.
@@ -37,10 +40,16 @@ public final class DriverFactory {
    * video recording ({@code se:recordVideo}) and never headless, because the recorder films the
    * screen of the container.
    *
+   * <p>Listeners, when given, see every call to the driver and its elements (the metrics of the
+   * Grafana dashboard "UI tests" come from one). The stored driver is then a decorator around the
+   * real one: it implements the same interfaces, and {@link #unwrap(WebDriver)} returns the real
+   * driver for code that needs its class, such as {@code instanceof RemoteWebDriver}.
+   *
+   * @param listeners WebDriver listeners to attach; none means the plain driver
    * @throws IllegalStateException if the current thread already has a driver, which would
    *                               otherwise leak the previous browser
    */
-  public static void create() {
+  public static void create(WebDriverListener... listeners) {
     if (DRIVER.get() != null) {
       throw new IllegalStateException(
           "Driver is already initialized for thread " +
@@ -57,19 +66,33 @@ public final class DriverFactory {
       options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
     }
     options.addArguments("--window-size=" + Config.windowWidth() + "," + Config.windowHeight());
+    WebDriver driver;
     if (remoteUrl == null) {
-      DRIVER.set(new ChromeDriver(options));
+      driver = new ChromeDriver(options);
     } else {
       options.setCapability("se:recordVideo", true);
-      WebDriver driver = RemoteWebDriver.builder()
+      driver = RemoteWebDriver.builder()
           .oneOf(options)
           .address(remoteUrl)
           .build();
       // the browser runs in another container: sendKeys of a local file path uploads the file to it first,
       // otherwise Chrome looks for the path on its own file system ("File not found")
       ((RemoteWebDriver) driver).setFileDetector(new LocalFileDetector());
-      DRIVER.set(driver);
     }
+    if (listeners.length > 0) {
+      driver = new EventFiringDecorator<>(listeners).decorate(driver);
+    }
+    DRIVER.set(driver);
+  }
+
+  /**
+   * Returns the real driver behind a decorator made by {@link #create(WebDriverListener...)}.
+   *
+   * @param driver a driver from {@link #get()}
+   * @return the wrapped driver, or {@code driver} itself when it is not decorated
+   */
+  public static WebDriver unwrap(WebDriver driver) {
+    return driver instanceof WrapsDriver wrapper ? wrapper.getWrappedDriver() : driver;
   }
 
   /**

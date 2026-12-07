@@ -1,6 +1,7 @@
 package ui;
 
 import config.DriverFactory;
+import metrics.UiMetricsExtension;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -18,15 +19,18 @@ import ui.support.AllureFailureExtension;
  */
 @Tag("ui")
 @Regression
-@ExtendWith(AllureFailureExtension.class)
+@ExtendWith({AllureFailureExtension.class, UiMetricsExtension.class})
 public abstract class BaseUITest {
 
   /**
-   * Starts a browser for the current thread before every test.
+   * Starts a browser for the current thread before every test. When metrics are sent to InfluxDB,
+   * the browser gets the listener of the "UI tests" dashboard and its start time is reported.
    */
   @BeforeEach
   void setUp() {
-    DriverFactory.create();
+    long start = System.nanoTime();
+    DriverFactory.create(UiMetricsExtension.listeners());
+    UiMetricsExtension.browserStarted((System.nanoTime() - start) / 1_000_000);
   }
 
   /**

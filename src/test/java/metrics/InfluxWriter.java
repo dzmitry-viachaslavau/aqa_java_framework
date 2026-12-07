@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Collects test results and sends them to InfluxDB 2, where the Grafana dashboards of
@@ -59,6 +60,7 @@ public final class InfluxWriter {
   /** Attempts per test id: Surefire reruns a failed test in the same JVM. */
   private final Map<String, Integer> attempts = new ConcurrentHashMap<>();
   private final List<String> lines = new ArrayList<>();
+  private final AtomicLong lastTimestamp = new AtomicLong();
   private final HttpClient http = HttpClient.newBuilder()
       .connectTimeout(Duration.ofSeconds(5))
       .build();
@@ -126,6 +128,30 @@ public final class InfluxWriter {
     synchronized (lines) {
       lines.add(line);
     }
+  }
+
+  /**
+   * The attempt number that the next {@link #record} of this test will get: 1 before its first
+   * report, 2 before the first rerun and so on. Lets other measurements of a running test (UI
+   * failures) carry the same {@code attempt} as its {@code test_result}.
+   *
+   * @param testId the JUnit unique id of the test
+   * @return the attempt the test is running now
+   */
+  public int currentAttempt(String testId) {
+    return attempts.getOrDefault(testId, 0) + 1;
+  }
+
+  /**
+   * The current time in milliseconds, but always greater than the previous value handed out in
+   * this JVM. InfluxDB keeps one point per series and timestamp, so writers whose points can end
+   * in the same millisecond with the same tags (API requests, UI actions) use it to keep them all.
+   *
+   * @return unique, increasing millisecond timestamp
+   */
+  public long uniqueTimestamp() {
+    long now = System.currentTimeMillis();
+    return lastTimestamp.updateAndGet(last -> Math.max(now, last + 1));
   }
 
   /**
