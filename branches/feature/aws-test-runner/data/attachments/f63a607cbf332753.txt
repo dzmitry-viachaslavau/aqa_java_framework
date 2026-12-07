@@ -1,0 +1,285 @@
+GET http://localhost:8091/products?page=3
+HTTP/1.1 200 OK
+Time: 66 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 22:33:30 GMT
+ETag: "626d239609aedb8fd8643304597b9149"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 3,
+    "data": [
+        {
+            "id": "01M99A4S9TMCGTXTHVHVTSKZP5",
+            "name": "Chisels Set",
+            "description": "Set of five professional wood chisels with chrome vanadium steel blades ground to a razor-sharp 25-degree bevel for clean, precise cuts in both hardwood and softwood species. Traditional European-style wooden handles are turned from dense beech and designed to withstand repeated mallet strikes without splitting or mushrooming at the striking end. Blade widths of 6mm, 10mm, 13mm, 19mm, and 25mm cover the full range of common woodworking tasks including mortising, paring, hinge recessing, and joint fitting. Each blade is individually honed at the factory and protected by a clear lacquer coating that should be removed before first use. Supplied in a fitted wooden storage box with individual blade slots to prevent edge contact and maintain sharpness between uses. A solid foundation set for apprentice and experienced woodworkers who value edge retention, balance, and traditional craftsmanship.",
+            "price": 12.96,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNVV",
+                "by_name": "Collab Media",
+                "by_url": "https://unsplash.com/@collab_media",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/a-couple-of-tools-that-are-on-a-table-JQZyN8WJPh0",
+                "file_name": "chisels01.avif",
+                "title": "Chisel"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB68",
+                "name": "Chisels",
+                "slug": "chisels"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ7",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01M99A4S9W4R5FVP6A55EBD930",
+            "name": "Wood Carving Chisels",
+            "description": "Specialized wood carving chisels with high carbon steel blades honed to an exceptionally keen edge for detailed decorative and sculptural work in all timber species. Hand-turned ash wood handles are ergonomically shaped with a gentle palm swell that provides comfort and control during extended carving sessions without causing blisters or hand cramps. The set of four essential profiles includes a straight chisel, skew chisel, shallow gouge, and V-parting tool, covering the most frequently used carving strokes from rough shaping to fine finishing. Each blade is tang-mounted into the handle with a brass ferrule that prevents the wood from splitting under mallet impact. The blades are supplied with a factory edge suitable for immediate use, though experienced carvers may wish to refine the bevel angle to suit their personal technique. Ideal for furniture makers, sign carvers, sculptors, and woodworking hobbyists pursuing the timeless art of hand carving.",
+            "price": 45.23,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNVW",
+                "by_name": "Octavian Iordache",
+                "by_url": "https://unsplash.com/@octavianiordache",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/brown-wooden-wall-mounted-rack-FgP27oU8LWw",
+                "file_name": "chisels02.avif",
+                "title": "Chisel"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB68",
+                "name": "Chisels",
+                "slug": "chisels"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99A4S9X47QA6J7HWYYHQ3QC",
+            "name": "Swiss Woodcarving Chisels",
+            "description": "Premium Swiss-made woodcarving chisels forged from proprietary Swiss tool steel and fitted with hornbeam handles renowned worldwide for their exceptional density, shock resistance, and beautiful grain pattern. The set of six profiles covers every essential carving stroke from aggressive rough shaping to delicate detail work, including flat, skew, two gouge sweeps, V-parting, and spoon profiles. Each blade is individually hand-sharpened and polished at the factory by skilled craftspeople using traditional Swiss grinding techniques, resulting in a mirror-polished cutting edge ready for immediate use on any wood species. The octagonal handle shape prevents the tools from rolling off the workbench and provides a natural indexing point so you can orient the cutting edge by feel alone. Hornbeam end caps withstand years of mallet strikes without deformation. Trusted by master carvers, luthiers, and restoration specialists worldwide for over a century of uncompromising quality and cutting performance.",
+            "price": 22.96,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNVX",
+                "by_name": "Clay Banks",
+                "by_url": "https://unsplash.com/@claybanks",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/brown-wooden-handled-stainless-steel-fork-and-bread-knife-PHO_ilA8dGg",
+                "file_name": "chisels03.avif",
+                "title": "Chisel"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB68",
+                "name": "Chisels",
+                "slug": "chisels"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99A4S9YVZ1P4HMV7PPNKYZG",
+            "name": "Tape Measure 7.5m",
+            "description": "Professional-grade 7.5-meter retractable tape measure built for daily use on construction sites, in workshops, and on renovation projects. The 25mm wide nylon-coated steel blade resists bending, kinking, and snapping at full extension, while the coating protects against abrasion and moisture that would corrode an unprotected blade. An impressive standout of over 3 meters allows solo measurements across door openings, window frames, and room widths without the blade folding. The heavy-duty rubber-armored housing absorbs drops from ladder height onto concrete floors, while the integrated belt clip and wrist lanyard keep the tape always within reach. A smooth, controllable retraction mechanism and positive blade lock hold your measurement securely in place. Dual metric and imperial markings printed in high-contrast colors ensure compatibility with any project specification and easy reading in all lighting conditions.",
+            "price": 7.23,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "C",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNVY",
+                "by_name": "Brett Jordan",
+                "by_url": "https://unsplash.com/@brett_jordan",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/blue-and-yellow-measuring-tape-faOPbPmznfQ",
+                "file_name": "measure01.avif",
+                "title": "Tape Measure 7.5m"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB69",
+                "name": "Measures",
+                "slug": "measures"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99A4SA0NDQETBEETQ9117NV",
+            "name": "Measuring Tape",
+            "description": "Standard 5-meter measuring tape with a durable 19mm steel blade and reliable automatic retraction mechanism for quick, hassle-free measurements in the workshop, on the job site, or around the home. The precision-riveted end hook features controlled play that automatically compensates for accurate inside and outside measurements, eliminating a common source of measuring error. A thumb-operated blade lock clicks firmly into place to hold your measurement while you mark, transfer dimensions, or record numbers. Clear metric graduations are printed in fade-resistant ink that remains legible even after years of heavy use and repeated blade extension cycles. The compact, lightweight ABS housing fits comfortably in a trouser pocket, tool belt pouch, or apron for all-day portability without adding noticeable weight. An affordable, dependable measuring tool that every tradesperson, crafter, and homeowner should have within arms reach.",
+            "price": 10.07,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "C",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNVZ",
+                "by_name": "Diana Polekhina",
+                "by_url": "https://unsplash.com/@diana_pole",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/silver-and-black-necklace-on-yellow-textile-iUfusOthmgQ",
+                "file_name": "measure02.avif",
+                "title": "Measuring Tape"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB69",
+                "name": "Measures",
+                "slug": "measures"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99A4SA118HHAR29WFQ501MV",
+            "name": "Tape Measure 5m",
+            "description": "Compact 5-meter tape measure designed for everyday measuring tasks around the home, workshop, and light commercial projects. The 19mm steel blade features clear metric graduations engraved and printed for readability that endures even after extensive use and repeated blade cycling. A smooth retraction spring mechanism and reliable thumb-operated blade lock ensure consistent, hassle-free operation day after day without jamming or premature blade wear. The slim, lightweight ABS housing slips easily into a pocket or clips to a belt loop, making this tape measure truly portable for all-day carry. The end hook is triple-riveted for durability and features controlled play for accurate inside and outside measurements. A great everyday carry measuring tool for interior designers, real estate professionals, DIY enthusiasts, and anyone who regularly needs quick, accurate measurements.",
+            "price": 12.91,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "C",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNW0",
+                "by_name": "Immo Wegmann",
+                "by_url": "https://unsplash.com/@macroman",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/yellow-and-black-measuring-tape-1abCQ_3g_UY",
+                "file_name": "measure03.avif",
+                "title": "Tape Measure 5m"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB69",
+                "name": "Measures",
+                "slug": "measures"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99A4SA20CXWW8EQKAY2M1WP",
+            "name": "Square Ruler",
+            "description": "Precision stainless steel square ruler for checking, marking, and transferring 90-degree angles in woodworking, metalworking, and construction layout with confidence. The 300mm blade features deeply etched metric graduations filled with black ink that resist workshop wear and remain clearly readable for the lifetime of the tool. Both the inside and outside edges are precision-ground perfectly square to within 0.1mm per 300mm, meeting the accuracy requirements of fine joinery, cabinet making, and machine setup work. The stock and blade are machined from a single piece of stainless steel, eliminating riveted joints that can loosen and introduce error over time. A satin-brushed finish reduces glare under workshop lighting for comfortable visual reading at any angle. An essential layout and verification tool for carpenters, machinists, and quality-conscious makers who demand straight, true cuts and assemblies.",
+            "price": 15.75,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "C",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNW1",
+                "by_name": "Markus Spiske",
+                "by_url": "https://unsplash.com/@markusspiske",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/brown-ruler-with-stand-pwpVGQ-A5qI",
+                "file_name": "measure04.avif",
+                "title": "Square Ruler"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB69",
+                "name": "Measures",
+                "slug": "measures"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99A4SA3335T8AJJWCJVEB1K",
+            "name": "Safety Goggles",
+            "description": "Impact-resistant safety goggles with optically clear polycarbonate lenses providing UV400 protection against harmful ultraviolet radiation from welding flash, sunlight, and fluorescent lighting. The permanent anti-fog coating on the inner lens surface maintains clear, distortion-free vision even in humid, steamy, or rapidly changing temperature environments where untreated lenses would instantly cloud over. A soft PVC frame with integrated ventilation channels seals comfortably around the eyes to block airborne dust, wood chips, metal filings, and liquid splashes from reaching your eyes from any direction. The adjustable elastic headband stretches to fit over most prescription eyeglasses and hard hats without pressure points. Scratch-resistant outer lens coating extends the useful life of the goggles in abrasive workshop environments. Compliant with international safety standards for grinding, drilling, sawing, chemical handling, and laboratory work.",
+            "price": 24.26,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNW2",
+                "by_name": "wilson montoya",
+                "by_url": "https://unsplash.com/@dogblack22",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/black-framed-sunglasses-with-yellow-lens-Cf_d_nDtOcM",
+                "file_name": "goggles01.avif",
+                "title": "Safety Goggles"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB6H",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99A4SA59ZNNT42NAHDCZTF4",
+            "name": "Safety Helmet Face Shield",
+            "description": "Combined safety helmet and full-face shield providing comprehensive head, face, and chin protection on construction sites, in industrial workshops, and during agricultural operations. The injection-molded ABS plastic shell absorbs and distributes impact energy from falling objects, while the optical-grade polycarbonate visor guards against flying debris, hot sparks, chemical splashes, and UV radiation. An adjustable six-point ratchet headband accommodates different head sizes from 52 to 64cm and can be worn comfortably for a full eight-hour working day without pressure points. The flip-up visor design allows quick transitions between protected work and unobstructed visibility without removing the helmet. Ventilation slots in the shell promote airflow to keep the wearer cool in warm conditions. Replacement visors are available separately, extending the service life of the complete assembly well beyond that of a single-piece face shield.",
+            "price": 35.62,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNW3",
+                "by_name": "Laurence Ziegler",
+                "by_url": "https://unsplash.com/@laurenceziegler",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/a-helmet-that-is-on-top-of-a-pile-of-leaves-niKVn6qfYAs",
+                "file_name": "goggles02.avif",
+                "title": "Safety Helmet Face Shield"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB6H",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        }
+    ],
+    "from": 19,
+    "last_page": 6,
+    "per_page": 9,
+    "to": 27,
+    "total": 51
+}

@@ -1,0 +1,1240 @@
+<html lang="en"><head *transloco="let t">
+  <script type="module" src="/@vite/client"></script>
+
+  <meta charset="utf-8">
+  <title>Checkout - Practice Software Testing - Toolshop - v5.0</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style type="text/css" id="fa-auto-css">:root, :host {
+  --fa-font-solid: normal 900 1em/1 "Font Awesome 6 Free";
+  --fa-font-regular: normal 400 1em/1 "Font Awesome 6 Free";
+  --fa-font-light: normal 300 1em/1 "Font Awesome 6 Pro";
+  --fa-font-thin: normal 100 1em/1 "Font Awesome 6 Pro";
+  --fa-font-duotone: normal 900 1em/1 "Font Awesome 6 Duotone";
+  --fa-font-duotone-regular: normal 400 1em/1 "Font Awesome 6 Duotone";
+  --fa-font-duotone-light: normal 300 1em/1 "Font Awesome 6 Duotone";
+  --fa-font-duotone-thin: normal 100 1em/1 "Font Awesome 6 Duotone";
+  --fa-font-brands: normal 400 1em/1 "Font Awesome 6 Brands";
+  --fa-font-sharp-solid: normal 900 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-sharp-regular: normal 400 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-sharp-light: normal 300 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-sharp-thin: normal 100 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-sharp-duotone-solid: normal 900 1em/1 "Font Awesome 6 Sharp Duotone";
+  --fa-font-sharp-duotone-regular: normal 400 1em/1 "Font Awesome 6 Sharp Duotone";
+  --fa-font-sharp-duotone-light: normal 300 1em/1 "Font Awesome 6 Sharp Duotone";
+  --fa-font-sharp-duotone-thin: normal 100 1em/1 "Font Awesome 6 Sharp Duotone";
+}
+
+svg:not(:root).svg-inline--fa, svg:not(:host).svg-inline--fa {
+  overflow: visible;
+  box-sizing: content-box;
+}
+
+.svg-inline--fa {
+  display: var(--fa-display, inline-block);
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+}
+.svg-inline--fa.fa-2xs {
+  vertical-align: 0.1em;
+}
+.svg-inline--fa.fa-xs {
+  vertical-align: 0em;
+}
+.svg-inline--fa.fa-sm {
+  vertical-align: -0.0714285705em;
+}
+.svg-inline--fa.fa-lg {
+  vertical-align: -0.2em;
+}
+.svg-inline--fa.fa-xl {
+  vertical-align: -0.25em;
+}
+.svg-inline--fa.fa-2xl {
+  vertical-align: -0.3125em;
+}
+.svg-inline--fa.fa-pull-left {
+  margin-right: var(--fa-pull-margin, 0.3em);
+  width: auto;
+}
+.svg-inline--fa.fa-pull-right {
+  margin-left: var(--fa-pull-margin, 0.3em);
+  width: auto;
+}
+.svg-inline--fa.fa-li {
+  width: var(--fa-li-width, 2em);
+  top: 0.25em;
+}
+.svg-inline--fa.fa-fw {
+  width: var(--fa-fw-width, 1.25em);
+}
+
+.fa-layers svg.svg-inline--fa {
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.fa-layers-counter, .fa-layers-text {
+  display: inline-block;
+  position: absolute;
+  text-align: center;
+}
+
+.fa-layers {
+  display: inline-block;
+  height: 1em;
+  position: relative;
+  text-align: center;
+  vertical-align: -0.125em;
+  width: 1em;
+}
+.fa-layers svg.svg-inline--fa {
+  transform-origin: center center;
+}
+
+.fa-layers-text {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+}
+
+.fa-layers-counter {
+  background-color: var(--fa-counter-background-color, #ff253a);
+  border-radius: var(--fa-counter-border-radius, 1em);
+  box-sizing: border-box;
+  color: var(--fa-inverse, #fff);
+  line-height: var(--fa-counter-line-height, 1);
+  max-width: var(--fa-counter-max-width, 5em);
+  min-width: var(--fa-counter-min-width, 1.5em);
+  overflow: hidden;
+  padding: var(--fa-counter-padding, 0.25em 0.5em);
+  right: var(--fa-right, 0);
+  text-overflow: ellipsis;
+  top: var(--fa-top, 0);
+  transform: scale(var(--fa-counter-scale, 0.25));
+  transform-origin: top right;
+}
+
+.fa-layers-bottom-right {
+  bottom: var(--fa-bottom, 0);
+  right: var(--fa-right, 0);
+  top: auto;
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: bottom right;
+}
+
+.fa-layers-bottom-left {
+  bottom: var(--fa-bottom, 0);
+  left: var(--fa-left, 0);
+  right: auto;
+  top: auto;
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: bottom left;
+}
+
+.fa-layers-top-right {
+  top: var(--fa-top, 0);
+  right: var(--fa-right, 0);
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: top right;
+}
+
+.fa-layers-top-left {
+  left: var(--fa-left, 0);
+  right: auto;
+  top: var(--fa-top, 0);
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: top left;
+}
+
+.fa-1x {
+  font-size: 1em;
+}
+
+.fa-2x {
+  font-size: 2em;
+}
+
+.fa-3x {
+  font-size: 3em;
+}
+
+.fa-4x {
+  font-size: 4em;
+}
+
+.fa-5x {
+  font-size: 5em;
+}
+
+.fa-6x {
+  font-size: 6em;
+}
+
+.fa-7x {
+  font-size: 7em;
+}
+
+.fa-8x {
+  font-size: 8em;
+}
+
+.fa-9x {
+  font-size: 9em;
+}
+
+.fa-10x {
+  font-size: 10em;
+}
+
+.fa-2xs {
+  font-size: 0.625em;
+  line-height: 0.1em;
+  vertical-align: 0.225em;
+}
+
+.fa-xs {
+  font-size: 0.75em;
+  line-height: 0.0833333337em;
+  vertical-align: 0.125em;
+}
+
+.fa-sm {
+  font-size: 0.875em;
+  line-height: 0.0714285718em;
+  vertical-align: 0.0535714295em;
+}
+
+.fa-lg {
+  font-size: 1.25em;
+  line-height: 0.05em;
+  vertical-align: -0.075em;
+}
+
+.fa-xl {
+  font-size: 1.5em;
+  line-height: 0.0416666682em;
+  vertical-align: -0.125em;
+}
+
+.fa-2xl {
+  font-size: 2em;
+  line-height: 0.03125em;
+  vertical-align: -0.1875em;
+}
+
+.fa-fw {
+  text-align: center;
+  width: 1.25em;
+}
+
+.fa-ul {
+  list-style-type: none;
+  margin-left: var(--fa-li-margin, 2.5em);
+  padding-left: 0;
+}
+.fa-ul > li {
+  position: relative;
+}
+
+.fa-li {
+  left: calc(-1 * var(--fa-li-width, 2em));
+  position: absolute;
+  text-align: center;
+  width: var(--fa-li-width, 2em);
+  line-height: inherit;
+}
+
+.fa-border {
+  border-color: var(--fa-border-color, #eee);
+  border-radius: var(--fa-border-radius, 0.1em);
+  border-style: var(--fa-border-style, solid);
+  border-width: var(--fa-border-width, 0.08em);
+  padding: var(--fa-border-padding, 0.2em 0.25em 0.15em);
+}
+
+.fa-pull-left {
+  float: left;
+  margin-right: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-pull-right {
+  float: right;
+  margin-left: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-beat {
+  animation-name: fa-beat;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-bounce {
+  animation-name: fa-bounce;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.28, 0.84, 0.42, 1));
+}
+
+.fa-fade {
+  animation-name: fa-fade;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-beat-fade {
+  animation-name: fa-beat-fade;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-flip {
+  animation-name: fa-flip;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-shake {
+  animation-name: fa-shake;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin {
+  animation-name: fa-spin;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 2s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin-reverse {
+  --fa-animation-direction: reverse;
+}
+
+.fa-pulse,
+.fa-spin-pulse {
+  animation-name: fa-spin;
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, steps(8));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-beat,
+.fa-bounce,
+.fa-fade,
+.fa-beat-fade,
+.fa-flip,
+.fa-pulse,
+.fa-shake,
+.fa-spin,
+.fa-spin-pulse {
+    animation-delay: -1ms;
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+    transition-delay: 0s;
+    transition-duration: 0s;
+  }
+}
+@keyframes fa-beat {
+  0%, 90% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(var(--fa-beat-scale, 1.25));
+  }
+}
+@keyframes fa-bounce {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  10% {
+    transform: scale(var(--fa-bounce-start-scale-x, 1.1), var(--fa-bounce-start-scale-y, 0.9)) translateY(0);
+  }
+  30% {
+    transform: scale(var(--fa-bounce-jump-scale-x, 0.9), var(--fa-bounce-jump-scale-y, 1.1)) translateY(var(--fa-bounce-height, -0.5em));
+  }
+  50% {
+    transform: scale(var(--fa-bounce-land-scale-x, 1.05), var(--fa-bounce-land-scale-y, 0.95)) translateY(0);
+  }
+  57% {
+    transform: scale(1, 1) translateY(var(--fa-bounce-rebound, -0.125em));
+  }
+  64% {
+    transform: scale(1, 1) translateY(0);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+@keyframes fa-fade {
+  50% {
+    opacity: var(--fa-fade-opacity, 0.4);
+  }
+}
+@keyframes fa-beat-fade {
+  0%, 100% {
+    opacity: var(--fa-beat-fade-opacity, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(var(--fa-beat-fade-scale, 1.125));
+  }
+}
+@keyframes fa-flip {
+  50% {
+    transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg));
+  }
+}
+@keyframes fa-shake {
+  0% {
+    transform: rotate(-15deg);
+  }
+  4% {
+    transform: rotate(15deg);
+  }
+  8%, 24% {
+    transform: rotate(-18deg);
+  }
+  12%, 28% {
+    transform: rotate(18deg);
+  }
+  16% {
+    transform: rotate(-22deg);
+  }
+  20% {
+    transform: rotate(22deg);
+  }
+  32% {
+    transform: rotate(-12deg);
+  }
+  36% {
+    transform: rotate(12deg);
+  }
+  40%, 100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes fa-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.fa-rotate-90 {
+  transform: rotate(90deg);
+}
+
+.fa-rotate-180 {
+  transform: rotate(180deg);
+}
+
+.fa-rotate-270 {
+  transform: rotate(270deg);
+}
+
+.fa-flip-horizontal {
+  transform: scale(-1, 1);
+}
+
+.fa-flip-vertical {
+  transform: scale(1, -1);
+}
+
+.fa-flip-both,
+.fa-flip-horizontal.fa-flip-vertical {
+  transform: scale(-1, -1);
+}
+
+.fa-rotate-by {
+  transform: rotate(var(--fa-rotate-angle, 0));
+}
+
+.fa-stack {
+  display: inline-block;
+  vertical-align: middle;
+  height: 2em;
+  position: relative;
+  width: 2.5em;
+}
+
+.fa-stack-1x,
+.fa-stack-2x {
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: var(--fa-stack-z-index, auto);
+}
+
+.svg-inline--fa.fa-stack-1x {
+  height: 1em;
+  width: 1.25em;
+}
+.svg-inline--fa.fa-stack-2x {
+  height: 2em;
+  width: 2.5em;
+}
+
+.fa-inverse {
+  color: var(--fa-inverse, #fff);
+}
+
+.sr-only,
+.fa-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only-focusable:not(:focus),
+.fa-sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.svg-inline--fa .fa-primary {
+  fill: var(--fa-primary-color, currentColor);
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa .fa-secondary {
+  fill: var(--fa-secondary-color, currentColor);
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-primary {
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-secondary {
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa mask .fa-primary,
+.svg-inline--fa mask .fa-secondary {
+  fill: black;
+}</style><link rel="preload" as="image" href="../assets/img/barn-2400x1600.avif" fetchpriority="high">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <meta property="og:title" content="Practice Software Testing">
+  <meta property="og:image" content="https://practicesoftwaretesting.com/assets/img/barn-2400x1600.avif">
+  <meta property="og:description" content="Modern application used to learn software testing or test automation.">
+  <meta property="og:url" content="//www.practicesoftwaretesting.com">
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="styles.css"><style>
+
+.btn-link-style[_ngcontent-ng-c2913155081] {
+  background: none;
+  border: none;
+  text-decoration: none;
+  text-align: inherit;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.btn-link-style[_ngcontent-ng-c2913155081]:focus {
+  outline: 2px solid #1E6098;
+  outline-offset: 2px;
+}
+.st0[_ngcontent-ng-c2913155081] {
+  fill: #8DC12F;
+}
+.st1[_ngcontent-ng-c2913155081] {
+  fill: #FFFFFF;
+}
+.st2[_ngcontent-ng-c2913155081] {
+  fill: #9DC83D;
+}
+.st3[_ngcontent-ng-c2913155081] {
+  fill: #1D6098;
+}
+.st4[_ngcontent-ng-c2913155081] {
+  fill: #5A585D;
+}
+.gear[_ngcontent-ng-c2913155081] {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  -webkit-animation: _ngcontent-ng-c2913155081_frames 10s infinite linear;
+  animation: _ngcontent-ng-c2913155081_frames 10s infinite linear;
+}
+@keyframes _ngcontent-ng-c2913155081_frames {
+  0% {
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(359deg);
+    transform: rotate(359deg);
+  }
+}
+.badge[_ngcontent-ng-c2913155081] {
+  padding-left: 9px;
+  padding-right: 9px;
+  -webkit-border-radius: 9px;
+  -moz-border-radius: 9px;
+  border-radius: 9px;
+}
+.label-warning[href][_ngcontent-ng-c2913155081], 
+.badge-warning[href][_ngcontent-ng-c2913155081] {
+  background-color: #c67605;
+}
+#lblCartCount[_ngcontent-ng-c2913155081] {
+  font-size: 10px;
+  color: #fff;
+  vertical-align: top;
+  margin-left: -10px;
+  margin-top: -5px;
+}
+.dropdown-menu[_ngcontent-ng-c2913155081]   li[_ngcontent-ng-c2913155081] {
+  position: relative;
+}
+.dropdown-menu[_ngcontent-ng-c2913155081]   .dropdown-submenu[_ngcontent-ng-c2913155081] {
+  display: none;
+  position: absolute;
+  right: 100%;
+  top: -7px;
+}
+.dropdown-menu[_ngcontent-ng-c2913155081]    > li[_ngcontent-ng-c2913155081]:hover    > .dropdown-submenu[_ngcontent-ng-c2913155081] {
+  display: block;
+}
+.accordion[_ngcontent-ng-c2913155081]    > ul[_ngcontent-ng-c2913155081] {
+  display: none;
+}
+.accordion[_ngcontent-ng-c2913155081]:hover   ul[_ngcontent-ng-c2913155081] {
+  display: block;
+}
+.reports.nav-item.dropdown[_ngcontent-ng-c2913155081]:hover   .dropdown-menu[_ngcontent-ng-c2913155081] {
+  display: block;
+  right: 100%;
+  left: auto;
+  margin-top: -25px;
+}
+.testing-notification-bar[_ngcontent-ng-c2913155081] {
+  background:
+    linear-gradient(
+      90deg,
+      #205d96 0%,
+      #1a4f7f 100%);
+  color: white;
+  padding: 10px 0;
+  text-align: center;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.testing-notification-bar[_ngcontent-ng-c2913155081]   .container[_ngcontent-ng-c2913155081] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+.testing-notification-bar[_ngcontent-ng-c2913155081]   span[_ngcontent-ng-c2913155081] {
+  font-weight: 500;
+}
+.testing-guide-btn[_ngcontent-ng-c2913155081] {
+  background: white;
+  color: #205d96;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.testing-guide-btn[_ngcontent-ng-c2913155081]:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.bug-hunting-btn[_ngcontent-ng-c2913155081] {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.bug-hunting-btn[_ngcontent-ng-c2913155081]:hover {
+  background: #c82333;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+/*# sourceMappingURL=/header.component.css.map */</style><style>
+
+.chat-widget[_ngcontent-ng-c208528153] {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    sans-serif;
+}
+.chat-toggle-btn[_ngcontent-ng-c208528153] {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #1E6098;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(30, 96, 152, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.chat-toggle-btn[_ngcontent-ng-c208528153]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(30, 96, 152, 0.5);
+}
+.chat-toggle-btn[_ngcontent-ng-c208528153]:active {
+  transform: scale(0.95);
+}
+.chat-window[_ngcontent-ng-c208528153] {
+  width: 360px;
+  height: 500px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: _ngcontent-ng-c208528153_slideUp 0.3s ease;
+}
+@keyframes _ngcontent-ng-c208528153_slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.chat-header[_ngcontent-ng-c208528153] {
+  background-color: #1E6098;
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chat-title[_ngcontent-ng-c208528153] {
+  font-weight: 600;
+  font-size: 16px;
+}
+.chat-close-btn[_ngcontent-ng-c208528153] {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+.chat-close-btn[_ngcontent-ng-c208528153]:hover {
+  opacity: 1;
+}
+.chat-messages[_ngcontent-ng-c208528153] {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #f8f9fa;
+}
+.chat-message[_ngcontent-ng-c208528153] {
+  max-width: 85%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bot-message[_ngcontent-ng-c208528153] {
+  align-self: flex-start;
+}
+.user-message[_ngcontent-ng-c208528153] {
+  align-self: flex-end;
+}
+.message-content[_ngcontent-ng-c208528153] {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.bot-message[_ngcontent-ng-c208528153]   .message-content[_ngcontent-ng-c208528153] {
+  background-color: white;
+  color: #333;
+  border: 1px solid #e0e0e0;
+  border-bottom-left-radius: 4px;
+}
+.user-message[_ngcontent-ng-c208528153]   .message-content[_ngcontent-ng-c208528153] {
+  background-color: #1E6098;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+.message-content.loading[_ngcontent-ng-c208528153] {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+}
+.dot[_ngcontent-ng-c208528153] {
+  width: 8px;
+  height: 8px;
+  background-color: #999;
+  border-radius: 50%;
+  animation: _ngcontent-ng-c208528153_bounce 1.4s infinite ease-in-out both;
+}
+.dot[_ngcontent-ng-c208528153]:nth-child(1) {
+  animation-delay: -0.32s;
+}
+.dot[_ngcontent-ng-c208528153]:nth-child(2) {
+  animation-delay: -0.16s;
+}
+@keyframes _ngcontent-ng-c208528153_bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+.action-buttons[_ngcontent-ng-c208528153] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.action-btn[_ngcontent-ng-c208528153] {
+  background-color: white;
+  border: 1px solid #1E6098;
+  color: #1E6098;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.action-btn[_ngcontent-ng-c208528153]:hover {
+  background-color: #1E6098;
+  color: white;
+}
+.product-list[_ngcontent-ng-c208528153] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.product-card[_ngcontent-ng-c208528153] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.product-card[_ngcontent-ng-c208528153]:hover {
+  border-color: #1E6098;
+  box-shadow: 0 2px 8px rgba(30, 96, 152, 0.15);
+}
+.product-image[_ngcontent-ng-c208528153] {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #f0f0f0;
+}
+.product-info[_ngcontent-ng-c208528153] {
+  flex: 1;
+  min-width: 0;
+}
+.product-name[_ngcontent-ng-c208528153] {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.product-price[_ngcontent-ng-c208528153] {
+  font-size: 12px;
+  color: #1E6098;
+  font-weight: 600;
+}
+.chat-input-container[_ngcontent-ng-c208528153] {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e0e0e0;
+  background: white;
+}
+.chat-input[_ngcontent-ng-c208528153] {
+  flex: 1;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 10px 16px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.chat-input[_ngcontent-ng-c208528153]:focus {
+  border-color: #1E6098;
+}
+.chat-send-btn[_ngcontent-ng-c208528153] {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #1E6098;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.chat-send-btn[_ngcontent-ng-c208528153]:hover:not(:disabled) {
+  background-color: #175a8a;
+}
+.chat-send-btn[_ngcontent-ng-c208528153]:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.chat-send-btn[_ngcontent-ng-c208528153]:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+.hidden-file-input[_ngcontent-ng-c208528153] {
+  display: none;
+}
+@media (max-width: 420px) {
+  .chat-widget[_ngcontent-ng-c208528153] {
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+  }
+  .chat-window[_ngcontent-ng-c208528153] {
+    width: 100%;
+    height: calc(100vh - 80px);
+    max-height: 600px;
+  }
+}
+/*# sourceMappingURL=/chat-widget.component.css.map */</style><style>
+
+.live-widget[_ngcontent-ng-c4222135567] {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9998;
+  font-family: inherit;
+}
+.live-toggle-btn[_ngcontent-ng-c4222135567] {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: #dc3545;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.live-toggle-btn[_ngcontent-ng-c4222135567]:hover {
+  transform: scale(1.05);
+}
+.live-toggle-btn.active[_ngcontent-ng-c4222135567] {
+  background: #495057;
+}
+.live-badge[_ngcontent-ng-c4222135567] {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #212529;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+.live-window[_ngcontent-ng-c4222135567] {
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+}
+.live-header[_ngcontent-ng-c4222135567] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #212529;
+  color: #fff;
+}
+.live-title[_ngcontent-ng-c4222135567] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.live-dot[_ngcontent-ng-c4222135567] {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6c757d;
+}
+.live-dot.on[_ngcontent-ng-c4222135567] {
+  background: #28d17c;
+  box-shadow: 0 0 0 0 rgba(40, 209, 124, 0.7);
+  animation: _ngcontent-ng-c4222135567_live-pulse 1.8s infinite;
+}
+@keyframes _ngcontent-ng-c4222135567_live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(40, 209, 124, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(40, 209, 124, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(40, 209, 124, 0);
+  }
+}
+.live-close-btn[_ngcontent-ng-c4222135567] {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.live-close-btn[_ngcontent-ng-c4222135567]:hover {
+  opacity: 1;
+}
+.live-stats[_ngcontent-ng-c4222135567] {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+.live-stats[_ngcontent-ng-c4222135567]    > div[_ngcontent-ng-c4222135567] {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.live-stat-value[_ngcontent-ng-c4222135567] {
+  font-size: 20px;
+  font-weight: 700;
+  color: #212529;
+}
+.live-stat-label[_ngcontent-ng-c4222135567] {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #868e96;
+}
+.live-feed[_ngcontent-ng-c4222135567] {
+  overflow-y: auto;
+  padding: 6px 0;
+  flex: 1;
+}
+.live-item[_ngcontent-ng-c4222135567] {
+  padding: 8px 14px;
+  border-bottom: 1px solid #f1f3f5;
+  animation: _ngcontent-ng-c4222135567_live-slide-in 0.35s ease;
+}
+.live-item[_ngcontent-ng-c4222135567]:last-child {
+  border-bottom: none;
+}
+@keyframes _ngcontent-ng-c4222135567_live-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+    background: #fff5f5;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    background: transparent;
+  }
+}
+.live-item-main[_ngcontent-ng-c4222135567] {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.live-item-name[_ngcontent-ng-c4222135567] {
+  font-weight: 600;
+  color: #212529;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.live-badge-tag[_ngcontent-ng-c4222135567] {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  vertical-align: middle;
+}
+.live-badge-tag.sold-out[_ngcontent-ng-c4222135567] {
+  background: #f1d0d0;
+  color: #b02a37;
+}
+.live-badge-tag.low-stock[_ngcontent-ng-c4222135567] {
+  background: #fff3cd;
+  color: #997404;
+}
+.live-item-amount[_ngcontent-ng-c4222135567] {
+  font-weight: 700;
+  color: #dc3545;
+  white-space: nowrap;
+}
+.live-item-sub[_ngcontent-ng-c4222135567] {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #868e96;
+}
+.live-empty[_ngcontent-ng-c4222135567] {
+  padding: 28px 14px;
+  text-align: center;
+  color: #adb5bd;
+  font-size: 13px;
+}
+.live-footer[_ngcontent-ng-c4222135567] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  font-size: 11px;
+  color: #868e96;
+}
+.live-clear-btn[_ngcontent-ng-c4222135567] {
+  background: none;
+  border: none;
+  color: #dc3545;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+/*# sourceMappingURL=/live-activity-widget.component.css.map */</style><style>
+
+.discounted[_ngcontent-ng-c2879330868] {
+  text-decoration: line-through;
+  font-style: italic;
+  color: red;
+  font-size: 80%;
+}
+/*# sourceMappingURL=/cart.component.css.map */</style></head>
+<body>
+  <app-root ng-version="20.0.5"><div data-test="notification-bar" class="text-center p-2 bg-dark text-white"> View the <a target="_blank" href="https://testsmith-io.github.io/practice-software-testing/#/" class="text-white">Documentation</a> for this application.
+</div><app-header _nghost-ng-c2913155081=""><div _ngcontent-ng-c2913155081="" class="testing-notification-bar"><div _ngcontent-ng-c2913155081="" class="container"><span _ngcontent-ng-c2913155081="">Practice Black Box Testing &amp; Bug Hunting</span><button _ngcontent-ng-c2913155081="" class="testing-guide-btn"> Testing Guide </button><!--container--></div></div><nav _ngcontent-ng-c2913155081="" class="navbar navbar-expand-lg navbar-light bg-light"><div _ngcontent-ng-c2913155081="" class="container"><a _ngcontent-ng-c2913155081="" href="/" class="navbar-brand" title="Practice Software Testing - Toolshop"><svg _ngcontent-ng-c2913155081="" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="55 35 808.6 160" xml:space="preserve" style="width: 280px;"><g _ngcontent-ng-c2913155081="" transform="translate(-100 -390)"><path _ngcontent-ng-c2913155081="" d="m832.2 581h-194.8c-12.1 0-21.8-9.8-21.8-21.8v-19c0-12.1 9.8-21.8 21.8-21.8h194.8c12.1 0 21.8 9.8 21.8 21.8v19c0 12-9.8 21.8-21.8 21.8z" class="st0"></path><path _ngcontent-ng-c2913155081="" d="m685.3 562.1-1-0.1-0.3-0.1-0.3-0.3-0.1-0.6-0.1-0.9v-0.4l-0.1-0.5v-0.9l0.1-0.5v-0.6l0.1-0.5v-0.4-0.4-0.5-0.5-0.5-1-0.5l0.1-0.5v-0.5l-0.1-0.4 0.1-0.5v-0.5-1l-0.1-0.5 0.1-0.5v-0.4l0.1-0.4v-0.6-0.4l0.1-0.5v-0.2l-0.1-0.5v-0.6-0.4-0.5-0.5-0.3-0.6l-0.1-0.3 0.1-1v-0.5-0.4-0.4-0.6l-0.1-0.4 0.1-0.4-0.1-0.6v-0.5-0.5l0.1-0.4-0.1-0.6v-0.9l0.2-0.3 0.3-0.3 0.4-0.1 0.9-0.1h0.5 0.4 0.6 0.3 0.5l0.5-0.1 0.5 0.1h0.3 0.5 0.5l0.5-0.1h0.6 0.4l0.4 0.1 0.5-0.1 0.5 0.1h0.5l0.9-0.1 0.9 0.1h0.4l0.5 0.1 0.9 0.2 0.5 0.1 0.3 0.1 0.5 0.1 0.5 0.2 1.2 0.6 0.3 0.2 0.4 0.3 0.5 0.2 1 1 0.2 0.3 0.3 0.3 0.2 0.4 0.3 0.4 0.2 0.5 0.4 0.8 0.1 0.4 0.4 1 0.1 0.3v0.6l0.1 0.3 0.2 1v0.4 1l-0.1 0.4v0.5 0.5 0.4 0.4l-0.1 0.6v0.5 0.5l-0.1 0.3 0.1 0.5v0.5l-0.1 0.6v0.4 1 0.8l-0.1 0.6-0.1 0.4v0.5l-0.2 0.5-0.1 0.4-0.2 0.5-0.1 0.4-0.5 0.9-0.2 0.3-0.2 0.4-0.3 0.5-1 0.9-0.3 0.3-0.4 0.3-0.3 0.3-0.4 0.3-0.3 0.2-0.4 0.1-0.3 0.3-0.4 0.1-0.5 0.2-0.4 0.1-0.5 0.1-0.4 0.1-0.6 0.1h-0.3l-0.6 0.1h-1l-0.4 0.2h-0.9-0.4-0.6l-0.4-0.1-0.4 0.1h-0.5l-0.6 0.1h-0.3l-0.5-0.1-0.4-0.1h-0.5l-0.4 0.1-0.4-0.1-0.5 0.1h-1l-0.5-0.1-0.4 0.1zm5.9-4.6h0.5 0.5 0.5 0.6l0.9-0.1h0.5 0.4l1-0.2 1-0.4 0.4-0.2 0.5-0.2 0.3-0.2 0.4-0.3 0.7-0.7 0.3-0.8 0.2-0.4 0.1-0.4 0.2-0.5 0.1-0.5v-0.5l-0.1-0.9v-0.5-0.3l0.1-0.5v-1-0.4-0.6-0.4-0.6-0.5-0.9-0.6-0.8l-0.1-0.5v-0.6l-0.2-0.3-0.1-0.5-0.2-0.5-0.2-0.3-0.2-0.4-0.3-0.3-0.3-0.4-0.3-0.2-0.5-0.3-0.3-0.2-0.4-0.2-0.5-0.2-0.4-0.2-0.6-0.1h-0.4-0.5l-0.4-0.1-1 0.1h-0.4-0.5l-0.5-0.1-0.6 0.1h-0.3l-1-0.1-0.5 0.1-0.6-0.1-0.3 0.1-0.1 0.1v0.4 0.5l-0.1 0.3 0.1 0.5v0.5 0.4 0.6l0.1 0.3v0.6 0.5 0.4l-0.1 0.5v0.4 0.5 0.5l0.1 0.5v0.3l-0.1 0.5v0.5l0.1 0.6-0.1 0.4v0.5 0.6l0.1 0.4-0.1 0.9 0.1 0.5v0.5 0.5 0.5l-0.1 0.4v0.4l0.1 0.6-0.1 0.4 0.1 0.4-0.1 0.5v0.5 0.4 0.5 0.3l0.1 0.1h0.4l1-0.1h0.4l0.6 0.1 0.1-0.1z" class="st1"></path><path _ngcontent-ng-c2913155081="" d="m715.5 562.1-0.5-0.1-0.5 0.1-0.9-0.1-0.5 0.1h-0.6-0.5-0.5-0.8l-0.5-0.2-0.2-0.3-0.2-0.5v-0.8l0.1-0.6v-0.4l-0.1-0.5v-1.4l0.1-0.4-0.1-0.5 0.1-0.5v-0.6l0.1-0.4v-0.4-0.5-0.5l-0.1-0.5 0.1-0.4-0.1-0.6 0.1-0.4v-0.5l-0.1-0.6 0.1-0.4-0.1-0.6v-0.4-0.5-0.4-0.5l-0.1-0.6 0.1-0.4-0.1-0.5v-0.4-0.5l0.2-0.4 0.1-0.4-0.1-0.4v-1-0.5-0.5-0.4l-0.1-0.5v-0.6-0.4-0.9l0.1-0.4-0.1-0.6v-0.4-0.6-0.4l0.1-0.6v-0.4-0.9l0.2-0.4 0.3-0.4 0.3-0.1h1l0.4-0.1h0.5l0.5 0.1h0.5 0.5l0.9 0.1 0.4-0.1h0.5l0.4 0.1 0.5-0.1h0.4 0.5 0.5l0.4 0.1 0.6-0.1 0.5 0.1h0.4l0.6-0.1h0.5 0.4l0.4 0.1h0.5l0.4-0.1 0.5 0.1h0.5l0.4-0.1h0.6 0.5l0.9-0.1 0.9 0.1 0.5 0.1 0.5 0.7v0.9 0.5l-0.1 0.5 0.1 0.9-0.2 0.4-0.4 0.4-0.4 0.1-0.8-0.1h-1.4l-0.6 0.1h-0.4l-0.5-0.1-1 0.1h-0.4l-0.5-0.1-0.5 0.1-0.4-0.1-0.4 0.1-0.4 0.3h-0.5l-0.4-0.1h-0.9l-1 0.1h-1l-0.5-0.1-0.4 0.1h-0.3v0.4l-0.1 0.4v0.4 0.4 0.5l0.1 0.5v0.5l-0.1 0.4v0.5l0.1 0.5-0.1 0.4 0.1 0.5-0.1 0.4v0.5 0.4h0.1 0.3l0.6 0.1h0.3 0.5 0.6 0.5l0.4-0.1 0.4 0.1h0.6l0.5-0.1h0.4 1 0.4 0.5l0.4 0.1 0.5-0.1 0.5 0.1 0.5-0.1 0.4 0.1h0.5l0.9-0.1 0.4 0.2 0.4 0.3v0.3l0.1 1v0.4l-0.1 0.6v0.9l-0.1 0.5-0.2 0.3-0.5 0.2h-0.9-0.5-0.4-0.5l-0.5 0.1h-0.4l-0.5-0.1h-0.5-0.4-0.4-0.5-0.5l-0.4-0.1-0.5 0.1h-0.3l-0.5-0.1-0.5 0.1h-0.4l-0.5 0.1h-0.5-0.4-0.3l-0.1 0.1v0.3 0.5l-0.1 0.5v0.4 0.6l0.1 0.5v0.4 0.5l-0.1 0.4 0.1 0.5v0.9l-0.1 0.6 0.1 0.5-0.1 0.3 0.1 0.1h0.4l0.4-0.1 0.5 0.1h0.4 0.6l0.4 0.1 0.6-0.1h0.4l0.5 0.1h1l0.6-0.1h0.5 0.4 0.5l0.4 0.1 1.4-0.1 0.5 0.1 0.6-0.1h0.5l0.4 0.1 0.5-0.1h0.5 0.9l0.4 0.2 0.3 0.3 0.1 0.5 0.1 0.9v0.5l-0.1 0.4-0.1 0.9-0.1 0.5-0.3 0.3-1.4 0.1-0.4 0.1-0.5-0.1-0.4 0.1-0.8-0.3-0.6 0.1h-0.4l-0.4-0.1h-0.5-0.6l-0.4 0.1h-0.5-0.4l-0.5-0.1h-0.4l-0.6 0.1h-0.5-1.2-0.5-0.5-0.5-0.4-0.6z" class="st1"></path><path _ngcontent-ng-c2913155081="" d="m754.5 543.7-0.3 0.3-0.2 0.4-0.2 0.5-0.2 0.4-0.3 0.3-0.1 0.5-0.2 0.5-0.3 0.4-0.3 0.3-0.1 0.5-0.6 0.7-0.6 1.2-0.3 0.3-0.2 0.4-0.3 0.5-0.2 0.4-0.3 0.3-0.2 0.5-0.1 0.3-0.3 0.4-0.2 0.4-0.4 0.4-0.8 1.6-0.3 0.3-0.6 0.2h-0.7-0.2l-0.9 0.1-0.5-0.2-0.3-0.3-0.5-0.7-0.2-0.4-0.2-0.5-0.2-0.3-0.3-0.5-0.6-1.2-0.3-0.3-0.2-0.4-0.3-0.4-0.2-0.4-0.2-0.3-0.3-0.4-0.4-0.8-0.5-0.8-0.3-0.4-0.2-0.4-0.2-0.3-0.2-0.5-0.2-0.3-0.3-0.4-0.2-0.5-0.4-0.8 0.1-0.3-0.2-0.3-0.2 0.1v0.3 0.2 0.6 0.3 0.4 0.4 1.4 0.4 0.6l0.1 0.8-0.1 0.6 0.1 0.5v0.3 0.5 0.5l-0.1 0.5 0.1 0.4-0.1 1 0.1 0.4v0.6 0.4l0.1 0.5-0.1 0.5 0.1 0.4v0.6 0.5l-0.1 0.4v0.5 0.5 0.4 0.5 0.5 0.9l-0.2 0.5-0.3 0.2-0.5 0.1-0.9 0.1-0.4 0.1-0.4-0.1h-0.9l-0.4-0.1-0.4-0.4v-0.3l-0.2-0.9 0.1-0.5v-0.4-0.6-0.5-0.4l0.1-0.5v-0.4-0.6-0.4l-0.1-1 0.1-0.4v-0.6l-0.1-0.3 0.1-0.6v-0.5-0.3l-0.1-0.6v-0.3-0.6-0.4l-0.1-0.6 0.1-0.4v-0.4-0.5-0.5l0.1-0.5v-0.9-0.5l-0.1-0.5 0.1-0.4-0.1-0.5v-0.4-0.5l0.1-0.4v-0.5-1l-0.1-0.4 0.1-0.5-0.1-0.4v-0.5-0.5-0.5l0.1-0.5v-0.6l-0.1-0.4v-0.6-0.4-0.6l0.1-0.8 0.1-0.4 0.3-0.4 0.4-0.1 0.9-0.1h0.4 0.4 0.9l0.4 0.1 0.4 0.2 0.3 0.4 0.4 0.8 0.3 0.3 0.4 0.8 0.2 0.5 0.3 0.4 0.2 0.4 0.3 0.3 0.2 0.4 0.2 0.5 0.2 0.4 0.2 0.3 0.6 1.2 0.3 0.4 0.4 0.7 0.3 0.5 0.2 0.4 0.2 0.3 0.3 0.4 0.2 0.4 0.3 0.4 0.2 0.4 0.3 0.4 0.9 1.8 0.2 0.3 0.2 0.5 0.2 0.4 0.3 0.4 0.2 0.6h0.2l0.4-0.7 0.3-0.4 0.1-0.4 0.3-0.4 0.2-0.4 0.3-0.3 0.2-0.5 0.2-0.4 0.3-0.4 0.3-0.5 0.3-0.3 0.2-0.5 0.4-0.8 0.3-0.3 0.2-0.4 0.3-0.4 0.1-0.5 0.3-0.3 0.2-0.6 0.2-0.3 0.3-0.4 0.2-0.4 0.4-0.4 0.1-0.5 0.4-0.4 0.2-0.4 0.2-0.5 0.3-0.3 0.2-0.6 0.3-0.3 0.2-0.4 0.2-0.5 0.6-0.7 0.2-0.3 0.3-0.2 0.5-0.1h0.9 0.5 0.4 0.9l0.4 0.2 0.4 0.3 0.2 0.4v0.9 0.5l0.1 0.3-0.1 0.5v1l0.1 0.5v0.4l-0.1 0.6v0.9l0.1 0.6v0.9l-0.1 0.5v0.4 0.5l0.1 0.5v0.4l-0.1 0.5 0.1 0.4v0.6 0.4l-0.1 0.5v0.5l0.1 0.4v0.5 0.4l0.1 0.6v0.4 1 0.5 0.5 0.6 0.3l0.1 0.6v0.4 0.5 0.6l-0.1 0.5v0.6l0.1 0.4v0.5 0.5 0.4l0.1 0.4v0.6l0.1 0.5v0.4l-0.1 0.5v0.5 0.9l-0.2 0.4-0.3 0.4h-0.3-1-1l-1-0.1h-0.4l-0.2-0.3-0.2-0.5v-0.9-0.4-0.5-0.4l0.1-0.5-0.1-0.5v-0.6-0.4-0.6-0.4-0.4-0.6-0.3l-0.1-0.6v-0.5-0.8-0.5-0.4-0.4l0.1-0.5v-0.4l-0.1-0.5 0.1-0.6v-0.5l-0.1-0.9 0.1-0.5v-0.4-0.4l0.1-0.6v-0.3l0.1-0.5v-0.5l0.1-0.5v-1l-0.2-0.1-1 0.2z" class="st1"></path><path _ngcontent-ng-c2913155081="" d="m775.1 562.7h-0.4l-0.4-0.1-0.5-0.1h-0.4l-0.6-0.1h-0.5l-0.8-0.2-0.5-0.2-0.3-0.2-0.9-0.2-0.5-0.2-0.4-0.3-0.3-0.1-0.4-0.4-0.4-0.2-0.2-0.4-0.3-0.2-0.4-0.3-0.3-0.4-0.3-0.3-0.2-0.4-0.3-0.4-0.2-0.4-0.1-0.5-0.2-0.5-0.4-0.7v-0.5l-0.2-0.4-0.1-0.6v-0.9l-0.1-0.4v-1-0.4-0.5-1-0.5-1l-0.1-0.4v-0.4-0.5-0.6-1.8l0.1-0.6v-0.9-0.4-0.4l0.2-0.9 0.1-0.5v-0.5l0.2-0.3v-0.5l0.6-1.2 0.3-0.3 0.2-0.4 0.3-0.3 0.2-0.4 0.4-0.3 0.6-0.6 0.4-0.3 0.4-0.2 0.3-0.3 0.4-0.3 0.4-0.1 0.4-0.3 0.4-0.1 1-0.4 0.4-0.1 0.5-0.2 0.5-0.1h0.9l0.4-0.2 0.5 0.1h0.4l1-0.1h0.5 0.4l1 0.1 0.4 0.2h0.5l0.4 0.2 0.6 0.1 0.5 0.2h0.4l0.8 0.4 0.5 0.3 0.4 0.2 0.3 0.3 0.5 0.2 0.2 0.2 0.5 0.4 0.6 0.6 0.4 0.3 0.2 0.3 0.3 0.5 0.8 1.6 0.1 0.4 0.2 0.5 0.1 0.5 0.2 0.4v0.4l0.1 0.4 0.1 0.9v1 0.5 0.5 0.5 0.4l0.1 0.6v0.5 0.5 0.4l0.1 0.5-0.1 0.5v0.5 1.1 0.4l-0.1 0.5 0.1 0.4-0.1 1v0.5l-0.1 0.4v0.6 0.4 0.4l-0.2 0.5-0.1 0.5-0.2 0.5-0.2 0.4-0.1 0.4-0.3 0.5-0.2 0.4-0.3 0.2-0.2 0.4-0.3 0.4-0.4 0.3-0.6 0.6-0.5 0.2-0.3 0.2-0.5 0.3-0.4 0.3-0.3 0.2-0.4 0.2-0.5 0.2-0.9 0.2-0.4 0.1-0.5 0.2-0.5 0.1-0.4 0.1-0.5 0.1-0.9 0.1-0.5-0.1-1.1-0.4zm1.6-4.6 0.5-0.1 0.4-0.1 0.5-0.1 0.6-0.1 0.3-0.2 0.4-0.2 0.5-0.2 0.4-0.4 0.2-0.3 0.4-0.3 0.2-0.3 0.3-0.5 0.2-0.4 0.2-0.5v-0.5l0.1-0.3 0.1-0.6v-0.9l-0.1-0.5 0.1-0.6v-0.5-0.4-0.5-0.4-0.5l0.1-0.4-0.1-0.5v-0.5-1.1-0.5-0.4l-0.1-0.5 0.1-0.4v-0.9-0.5-0.5l-0.4-0.8-0.2-0.5-0.3-0.4-0.2-0.5-0.7-0.7-0.4-0.2-0.5-0.2-0.4-0.3-0.3-0.2h-0.5l-0.5-0.2h-0.5-0.5l-0.4-0.2-1.5 0.1-0.5 0.1h-0.6l-0.3 0.2-0.6 0.1-0.4 0.2-0.5 0.2-0.7 0.6-0.4 0.3-0.3 0.3-0.3 0.4-0.4 0.8-0.2 0.5v0.5l-0.2 0.4 0.1 0.6v0.9l-0.1 0.5v0.6 0.4 0.5l0.1 0.5-0.1 0.5 0.1 0.5-0.1 0.6v0.5l0.1 0.5v0.4 0.5 0.5 1 0.5 0.9l0.2 0.5v0.4l0.2 0.5 0.1 0.3 0.3 0.4 0.1 0.5 0.3 0.4 1 1 0.4 0.2 0.3 0.2 0.6 0.2 0.4 0.2 0.5 0.2h0.4l0.5 0.1h0.4 1l0.6-0.4z" class="st1"></path></g><polygon _ngcontent-ng-c2913155081="" points="119.8,118.9 109,109 103.8,114.4 120.9,129.3 149.6,97.9 144.1,92.3 	" class="st0"></polygon><g _ngcontent-ng-c2913155081="" class="gear"><path _ngcontent-ng-c2913155081="" d="M178.7,123.1l20.9-3.3V99.7l-20.9-4.2c-1.2-4.4-2.9-8.7-5.2-12.6L186,65.8l-14.2-14.2l-17.7,11.8l0,0
+		c-3.9-2.2-8.1-4-12.4-5.2l-4.2-20.9h-20.1l-3.2,20.9l0,0c-4.5,1.2-8.8,3-12.8,5.2l0,0L83.7,51.6L69.5,65.8L82,82.9l0,0
+		c-2.2,3.9-4,8.1-5.2,12.5l-20.9,4.2v20.1l20.9,3.3l0,0c1.2,4.4,3,8.6,5.2,12.5l0,0l-11.8,17.7l14.2,14.2l17.1-12.5
+		c3.9,2.2,8.1,4,12.6,5.2l0,0l3.2,20.8h20.1l4.2-20.9c4.4-1.2,8.4-2.9,12.3-5.1l17.1,12.5l14.2-14.2l-11.8-17.7
+		C175.7,131.6,177.5,127.5,178.7,123.1L178.7,123.1z M127.7,150.4c-22.8,0-41.3-18.5-41.3-41.3s18.5-41.3,41.3-41.3
+		S169,86.3,169,109.1S150.5,150.4,127.7,150.4z" class="st3"></path></g><path _ngcontent-ng-c2913155081="" d="M231.8,77.8h59v8.8h-25.1v50.1h-8.8V86.6h-25.1V77.8z" class="st3"></path><path _ngcontent-ng-c2913155081="" d="M307.4,77.8H345c2.9,0,5.5,1,7.5,3.1c2.1,2.1,3.1,4.6,3.1,7.5v37.7c0,2.9-1,5.5-3.1,7.5
+		c-2.1,2.1-4.6,3.1-7.5,3.1h-37.7c-2.9,0-5.5-1-7.5-3.1c-2.1-2.1-3.1-4.6-3.1-7.5V88.4c0-2.9,1-5.5,3.1-7.5
+		C301.9,78.8,304.4,77.8,307.4,77.8z M307.4,127.9H345c0.5,0,0.9-0.2,1.3-0.5c0.4-0.4,0.5-0.8,0.5-1.3V88.4c0-0.5-0.2-0.9-0.5-1.3
+		c-0.4-0.4-0.8-0.5-1.3-0.5h-37.7c-0.5,0-0.9,0.2-1.3,0.5c-0.4,0.4-0.5,0.8-0.5,1.3v37.7c0,0.5,0.2,0.9,0.5,1.3
+		C306.4,127.8,306.9,127.9,307.4,127.9z" class="st3"></path><path _ngcontent-ng-c2913155081="" d="M375.2,77.8h37.7c2.9,0,5.5,1,7.5,3.1c2.1,2.1,3.1,4.6,3.1,7.5v37.7c0,2.9-1,5.5-3.1,7.5
+		c-2.1,2.1-4.6,3.1-7.5,3.1h-37.7c-2.9,0-5.5-1-7.5-3.1c-2.1-2.1-3.1-4.6-3.1-7.5V88.4c0-2.9,1-5.5,3.1-7.5
+		C369.7,78.8,372.2,77.8,375.2,77.8z M375.2,127.9h37.7c0.5,0,0.9-0.2,1.3-0.5c0.4-0.4,0.5-0.8,0.5-1.3V88.4c0-0.5-0.2-0.9-0.5-1.3
+		c-0.4-0.4-0.8-0.5-1.3-0.5h-37.7c-0.5,0-0.9,0.2-1.3,0.5c-0.4,0.4-0.5,0.8-0.5,1.3v37.7c0,0.5,0.2,0.9,0.5,1.3
+		C374.3,127.8,374.7,127.9,375.2,127.9z" class="st3"></path><path _ngcontent-ng-c2913155081="" d="M432.6,136.8V77.7h8.8v50.2h50.1v8.8h-58.9V136.8z" class="st3"></path><path _ngcontent-ng-c2913155081="" d="M554.9,89.9v5.5H542v-4.8h-33.4v10.3h34.2c3.3,0,6.2,1.2,8.6,3.6c2.4,2.4,3.6,5.2,3.6,8.6v11.6
+		c0,3.3-1.2,6.2-3.6,8.6c-2.4,2.4-5.2,3.6-8.6,3.6H508c-3.3,0-6.2-1.2-8.6-3.5c-2.4-2.3-3.6-5.2-3.6-8.6v-5.5h12.7v4.8H542v-10.3
+		h-34c-3.3,0-6.2-1.2-8.6-3.5c-2.4-2.3-3.6-5.2-3.6-8.6V90.1c0-3.4,1.2-6.3,3.6-8.6c2.4-2.3,5.2-3.5,8.6-3.5h34.7
+		c3.3,0,6.2,1.2,8.6,3.6C553.7,83.7,554.9,86.6,554.9,89.9z" class="st4"></path><path _ngcontent-ng-c2913155081="" d="M611.2,77.8h12.7v59h-12.7v-23.1h-34.8v23.1h-12.7v-59h12.7v23.1h34.8V77.8z" class="st4"></path><path _ngcontent-ng-c2913155081="" d="M645.3,77.8H680c3.3,0,6.2,1.2,8.6,3.6c2.4,2.4,3.6,5.2,3.6,8.6v34.7c0,3.3-1.2,6.2-3.6,8.6
+		c-2.4,2.4-5.2,3.6-8.6,3.6h-34.7c-3.4,0-6.3-1.2-8.6-3.5s-3.5-5.2-3.5-8.6V90.1c0-3.4,1.2-6.3,3.5-8.6
+		C639,79,641.9,77.8,645.3,77.8z M645.9,90.6V124h33.4V90.6H645.9z" class="st4"></path><path _ngcontent-ng-c2913155081="" d="M701.2,77.9H748c3.3,0,6.2,1.2,8.6,3.6c2.4,2.4,3.6,5.2,3.6,8.6v15.2c0,3.3-1.2,6.2-3.6,8.6
+		c-2.4,2.4-5.3,3.6-8.6,3.6l-34.1,0.1c0.2,0,0.2,0.2,0.2,0.5c-0.1,0-0.2,0-0.2-0.1v18.9h-12.7V77.9z M713.8,90.6v14h33.4v-14H713.8z
+		" class="st4"></path></svg></a><button _ngcontent-ng-c2913155081="" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler"><span _ngcontent-ng-c2913155081="" class="navbar-toggler-icon"></span></button><div _ngcontent-ng-c2913155081="" id="navbarSupportedContent" class="collapse navbar-collapse"><ul _ngcontent-ng-c2913155081="" role="menubar" aria-label="Main menu" class="navbar-nav ms-auto mb-2 mb-lg-0"><li _ngcontent-ng-c2913155081="" role="menuitem" class="nav-item"><a _ngcontent-ng-c2913155081="" data-test="nav-home" aria-current="page" href="/" class="nav-link active">Home</a></li><li _ngcontent-ng-c2913155081="" role="menuitem" class="nav-item dropdown"><button _ngcontent-ng-c2913155081="" type="button" data-test="nav-categories" data-bs-toggle="dropdown" aria-expanded="false" class="nav-link dropdown-toggle btn-link-style"> Categories </button><ul _ngcontent-ng-c2913155081="" aria-label="nav-categories" class="dropdown-menu"><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-hand-tools" routerlink="/category/hand-tools" class="dropdown-item" href="/category/hand-tools">Hand Tools</a></li><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-power-tools" routerlink="/category/power-tools" class="dropdown-item" href="/category/power-tools">Power Tools</a></li><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-other" routerlink="/category/other" class="dropdown-item" href="/category/other">Other</a></li><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-special-tools" routerlink="/category/special-tools" class="dropdown-item" href="/category/special-tools">Special Tools</a></li><li _ngcontent-ng-c2913155081=""><hr _ngcontent-ng-c2913155081="" class="dropdown-divider"></li><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-rentals" routerlink="/rentals" class="dropdown-item" href="/rentals">Rentals</a></li></ul></li><li _ngcontent-ng-c2913155081="" role="menuitem" class="nav-item"><a _ngcontent-ng-c2913155081="" data-test="nav-contact" routerlink="/contact" class="nav-link" href="/contact">Contact</a></li><!--container--><li _ngcontent-ng-c2913155081="" role="menuitem" class="nav-item dropdown"><button _ngcontent-ng-c2913155081="" type="button" data-test="nav-menu" id="menu" data-bs-toggle="dropdown" aria-expanded="false" class="nav-link dropdown-toggle btn-link-style"> Maria Brown </button><ul _ngcontent-ng-c2913155081="" aria-labelledby="menu" class="dropdown-menu"><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-my-account" routerlink="/account" class="dropdown-item" href="/account">My account</a></li><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-my-favorites" routerlink="/account/favorites" class="dropdown-item" href="/account/favorites">My favorites</a></li><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-my-profile" routerlink="/account/profile" class="dropdown-item" href="/account/profile">My profile</a></li><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-my-invoices" routerlink="/account/invoices" class="dropdown-item" href="/account/invoices">My invoices</a></li><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-my-messages" routerlink="/account/messages" class="dropdown-item" href="/account/messages">My messages</a></li><li _ngcontent-ng-c2913155081=""><hr _ngcontent-ng-c2913155081="" class="dropdown-divider"></li><li _ngcontent-ng-c2913155081=""><a _ngcontent-ng-c2913155081="" data-test="nav-sign-out" class="dropdown-item">Sign out</a></li></ul></li><!--container--><!--container--><li _ngcontent-ng-c2913155081="" role="menuitem" class="nav-item"><a _ngcontent-ng-c2913155081="" data-test="nav-cart" aria-label="cart" routerlink="/checkout" class="nav-link" href="/checkout"><fa-icon _ngcontent-ng-c2913155081="" class="ng-fa-icon px-1"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="cart-shopping" class="svg-inline--fa fa-cart-shopping fa-undefined fa-pull-undefined" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"></path></svg></fa-icon><span _ngcontent-ng-c2913155081="" data-test="cart-quantity" id="lblCartCount" class="badge rounded-pill bg-danger">5</span></a></li><!--container--></ul><div _ngcontent-ng-c2913155081="" class="btn-group dropdown"><button _ngcontent-ng-c2913155081="" id="language" type="button" data-test="language-select" aria-label="Select language" data-bs-toggle="dropdown" aria-expanded="false" class="btn nav-link dropdown-toggle"><fa-icon _ngcontent-ng-c2913155081="" class="ng-fa-icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="globe" class="svg-inline--fa fa-globe fa-undefined fa-pull-undefined" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M352 256c0 22.2-1.2 43.6-3.3 64l-185.3 0c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64l185.3 0c2.2 20.4 3.3 41.8 3.3 64zm28.8-64l123.1 0c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64l-123.1 0c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32l-116.7 0c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0l-176.6 0c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0L18.6 160C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192l123.1 0c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64L8.1 320C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6l176.6 0c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352l116.7 0zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6l116.7 0z"></path></svg></fa-icon> EN <span _ngcontent-ng-c2913155081="" class="caret"></span></button><ul _ngcontent-ng-c2913155081="" id="dropdown-animated" role="menu" aria-labelledby="language" class="dropdown-menu dropdown-menu-right"><li _ngcontent-ng-c2913155081="" role="menuitem"><a _ngcontent-ng-c2913155081="" data-test="lang-de" class="dropdown-item">DE</a></li><li _ngcontent-ng-c2913155081="" role="menuitem"><a _ngcontent-ng-c2913155081="" data-test="lang-el" class="dropdown-item">EL</a></li><li _ngcontent-ng-c2913155081="" role="menuitem"><a _ngcontent-ng-c2913155081="" data-test="lang-en" class="dropdown-item">EN</a></li><li _ngcontent-ng-c2913155081="" role="menuitem"><a _ngcontent-ng-c2913155081="" data-test="lang-es" class="dropdown-item">ES</a></li><li _ngcontent-ng-c2913155081="" role="menuitem"><a _ngcontent-ng-c2913155081="" data-test="lang-fr" class="dropdown-item">FR</a></li><li _ngcontent-ng-c2913155081="" role="menuitem"><a _ngcontent-ng-c2913155081="" data-test="lang-nl" class="dropdown-item">NL</a></li><li _ngcontent-ng-c2913155081="" role="menuitem"><a _ngcontent-ng-c2913155081="" data-test="lang-tr" class="dropdown-item">TR</a></li></ul></div></div></div></nav><!--container--></app-header><div class="container"><router-outlet></router-outlet><app-checkout class="ng-star-inserted"><aw-wizard class="horizontal ng-star-inserted"><aw-wizard-navigation-bar class="horizontal large-filled-symbols ng-star-inserted"><ul class="steps-4 steps-indicator"><li class="ng-star-inserted done navigable"><a><div class="label"><!--container-->Cart<!--ng-container--><!--container--></div><div class="step-indicator"><!--container-->1<!--ng-container--><!--container--></div></a></li><li class="ng-star-inserted done navigable"><a><div class="label"><!--container-->Sign in<!--ng-container--><!--container--></div><div class="step-indicator"><!--container-->2<!--ng-container--><!--container--></div></a></li><li class="ng-star-inserted done navigable"><a><div class="label"><!--container-->Billing Address<!--ng-container--><!--container--></div><div class="step-indicator"><!--container-->3<!--ng-container--><!--container--></div></a></li><li class="ng-star-inserted current done completed"><a><div class="label"><!--container-->Payment<!--ng-container--><!--container--></div><div class="step-indicator"><!--container-->4<!--ng-container--><!--container--></div></a></li><!--container--></ul></aw-wizard-navigation-bar><!--container--><div class="wizard-steps horizontal"><aw-wizard-step hidden=""><app-cart _nghost-ng-c2879330868=""><div _ngcontent-ng-c2879330868="" class="ng-star-inserted"><table _ngcontent-ng-c2879330868="" class="table table-hover"><thead _ngcontent-ng-c2879330868=""><tr _ngcontent-ng-c2879330868=""><th _ngcontent-ng-c2879330868="" scope="col" class="col-md-5">Item</th><th _ngcontent-ng-c2879330868="" scope="col" class="col-md-2">Quantity</th><th _ngcontent-ng-c2879330868="" scope="col" class="col-md-2 text-end">Price</th><th _ngcontent-ng-c2879330868="" scope="col" class="col-md-2 text-end">Total</th><th _ngcontent-ng-c2879330868="" scope="col" class="col-md-1"></th></tr></thead><tbody _ngcontent-ng-c2879330868=""><tr _ngcontent-ng-c2879330868="" class="ng-star-inserted"><td _ngcontent-ng-c2879330868="" class="col-md-4"><span _ngcontent-ng-c2879330868="" data-test="product-title" class="product-title">aqa888561429f81 Hammer&nbsp;<!--container--></span><br _ngcontent-ng-c2879330868=""><!--container--></td><td _ngcontent-ng-c2879330868="" class="col-md-2 align-middle"><label _ngcontent-ng-c2879330868="" class="visually-hidden" for="quantity-01m99a7vb21jqzr9e99ra5arz9">Quantity for aqa888561429f81 Hammer</label><input _ngcontent-ng-c2879330868="" type="number" data-test="product-quantity" min="1" class="form-control quantity ng-untouched ng-pristine ng-valid" id="quantity-01m99a7vb21jqzr9e99ra5arz9" max="99"></td><td _ngcontent-ng-c2879330868="" class="col-md-2 text-end"><span _ngcontent-ng-c2879330868="" data-test="product-price">$28.46</span><!--container--><!--container--></td><td _ngcontent-ng-c2879330868="" class="col-md-2 text-end"><span _ngcontent-ng-c2879330868="" data-test="line-price">$142.30</span><!--container--><!--container--></td><td _ngcontent-ng-c2879330868="" class="col-md-1 align-middle"><a _ngcontent-ng-c2879330868="" class="btn btn-danger"><fa-icon _ngcontent-ng-c2879330868="" class="ng-fa-icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="xmark" class="svg-inline--fa fa-xmark fa-undefined fa-pull-undefined" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"></path></svg></fa-icon></a></td></tr><!--container--><!--container--><!--container--><!--container--></tbody><tfoot _ngcontent-ng-c2879330868=""><tr _ngcontent-ng-c2879330868=""><td _ngcontent-ng-c2879330868="" class="col-md-5"></td><td _ngcontent-ng-c2879330868="" class="col-md-2"></td><td _ngcontent-ng-c2879330868="" class="col-md-2 text-end"><strong _ngcontent-ng-c2879330868="">Total</strong></td><td _ngcontent-ng-c2879330868="" data-test="cart-total" class="col-md-2 text-end">$142.30</td><td _ngcontent-ng-c2879330868="" class="col-md-1"></td></tr></tfoot></table><div _ngcontent-ng-c2879330868="" class="d-flex justify-content-between ng-star-inserted"><button _ngcontent-ng-c2879330868="" data-test="continue-shopping" type="button" class="btn btn-secondary">Continue Shopping</button><button _ngcontent-ng-c2879330868="" data-test="proceed-1" type="button" awnextstep="" class="btn btn-success">Proceed to checkout</button></div><!--container--></div><!--container--><!--container--><!--container--></app-cart></aw-wizard-step><aw-wizard-step hidden=""><app-login><div class="container login-container ng-star-inserted"><div class="row"><div class="col-md-6 offset-md-3 login-form-1"><!--container--><p class="ng-star-inserted">Hello Maria Brown, you are already logged in. You can proceed to checkout.</p><div class="float-end ng-star-inserted"><button data-test="proceed-2" type="button" awnextstep="" class="btn btn-success"> Proceed to checkout </button></div><!--container--><!--container--></div></div></div><!--container--></app-login></aw-wizard-step><aw-wizard-step hidden=""><app-address><div class="container login-container ng-star-inserted"><div class="row"><div class="col-md-6 offset-md-3 login-form-1"><h3>Billing Address</h3><form novalidate="" class="ng-valid ng-dirty ng-touched"><div formgroupname="address" class="ng-valid ng-dirty ng-touched"><div class="mb-3"><label for="country" class="form-label">Country</label><select id="country" data-test="country" formcontrolname="country" class="form-select ng-valid ng-dirty ng-touched"><option value="" disabled="" selected="" hidden="">Your country *</option><option value="AL" class="ng-star-inserted">Albania</option><option value="AX" class="ng-star-inserted">Åland Islands</option><option value="DZ" class="ng-star-inserted">Algeria</option><option value="AS" class="ng-star-inserted">American Samoa</option><option value="AD" class="ng-star-inserted">Andorra</option><option value="AO" class="ng-star-inserted">Angola</option><option value="AI" class="ng-star-inserted">Anguilla</option><option value="AQ" class="ng-star-inserted">Antarctica</option><option value="AG" class="ng-star-inserted">Antigua and Barbuda</option><option value="AR" class="ng-star-inserted">Argentina</option><option value="AM" class="ng-star-inserted">Armenia</option><option value="AW" class="ng-star-inserted">Aruba</option><option value="AU" class="ng-star-inserted">Australia</option><option value="AT" class="ng-star-inserted">Austria</option><option value="AZ" class="ng-star-inserted">Azerbaijan</option><option value="BS" class="ng-star-inserted">Bahamas (the)</option><option value="BH" class="ng-star-inserted">Bahrain</option><option value="BD" class="ng-star-inserted">Bangladesh</option><option value="BB" class="ng-star-inserted">Barbados</option><option value="BY" class="ng-star-inserted">Belarus</option><option value="BE" class="ng-star-inserted">Belgium</option><option value="BZ" class="ng-star-inserted">Belize</option><option value="BJ" class="ng-star-inserted">Benin</option><option value="BM" class="ng-star-inserted">Bermuda</option><option value="BT" class="ng-star-inserted">Bhutan</option><option value="BO" class="ng-star-inserted">Bolivia (Plurinational State of)</option><option value="BQ" class="ng-star-inserted">Bonaire, Sint Eustatius and Saba</option><option value="BA" class="ng-star-inserted">Bosnia and Herzegovina</option><option value="BW" class="ng-star-inserted">Botswana</option><option value="BV" class="ng-star-inserted">Bouvet Island</option><option value="BR" class="ng-star-inserted">Brazil</option><option value="IO" class="ng-star-inserted">British Indian Ocean Territory (the)</option><option value="BN" class="ng-star-inserted">Brunei Darussalam</option><option value="BG" class="ng-star-inserted">Bulgaria</option><option value="BF" class="ng-star-inserted">Burkina Faso</option><option value="BI" class="ng-star-inserted">Burundi</option><option value="CV" class="ng-star-inserted">Cabo Verde</option><option value="KH" class="ng-star-inserted">Cambodia</option><option value="CM" class="ng-star-inserted">Cameroon</option><option value="CA" class="ng-star-inserted">Canada</option><option value="KY" class="ng-star-inserted">Cayman Islands (the)</option><option value="CF" class="ng-star-inserted">Central African Republic (the)</option><option value="TD" class="ng-star-inserted">Chad</option><option value="CL" class="ng-star-inserted">Chile</option><option value="CN" class="ng-star-inserted">China</option><option value="CX" class="ng-star-inserted">Christmas Island</option><option value="CC" class="ng-star-inserted">Cocos (Keeling) Islands (the)</option><option value="CO" class="ng-star-inserted">Colombia</option><option value="KM" class="ng-star-inserted">Comoros (the)</option><option value="CD" class="ng-star-inserted">Congo (the Democratic Republic of the)</option><option value="CG" class="ng-star-inserted">Congo (the)</option><option value="CK" class="ng-star-inserted">Cook Islands (the)</option><option value="CR" class="ng-star-inserted">Costa Rica</option><option value="HR" class="ng-star-inserted">Croatia</option><option value="CU" class="ng-star-inserted">Cuba</option><option value="CW" class="ng-star-inserted">Curaçao</option><option value="CY" class="ng-star-inserted">Cyprus</option><option value="CZ" class="ng-star-inserted">Czechia</option><option value="CI" class="ng-star-inserted">Côte d'Ivoire</option><option value="DK" class="ng-star-inserted">Denmark</option><option value="DJ" class="ng-star-inserted">Djibouti</option><option value="DM" class="ng-star-inserted">Dominica</option><option value="DO" class="ng-star-inserted">Dominican Republic (the)</option><option value="EC" class="ng-star-inserted">Ecuador</option><option value="EG" class="ng-star-inserted">Egypt</option><option value="SV" class="ng-star-inserted">El Salvador</option><option value="GQ" class="ng-star-inserted">Equatorial Guinea</option><option value="ER" class="ng-star-inserted">Eritrea</option><option value="EE" class="ng-star-inserted">Estonia</option><option value="SZ" class="ng-star-inserted">Eswatini</option><option value="ET" class="ng-star-inserted">Ethiopia</option><option value="FK" class="ng-star-inserted">Falkland Islands (the) [Malvinas]</option><option value="FO" class="ng-star-inserted">Faroe Islands (the)</option><option value="FJ" class="ng-star-inserted">Fiji</option><option value="FI" class="ng-star-inserted">Finland</option><option value="FR" class="ng-star-inserted">France</option><option value="GF" class="ng-star-inserted">French Guiana</option><option value="PF" class="ng-star-inserted">French Polynesia</option><option value="TF" class="ng-star-inserted">French Southern Territories (the)</option><option value="GA" class="ng-star-inserted">Gabon</option><option value="GM" class="ng-star-inserted">Gambia (the)</option><option value="GE" class="ng-star-inserted">Georgia</option><option value="DE" class="ng-star-inserted">Germany</option><option value="GH" class="ng-star-inserted">Ghana</option><option value="GI" class="ng-star-inserted">Gibraltar</option><option value="GR" class="ng-star-inserted">Greece</option><option value="GL" class="ng-star-inserted">Greenland</option><option value="GD" class="ng-star-inserted">Grenada</option><option value="GP" class="ng-star-inserted">Guadeloupe</option><option value="GU" class="ng-star-inserted">Guam</option><option value="GT" class="ng-star-inserted">Guatemala</option><option value="GG" class="ng-star-inserted">Guernsey</option><option value="GN" class="ng-star-inserted">Guinea</option><option value="GW" class="ng-star-inserted">Guinea-Bissau</option><option value="GY" class="ng-star-inserted">Guyana</option><option value="HT" class="ng-star-inserted">Haiti</option><option value="HM" class="ng-star-inserted">Heard Island and McDonald Islands</option><option value="VA" class="ng-star-inserted">Holy See (the)</option><option value="HN" class="ng-star-inserted">Honduras</option><option value="HK" class="ng-star-inserted">Hong Kong</option><option value="HU" class="ng-star-inserted">Hungary</option><option value="IS" class="ng-star-inserted">Iceland</option><option value="IN" class="ng-star-inserted">India</option><option value="ID" class="ng-star-inserted">Indonesia</option><option value="IR" class="ng-star-inserted">Iran (Islamic Republic of)</option><option value="IQ" class="ng-star-inserted">Iraq</option><option value="IE" class="ng-star-inserted">Ireland</option><option value="IM" class="ng-star-inserted">Isle of Man</option><option value="IL" class="ng-star-inserted">Israel</option><option value="IT" class="ng-star-inserted">Italy</option><option value="JM" class="ng-star-inserted">Jamaica</option><option value="JP" class="ng-star-inserted">Japan</option><option value="JE" class="ng-star-inserted">Jersey</option><option value="JO" class="ng-star-inserted">Jordan</option><option value="KZ" class="ng-star-inserted">Kazakhstan</option><option value="KE" class="ng-star-inserted">Kenya</option><option value="KI" class="ng-star-inserted">Kiribati</option><option value="KP" class="ng-star-inserted">Korea (the Democratic People's Republic of)</option><option value="KR" class="ng-star-inserted">Korea (the Republic of)</option><option value="KW" class="ng-star-inserted">Kuwait</option><option value="KG" class="ng-star-inserted">Kyrgyzstan</option><option value="LA" class="ng-star-inserted">Lao People's Democratic Republic (the)</option><option value="LV" class="ng-star-inserted">Latvia</option><option value="LB" class="ng-star-inserted">Lebanon</option><option value="LS" class="ng-star-inserted">Lesotho</option><option value="LR" class="ng-star-inserted">Liberia</option><option value="LY" class="ng-star-inserted">Libya</option><option value="LI" class="ng-star-inserted">Liechtenstein</option><option value="LT" class="ng-star-inserted">Lithuania</option><option value="LU" class="ng-star-inserted">Luxembourg</option><option value="MO" class="ng-star-inserted">Macao</option><option value="MG" class="ng-star-inserted">Madagascar</option><option value="MW" class="ng-star-inserted">Malawi</option><option value="MY" class="ng-star-inserted">Malaysia</option><option value="MV" class="ng-star-inserted">Maldives</option><option value="ML" class="ng-star-inserted">Mali</option><option value="MT" class="ng-star-inserted">Malta</option><option value="MH" class="ng-star-inserted">Marshall Islands (the)</option><option value="MQ" class="ng-star-inserted">Martinique</option><option value="MR" class="ng-star-inserted">Mauritania</option><option value="MU" class="ng-star-inserted">Mauritius</option><option value="YT" class="ng-star-inserted">Mayotte</option><option value="MX" class="ng-star-inserted">Mexico</option><option value="FM" class="ng-star-inserted">Micronesia (Federated States of)</option><option value="MD" class="ng-star-inserted">Moldova (the Republic of)</option><option value="MC" class="ng-star-inserted">Monaco</option><option value="MN" class="ng-star-inserted">Mongolia</option><option value="ME" class="ng-star-inserted">Montenegro</option><option value="MS" class="ng-star-inserted">Montserrat</option><option value="MA" class="ng-star-inserted">Morocco</option><option value="MZ" class="ng-star-inserted">Mozambique</option><option value="MM" class="ng-star-inserted">Myanmar</option><option value="NA" class="ng-star-inserted">Namibia</option><option value="NR" class="ng-star-inserted">Nauru</option><option value="NP" class="ng-star-inserted">Nepal</option><option value="NL" class="ng-star-inserted">Netherlands (the)</option><option value="NC" class="ng-star-inserted">New Caledonia</option><option value="NZ" class="ng-star-inserted">New Zealand</option><option value="NI" class="ng-star-inserted">Nicaragua</option><option value="NE" class="ng-star-inserted">Niger (the)</option><option value="NG" class="ng-star-inserted">Nigeria</option><option value="NU" class="ng-star-inserted">Niue</option><option value="NF" class="ng-star-inserted">Norfolk Island</option><option value="MP" class="ng-star-inserted">Northern Mariana Islands (the)</option><option value="NO" class="ng-star-inserted">Norway</option><option value="OM" class="ng-star-inserted">Oman</option><option value="PK" class="ng-star-inserted">Pakistan</option><option value="PW" class="ng-star-inserted">Palau</option><option value="PS" class="ng-star-inserted">Palestine, State of</option><option value="PA" class="ng-star-inserted">Panama</option><option value="PG" class="ng-star-inserted">Papua New Guinea</option><option value="PY" class="ng-star-inserted">Paraguay</option><option value="PE" class="ng-star-inserted">Peru</option><option value="PH" class="ng-star-inserted">Philippines (the)</option><option value="PN" class="ng-star-inserted">Pitcairn</option><option value="PL" class="ng-star-inserted">Poland</option><option value="PT" class="ng-star-inserted">Portugal</option><option value="PR" class="ng-star-inserted">Puerto Rico</option><option value="QA" class="ng-star-inserted">Qatar</option><option value="MK" class="ng-star-inserted">Republic of North Macedonia</option><option value="RO" class="ng-star-inserted">Romania</option><option value="RU" class="ng-star-inserted">Russian Federation (the)</option><option value="RW" class="ng-star-inserted">Rwanda</option><option value="RE" class="ng-star-inserted">Réunion</option><option value="BL" class="ng-star-inserted">Saint Barthélemy</option><option value="SH" class="ng-star-inserted">Saint Helena, Ascension and Tristan da Cunha</option><option value="KN" class="ng-star-inserted">Saint Kitts and Nevis</option><option value="LC" class="ng-star-inserted">Saint Lucia</option><option value="MF" class="ng-star-inserted">Saint Martin (French part)</option><option value="PM" class="ng-star-inserted">Saint Pierre and Miquelon</option><option value="VC" class="ng-star-inserted">Saint Vincent and the Grenadines</option><option value="WS" class="ng-star-inserted">Samoa</option><option value="SM" class="ng-star-inserted">San Marino</option><option value="ST" class="ng-star-inserted">Sao Tome and Principe</option><option value="SA" class="ng-star-inserted">Saudi Arabia</option><option value="SN" class="ng-star-inserted">Senegal</option><option value="RS" class="ng-star-inserted">Serbia</option><option value="SC" class="ng-star-inserted">Seychelles</option><option value="SL" class="ng-star-inserted">Sierra Leone</option><option value="SG" class="ng-star-inserted">Singapore</option><option value="SX" class="ng-star-inserted">Sint Maarten (Dutch part)</option><option value="SK" class="ng-star-inserted">Slovakia</option><option value="SI" class="ng-star-inserted">Slovenia</option><option value="SB" class="ng-star-inserted">Solomon Islands</option><option value="SO" class="ng-star-inserted">Somalia</option><option value="ZA" class="ng-star-inserted">South Africa</option><option value="GS" class="ng-star-inserted">South Georgia and the South Sandwich Islands</option><option value="SS" class="ng-star-inserted">South Sudan</option><option value="ES" class="ng-star-inserted">Spain</option><option value="LK" class="ng-star-inserted">Sri Lanka</option><option value="SD" class="ng-star-inserted">Sudan (the)</option><option value="SR" class="ng-star-inserted">Suriname</option><option value="SJ" class="ng-star-inserted">Svalbard and Jan Mayen</option><option value="SE" class="ng-star-inserted">Sweden</option><option value="CH" class="ng-star-inserted">Switzerland</option><option value="SY" class="ng-star-inserted">Syrian Arab Republic</option><option value="TW" class="ng-star-inserted">Taiwan (Province of China)</option><option value="TJ" class="ng-star-inserted">Tajikistan</option><option value="TZ" class="ng-star-inserted">Tanzania, United Republic of</option><option value="TH" class="ng-star-inserted">Thailand</option><option value="TL" class="ng-star-inserted">Timor-Leste</option><option value="TG" class="ng-star-inserted">Togo</option><option value="TK" class="ng-star-inserted">Tokelau</option><option value="TO" class="ng-star-inserted">Tonga</option><option value="TT" class="ng-star-inserted">Trinidad and Tobago</option><option value="TN" class="ng-star-inserted">Tunisia</option><option value="TR" class="ng-star-inserted">Turkey</option><option value="TM" class="ng-star-inserted">Turkmenistan</option><option value="TC" class="ng-star-inserted">Turks and Caicos Islands (the)</option><option value="TV" class="ng-star-inserted">Tuvalu</option><option value="UG" class="ng-star-inserted">Uganda</option><option value="UA" class="ng-star-inserted">Ukraine</option><option value="AE" class="ng-star-inserted">United Arab Emirates (the)</option><option value="GB" class="ng-star-inserted">United Kingdom of Great Britain and Northern Ireland (the)</option><option value="UM" class="ng-star-inserted">United States Minor Outlying Islands (the)</option><option value="US" class="ng-star-inserted">United States of America (the)</option><option value="UY" class="ng-star-inserted">Uruguay</option><option value="UZ" class="ng-star-inserted">Uzbekistan</option><option value="VU" class="ng-star-inserted">Vanuatu</option><option value="VE" class="ng-star-inserted">Venezuela (Bolivarian Republic of)</option><option value="VN" class="ng-star-inserted">Viet Nam</option><option value="VG" class="ng-star-inserted">Virgin Islands (British)</option><option value="VI" class="ng-star-inserted">Virgin Islands (U.S.)</option><option value="WF" class="ng-star-inserted">Wallis and Futuna</option><option value="EH" class="ng-star-inserted">Western Sahara</option><option value="YE" class="ng-star-inserted">Yemen</option><option value="ZM" class="ng-star-inserted">Zambia</option><option value="ZW" class="ng-star-inserted">Zimbabwe</option><!--container--></select></div><small data-test="postcode-lookup-hint" class="text-muted d-block mb-2"> Enter country, postal code and house number. We will fill in the rest automatically. </small><div class="row"><div class="col-md-6 mb-3"><label for="postal_code" class="form-label">Postal code</label><input formcontrolname="postal_code" data-test="postal_code" id="postal_code" type="text" class="form-control ng-valid ng-touched ng-dirty" placeholder="Your Postcode *"></div><div class="col-md-6 mb-3"><label for="house_number" class="form-label">House number</label><input formcontrolname="house_number" data-test="house_number" id="house_number" type="text" class="form-control ng-valid ng-touched ng-dirty" placeholder="e.g. 42 *"></div></div><!--container--><!--container--><div class="mb-3"><label for="street" class="form-label">Street</label><input formcontrolname="street" data-test="street" id="street" type="text" class="form-control ng-valid ng-touched ng-dirty" placeholder="Your Street *"></div><div class="mb-3"><label for="city" class="form-label">City</label><input formcontrolname="city" data-test="city" id="city" type="text" class="form-control ng-valid ng-touched ng-dirty" placeholder="Your City *"></div><div class="mb-3"><label for="state" class="form-label">State</label><input formcontrolname="state" data-test="state" id="state" type="text" class="form-control ng-valid ng-touched ng-dirty" placeholder="State *"></div></div></form><div class="float-end"><button data-test="proceed-3" type="button" awnextstep="" class="btn btn-success">Proceed to checkout </button></div></div></div></div><!--container--></app-address></aw-wizard-step><aw-wizard-completion-step><app-payment><div class="container ng-star-inserted"><div class="row"><!--container--><div class="col-md-6 offset-md-3 login-form-1 ng-star-inserted"><h3>Payment</h3><form novalidate="" class="ng-dirty ng-valid ng-touched"><div class="input-group mb-3"><label for="payment-method" class="visually-hidden">Payment Method</label><select data-test="payment-method" id="payment-method" formcontrolname="payment_method" class="form-select ng-dirty ng-valid ng-touched"><option value="" disabled="">Choose your payment method</option><option value="bank-transfer">Bank Transfer</option><option value="cash-on-delivery">Cash on Delivery</option><option value="credit-card">Credit Card</option><option value="buy-now-pay-later">Buy Now Pay Later</option><option value="gift-card">Gift Card</option></select></div><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><div class="alert alert-success ng-star-inserted"><div data-test="payment-success-message" class="help-block">Payment was successful</div></div><!--container--></form><div class="float-end"><button data-test="finish" type="button" class="btn btn-success"> Confirm </button></div></div><!--container--></div></div><!--container--></app-payment></aw-wizard-completion-step></div><!--container--></aw-wizard><!--container--></app-checkout><!--container--></div><app-footer><footer class="container-fluid text-center bg-light border-top py-2 mt-4 small"><div>This is a DEMO application (<a target="_blank" href="https://github.com/testsmith-io/practice-software-testing">GitHub repo</a>), used for software testing training purpose. | <a routerlink="privacy" href="/privacy">Privacy Policy</a> | Banner photo by <a target="_blank" href="https://unsplash.com/@barnimages">Barn Images</a> on <a target="_blank" href="https://unsplash.com/photos/t5YUoHW6zRo">Unsplash</a>. </div><div class="text-muted"> v6.0.0 | Built 2026-07-05 | Angular 20.0.5 </div></footer><!--container--></app-footer><app-chat-widget _nghost-ng-c208528153=""><div _ngcontent-ng-c208528153="" class="chat-widget"><button _ngcontent-ng-c208528153="" aria-label="Open chat" data-test="chat-toggle" class="chat-toggle-btn"><svg _ngcontent-ng-c208528153="" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path _ngcontent-ng-c208528153="" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></button><!--container--><!--container--></div><!--container--></app-chat-widget><app-live-activity-widget _nghost-ng-c4222135567=""><div _ngcontent-ng-c4222135567="" class="live-widget"><!--container--><button _ngcontent-ng-c4222135567="" type="button" data-test="live-activity-toggle" class="live-toggle-btn" aria-label="Show live shop activity"><svg _ngcontent-ng-c4222135567="" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c4222135567="" d="M4 11a9 9 0 0 1 9 9"></path><path _ngcontent-ng-c4222135567="" d="M4 4a16 16 0 0 1 16 16"></path><circle _ngcontent-ng-c4222135567="" cx="5" cy="19" r="1"></circle></svg><!--container--></button></div></app-live-activity-widget></app-root>
+<script src="polyfills.js" type="module"></script><script src="scripts.js" defer=""></script><script src="main.js" type="module"></script>
+
+<div class="overlay-container" aria-live="polite"><div id="toast-container" class="toast-top-right toast-container"></div></div></body></html>

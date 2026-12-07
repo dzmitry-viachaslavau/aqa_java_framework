@@ -1,0 +1,21 @@
+PUT http://localhost:8091/products/01m99a747rts3dvwjmvqnpae5n/specs/01m99a74jp3b5db6h3mmw3btkv
+HTTP/1.1 422 Unprocessable Content
+Time: 66 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:33:01 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The spec value field must not be greater than 255 characters.",
+    "errors": {
+        "spec_value": [
+            "The spec value field must not be greater than 255 characters."
+        ]
+    }
+}

@@ -1,0 +1,285 @@
+GET http://localhost:8091/products?sort=name%2Casc
+HTTP/1.1 200 OK
+Time: 49 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 22:33:34 GMT
+ETag: "aef25d4d950d29488cb4855b33bb0b79"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01M99A4S9M15P7HY7Y8DAZ7BGE",
+            "name": "Adjustable Wrench",
+            "description": "Chrome vanadium steel adjustable wrench with a smooth-action worm gear jaw mechanism that opens to a generous 30mm capacity for versatile bolt, nut, and fitting work. The precision-machined worm gear ensures the movable jaw stays firmly locked in position under heavy torque loads, eliminating the slipping and rounding common with lesser tools. Laser-etched metric and imperial scales on the jaw face allow for quick size identification without a separate caliper or ruler. The slim-profile head design fits into recessed areas and tight clearances where a standard box wrench cannot reach. A corrosion-resistant chrome finish protects against rust and makes the wrench easy to wipe clean after greasy jobs. A workshop essential for plumbers, mechanics, and assembly technicians who work with multiple fastener sizes throughout the day.",
+            "price": 20.33,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNVB",
+                "by_name": "Recha Oktaviani",
+                "by_url": "https://unsplash.com/@rechaoktaviani",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/t__61ap00Mc",
+                "file_name": "wrench01.avif",
+                "title": "Adjustable wrench"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB65",
+                "name": "Wrench",
+                "slug": "wrench"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99A4S9NHE5Q9PX7G5Q9JFB3",
+            "name": "Angled Spanner",
+            "description": "Offset angled spanner specifically designed to reach bolts, nuts, and fittings in recessed, obstructed, or deeply set locations where a straight wrench simply cannot fit or turn. Made from chrome vanadium steel with a satin-chrome finish for excellent corrosion resistance, easy cleaning, and professional appearance. The 15-degree offset angle at both ends provides ample knuckle clearance while maintaining full torque transfer to the fastener without slipping. By flipping the spanner over between turns, you can work in spaces with as little as 30 degrees of swing arc. The slim jaw profile fits into narrow gaps alongside adjacent components without interference. Indispensable for automotive mechanics working in engine bays, appliance repair technicians accessing internal components, and industrial maintenance engineers servicing tightly packed machinery.",
+            "price": 14.14,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNVC",
+                "by_name": "Tekton",
+                "by_url": "https://unsplash.com/@tekton_tools",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/9z7t48S5C_g",
+                "file_name": "wrench02.avif",
+                "title": "Wrench"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB65",
+                "name": "Wrench",
+                "slug": "wrench"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01m99a64h0zdxg0f0mxdwp9eyy",
+            "name": "aqaf5cafd38b940 Hammer",
+            "description": "Product created by an API test",
+            "price": 20,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": null,
+            "in_stock": false,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNTY",
+                "by_name": "Helinton Fantin",
+                "by_url": "https://unsplash.com/@fantin",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                "file_name": "pliers01.avif",
+                "title": "Combination pliers"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB67",
+                "name": "Pliers",
+                "slug": "pliers"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99A4SAVDAH4V9JEDHBTATHK",
+            "name": "Belt Sander",
+            "description": "Powerful 800W belt sander engineered for aggressive material removal on large flat surfaces including tabletops, doors, hardwood flooring, and timber decking. The 76x533mm sanding belt travels at an impressive 380 meters per minute, enabling rapid stock removal, paint stripping, and surface leveling in a fraction of the time required by orbital sanders. A precision front roller nose allows flush sanding against walls, inside corners, and perpendicular surfaces for complete coverage without leaving unsanded edges. The quick-release belt change mechanism allows swapping abrasive grits in seconds without tools, keeping workflow interruptions to a minimum. A secondary handle on the front provides two-handed control and even pressure distribution across the full width of the belt. The dust extraction bag and auxiliary vacuum port work together to capture the large volume of fine particles generated during aggressive sanding operations.",
+            "price": 73.59,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "E",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNVH",
+                "by_name": "Luther.M.E. Bottrill",
+                "by_url": "https://unsplash.com/@luthermeb",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/7kHN1-9dD_4",
+                "file_name": "sander02.avif",
+                "title": "Belt sander"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB6B",
+                "name": "Sander",
+                "slug": "sander"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ7",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01M99A4S9670PZ2KR2JEBQ24SZ",
+            "name": "Bolt Cutters",
+            "description": "Heavy-duty bolt cutters engineered to slice through hardened bolts, chains, padlocks, and wire fencing with minimal effort. The compound leverage mechanism multiplies your cutting force by a factor of 30, enabling clean cuts through materials up to 10mm in diameter. Hardened alloy steel blades are precisely ground and heat-treated to maintain a sharp edge through years of repeated use on tough materials. Ergonomic rubber grips and the generous 750mm handle length provide excellent control, leverage, and reach during overhead or awkward-angle cuts. An adjustable blade tension screw lets you fine-tune the jaw alignment for optimal cutting performance. Built for demolition crews, locksmiths, fencing contractors, and maintenance professionals who need reliable cutting power day after day.",
+            "price": 48.41,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNV0",
+                "by_name": "Michael Dziedzic",
+                "by_url": "https://unsplash.com/@lazycreekimages",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/pM9pkc9J918",
+                "file_name": "pliers03.avif",
+                "title": "Bolt cutters"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB67",
+                "name": "Pliers",
+                "slug": "pliers"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ7",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01M99A4S9TMCGTXTHVHVTSKZP5",
+            "name": "Chisels Set",
+            "description": "Set of five professional wood chisels with chrome vanadium steel blades ground to a razor-sharp 25-degree bevel for clean, precise cuts in both hardwood and softwood species. Traditional European-style wooden handles are turned from dense beech and designed to withstand repeated mallet strikes without splitting or mushrooming at the striking end. Blade widths of 6mm, 10mm, 13mm, 19mm, and 25mm cover the full range of common woodworking tasks including mortising, paring, hinge recessing, and joint fitting. Each blade is individually honed at the factory and protected by a clear lacquer coating that should be removed before first use. Supplied in a fitted wooden storage box with individual blade slots to prevent edge contact and maintain sharpness between uses. A solid foundation set for apprentice and experienced woodworkers who value edge retention, balance, and traditional craftsmanship.",
+            "price": 12.96,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNVV",
+                "by_name": "Collab Media",
+                "by_url": "https://unsplash.com/@collab_media",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/a-couple-of-tools-that-are-on-a-table-JQZyN8WJPh0",
+                "file_name": "chisels01.avif",
+                "title": "Chisel"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB68",
+                "name": "Chisels",
+                "slug": "chisels"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ7",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01M99A4SAWMBYQ5NE3677HMAME",
+            "name": "Circular Saw",
+            "description": "Portable circular saw powered by a robust 1400W motor that drives a 190mm carbide-tipped blade at 5,500 RPM for clean, fast, straight cuts through solid timber, plywood, MDF, and sheet materials up to 67mm thick. The precision-machined aluminum base plate provides a flat, stable reference surface and adjusts smoothly for bevel cuts from 0 to 45 degrees with a positive detent at the most commonly used angles. An integrated dust blower directs a stream of air ahead of the blade to keep the pencil line visible under the constant shower of sawdust generated during cutting. The spindle lock allows quick, safe blade changes with a single wrench, while the electric brake stops the blade within seconds of releasing the trigger for added safety between cuts. An ergonomic soft-grip main handle and auxiliary front handle provide confident two-handed control for both plunge cuts and guided rip cuts. Essential for framing carpenters, renovation contractors, and DIY builders who need a portable, powerful saw for on-site timber work.",
+            "price": 80.19,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNVJ",
+                "by_name": "Luther.M.E. Bottrill",
+                "by_url": "https://unsplash.com/@luthermeb",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/EgIT3YHBo9E",
+                "file_name": "saw02.avif",
+                "title": "Saw"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB6C",
+                "name": "Saw",
+                "slug": "saw"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99A4S9D30T9G3K6D3DXQNP0",
+            "name": "Claw Hammer",
+            "description": "Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.",
+            "price": 11.48,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNV5",
+                "by_name": "Andrew George",
+                "by_url": "https://unsplash.com/@andrewjoegeorge",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/YU2mCvXR0wA",
+                "file_name": "hammer03.avif",
+                "title": "Claw Hammer"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB63",
+                "name": "Hammer",
+                "slug": "hammer"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ7",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01M99A4S9H6R02SHDE0YRHEP4X",
+            "name": "Claw Hammer with Fiberglass Handle",
+            "description": "Modern claw hammer featuring a durable fiberglass handle that outlasts wood, absorbs vibration more effectively, and shrugs off moisture without swelling, cracking, or loosening over time. The 400g carbon steel head is drop-forged and heat-treated to optimal hardness for reliable nail driving in softwood, hardwood, and engineered lumber. The fiberglass core is permanently bonded to the head and encased in a comfortable overmold grip that prevents slipping even when wet or oily. A magnetic nail starter near the head allows one-handed nail placement, freeing your other hand to hold materials in position. The curved claw provides smooth, controlled nail extraction with excellent leverage. Ideal for contractors and DIY builders who want a weather-resistant, maintenance-free hammer that performs reliably on every job site and in any season.",
+            "price": 20.14,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99A4S8X2KD8WBK4C35WWNV8",
+                "by_name": "Jonny Gios",
+                "by_url": "https://unsplash.com/@supergios",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/ARaYGFeuwpU",
+                "file_name": "hammer06.avif",
+                "title": "Claw Hammer"
+            },
+            "category": {
+                "id": "01M99A4S8TV127KSYG3CEMTB63",
+                "name": "Hammer",
+                "slug": "hammer"
+            },
+            "brand": {
+                "id": "01M99A4RZQH0XQDHJ0KESV0MZ6",
+                "name": "ForgeFlex Tools"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 6,
+    "per_page": 9,
+    "to": 9,
+    "total": 51
+}

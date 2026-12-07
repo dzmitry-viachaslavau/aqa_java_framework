@@ -1,0 +1,16 @@
+GET http://localhost:8091/users/01m99a8ceh6qxnz8yaj6edazrn
+HTTP/1.1 404 Not Found
+Time: 38 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:33:42 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "error": "No query results for model [App\\Models\\User] 01m99a8ceh6qxnz8yaj6edazrn"
+}
