@@ -1,0 +1,21 @@
+POST http://localhost:8091/invoices
+HTTP/1.1 422 Unprocessable Content
+Time: 62 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:27:15 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "payment_details.gift_card_number": [
+        "The payment details.gift card number field format is invalid."
+    ],
+    "payment_details.validation_code": [
+        "The payment details.validation code field format is invalid."
+    ]
+}

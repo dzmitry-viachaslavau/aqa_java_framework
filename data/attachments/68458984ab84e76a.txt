@@ -1,0 +1,57 @@
+GET http://localhost:8091/reports/top10-best-selling-categories
+HTTP/1.1 200 OK
+Time: 48 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:28:15 GMT
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 59
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "category_name": "Drill",
+        "total_earned": "5143.79"
+    },
+    {
+        "category_name": "Workbench",
+        "total_earned": "4036.12"
+    },
+    {
+        "category_name": "Sander",
+        "total_earned": "2956.61"
+    },
+    {
+        "category_name": "Safety Gear",
+        "total_earned": "2416.35"
+    },
+    {
+        "category_name": "Storage Solutions",
+        "total_earned": "2372.41"
+    },
+    {
+        "category_name": "Pliers",
+        "total_earned": "2223.49"
+    },
+    {
+        "category_name": "Hammer",
+        "total_earned": "1494.79"
+    },
+    {
+        "category_name": "Saw",
+        "total_earned": "1363.23"
+    },
+    {
+        "category_name": "Chisels",
+        "total_earned": "1075.84"
+    },
+    {
+        "category_name": "Wrench",
+        "total_earned": "936.62"
+    }
+]

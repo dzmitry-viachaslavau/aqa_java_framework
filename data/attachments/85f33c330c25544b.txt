@@ -1,0 +1,31 @@
+POST http://localhost:8091/invoices
+HTTP/1.1 201 Created
+Time: 31 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:27:05 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "billing_street": "AQA aqadd0ff4a31dce street",
+    "billing_city": "Mokrzyska",
+    "billing_state": "lubuskie",
+    "billing_country": "PL",
+    "billing_postal_code": "54-610",
+    "user_id": "01m999w7x8g3mebfj0whmpzb5g",
+    "invoice_date": "2026-12-07T22:27:05.661373Z",
+    "invoice_number": "INV-2026000005",
+    "id": "01m999w99zqa8b2hygj92x171b",
+    "created_at": "2026-12-07T22:27:05.000000Z",
+    "subtotal": 154.23,
+    "total": 154.23,
+    "additional_discount_percentage": null,
+    "additional_discount_amount": 0,
+    "eco_discount_percentage": 0,
+    "eco_discount_amount": 0
+}

@@ -1,0 +1,31 @@
+<div>POST to http://localhost:8091/messages</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;name&quot;: &quot;AQA Tester&quot;,
+    &quot;email&quot;: &quot;aqa-aa8c6431-4cd6-4e52-bf89-b031755b22b5@example.com&quot;,
+    &quot;subject&quot;: &quot;AQA aqa3586cd0c7436&quot;,
+    &quot;message&quot;: &quot;Message sent by an API test&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://localhost:8091/messages&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;name&quot;: &quot;AQA Tester&quot;,
+    &quot;email&quot;: &quot;aqa-aa8c6431-4cd6-4e52-bf89-b031755b22b5@example.com&quot;,
+    &quot;subject&quot;: &quot;AQA aqa3586cd0c7436&quot;,
+    &quot;message&quot;: &quot;Message sent by an API test&quot;
+}&#39;
+    </div>
+

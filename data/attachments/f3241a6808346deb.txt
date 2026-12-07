@@ -1,0 +1,16 @@
+DELETE http://localhost:8091/brands/01m999xv0t37fed0wgm0dgnqcx
+HTTP/1.1 401 Unauthorized
+Time: 29 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:27:56 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Unauthorized"
+}

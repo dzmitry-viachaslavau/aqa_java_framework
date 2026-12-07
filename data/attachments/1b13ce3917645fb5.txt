@@ -1,0 +1,16 @@
+PATCH http://localhost:8091/invoices/01m999xae6g7pv444p8dar6dwy
+HTTP/1.1 404 Not Found
+Time: 80 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:27:39 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Requested item not found"
+}

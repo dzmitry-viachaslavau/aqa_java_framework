@@ -1,0 +1,24 @@
+GET http://localhost:8091/postcode-lookup
+HTTP/1.1 422 Unprocessable Content
+Time: 46 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:28:13 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The country field is required. (and 1 more error)",
+    "errors": {
+        "country": [
+            "The country field is required."
+        ],
+        "postcode": [
+            "The postcode field is required."
+        ]
+    }
+}
