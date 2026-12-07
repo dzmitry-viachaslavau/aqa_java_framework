@@ -39,7 +39,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * request is logged and never fails the test run.
  *
  * <p>One instance per JVM ({@link #INSTANCE}), shared by {@link InfluxTestListener} and
- * {@link InfluxKarateHook}; all methods are thread-safe, so tests may report from parallel
+ * {@link InfluxKarateHook}, and by {@link ApiLatencyFilter} for the {@code api_request}
+ * points; all methods are thread-safe, so tests may report from parallel
  * threads.
  */
 public final class InfluxWriter {
@@ -106,6 +107,22 @@ public final class InfluxWriter {
         + runTags()
         + " duration_ms=" + durationMs + "i"
         + " " + System.currentTimeMillis();
+    synchronized (lines) {
+      lines.add(line);
+    }
+  }
+
+  /**
+   * Buffers a ready line protocol point for the tests bucket; it is sent by the next
+   * {@link #flush()} together with the test results. Used by writers of other measurements, such
+   * as {@link ApiLatencyFilter}. Does nothing when the writer is disabled.
+   *
+   * @param line one line protocol point with a millisecond timestamp
+   */
+  public void buffer(String line) {
+    if (!enabled()) {
+      return;
+    }
     synchronized (lines) {
       lines.add(line);
     }

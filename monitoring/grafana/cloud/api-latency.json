@@ -1,0 +1,1249 @@
+{
+  "uid": "aqa-api-latency",
+  "title": "API latency",
+  "tags": [
+    "aqa",
+    "api",
+    "latency"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "refresh": "",
+  "editable": true,
+  "graphTooltip": 1,
+  "templating": {
+    "list": [
+      {
+        "name": "branch",
+        "label": "Branch",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "cg6kuhge51ibkf"
+        },
+        "query": "SELECT DISTINCT branch FROM api_request WHERE $__timeFilter(time) ORDER BY branch",
+        "definition": "SELECT DISTINCT branch FROM api_request WHERE $__timeFilter(time) ORDER BY branch",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "name": "job",
+        "label": "Job",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "cg6kuhge51ibkf"
+        },
+        "query": "SELECT DISTINCT job FROM api_request WHERE $__timeFilter(time) ORDER BY job",
+        "definition": "SELECT DISTINCT job FROM api_request WHERE $__timeFilter(time) ORDER BY job",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "name": "method",
+        "label": "Method",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "cg6kuhge51ibkf"
+        },
+        "query": "SELECT DISTINCT method FROM api_request WHERE $__timeFilter(time) ORDER BY method",
+        "definition": "SELECT DISTINCT method FROM api_request WHERE $__timeFilter(time) ORDER BY method",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "name": "endpoint",
+        "label": "Endpoint",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "cg6kuhge51ibkf"
+        },
+        "query": "SELECT DISTINCT endpoint FROM api_request WHERE $__timeFilter(time) AND method IN (${method:singlequote}) ORDER BY endpoint",
+        "definition": "SELECT DISTINCT endpoint FROM api_request WHERE $__timeFilter(time) AND method IN (${method:singlequote}) ORDER BY endpoint",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "name": "baseline_runs",
+        "label": "Baseline runs",
+        "type": "custom",
+        "query": "5,10,20",
+        "current": {
+          "text": "10",
+          "value": "10"
+        },
+        "options": [
+          {
+            "text": "5",
+            "value": "5",
+            "selected": false
+          },
+          {
+            "text": "10",
+            "value": "10",
+            "selected": true
+          },
+          {
+            "text": "20",
+            "value": "20",
+            "selected": false
+          }
+        ]
+      },
+      {
+        "name": "slow_ms",
+        "label": "Slow, ms",
+        "type": "custom",
+        "query": "500,1000,2000",
+        "current": {
+          "text": "1000",
+          "value": "1000"
+        },
+        "options": [
+          {
+            "text": "500",
+            "value": "500",
+            "selected": false
+          },
+          {
+            "text": "1000",
+            "value": "1000",
+            "selected": true
+          },
+          {
+            "text": "2000",
+            "value": "2000",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Last run",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Requests",
+      "description": "API requests of the newest run of the chosen branches and jobs.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS requests FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) AND run_id = (SELECT run_id FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "p50",
+      "description": "Median response time of all requests of the run.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT approx_percentile_cont(duration_ms, 0.5) AS \"p50\" FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) AND run_id = (SELECT run_id FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 500
+              },
+              {
+                "color": "red",
+                "value": 1000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "p95",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT approx_percentile_cont(duration_ms, 0.95) AS \"p95\" FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) AND run_id = (SELECT run_id FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 500
+              },
+              {
+                "color": "red",
+                "value": 1000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "p99",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT approx_percentile_cont(duration_ms, 0.99) AS \"p99\" FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) AND run_id = (SELECT run_id FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 500
+              },
+              {
+                "color": "red",
+                "value": 1000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Slow requests",
+      "description": "Requests of the run slower than the 'Slow, ms' variable.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS \"slow\" FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) AND run_id = (SELECT run_id FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1) AND duration_ms >= ${slow_ms}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "5xx",
+      "description": "Server errors. 4xx are not counted: negative tests expect them.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS \"5xx\" FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) AND run_id = (SELECT run_id FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1) AND status_class = '5xx'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 8,
+      "type": "row",
+      "title": "Endpoints: last run vs baseline",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Endpoints vs baseline",
+      "description": "Baseline = per endpoint, median of its p95 in the last ${baseline_runs} main runs before the run on screen (30 days). trend: slower = p95 > 25 % AND > 20 ms above the baseline, watch = > 10 % AND > 10 ms, faster = 25 % and 20 ms below, new = no baseline yet. Both limits are needed: an endpoint called once or twice per run jumps by % on a few ms.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (\n  SELECT method, endpoint, COUNT(*) AS n, approx_percentile_cont(duration_ms, 0.5) AS p50, approx_percentile_cont(duration_ms, 0.95) AS p95, MAX(duration_ms) AS mx,\n    SUM(CASE WHEN status_class = '5xx' THEN 1 ELSE 0 END) AS e5\n  FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) AND run_id = (SELECT run_id FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1) GROUP BY method, endpoint\n), per_run AS (\n  SELECT a.run_id, a.method, a.endpoint, approx_percentile_cont(a.duration_ms, 0.95) AS p95\n  FROM api_request a JOIN (SELECT run_id, MAX(time) AS t FROM api_request\n  WHERE branch = 'main' AND job IN (${job:singlequote}) AND time >= now() - INTERVAL '30 days'\n    AND time < (SELECT MIN(time) FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND run_id = (SELECT run_id FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1))\n  GROUP BY run_id ORDER BY t DESC LIMIT ${baseline_runs}) b ON a.run_id = b.run_id\n  WHERE a.branch = 'main' AND a.time >= now() - INTERVAL '30 days'\n  GROUP BY a.run_id, a.method, a.endpoint\n), base AS (\n  SELECT method, endpoint, median(p95) AS p95, COUNT(*) AS runs FROM per_run GROUP BY method, endpoint\n), d AS (\n  SELECT c.*, b.p95 AS base_p95, b.runs, c.p95 - b.p95 AS delta_ms,\n    CASE WHEN b.p95 > 0 THEN 100.0 * (c.p95 - b.p95) / b.p95 END AS delta_pct\n  FROM cur c LEFT JOIN base b ON c.method = b.method AND c.endpoint = b.endpoint\n)\nSELECT method, endpoint, n AS \"requests\", p50 AS \"p50\", p95 AS \"p95\", mx AS \"max\", base_p95 AS \"p95 baseline\",\n  delta_ms AS \"delta ms\", delta_pct AS \"delta %\",\n  CASE WHEN base_p95 IS NULL THEN 'new' WHEN delta_pct > 25 AND delta_ms > 20 THEN 'slower' WHEN delta_pct > 10 AND delta_ms > 10 THEN 'watch'\n       WHEN delta_pct < -25 AND delta_ms < -20 THEN 'faster' ELSE 'ok' END AS \"trend\",\n  e5 AS \"5xx\", runs AS \"baseline runs\"\nFROM d\nORDER BY CASE WHEN base_p95 IS NULL THEN 1 WHEN delta_pct > 25 AND delta_ms > 20 THEN 0 WHEN delta_pct > 10 AND delta_ms > 10 THEN 1 ELSE 2 END, p95 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(p50|p95|max|p95 baseline|delta ms)$"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "delta %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "trend"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "slower": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "watch": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "ok": {
+                        "color": "green",
+                        "index": 2
+                      },
+                      "faster": {
+                        "color": "blue",
+                        "index": 3
+                      },
+                      "new": {
+                        "color": "text",
+                        "index": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5xx"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 10,
+      "type": "barchart",
+      "title": "Latency distribution (last run)",
+      "description": "How many requests of the run fall into each band.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 10,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT bucket, COUNT(*) AS requests FROM (\n  SELECT CASE WHEN duration_ms < 50 THEN '1: < 50 ms' WHEN duration_ms < 100 THEN '2: 50-100 ms'\n    WHEN duration_ms < 250 THEN '3: 100-250 ms' WHEN duration_ms < 500 THEN '4: 250-500 ms'\n    WHEN duration_ms < 1000 THEN '5: 0.5-1 s' ELSE '6: > 1 s' END AS bucket\n  FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) AND run_id = (SELECT run_id FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1)) t\nGROUP BY bucket ORDER BY bucket"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "xField": "bucket",
+        "orientation": "horizontal",
+        "showValue": "always",
+        "legend": {
+          "showLegend": false
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Slowest requests (last run)",
+      "description": "The 20 slowest single requests.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 10,
+        "y": 16,
+        "w": 14,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT time, method, endpoint, status, duration_ms FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) AND run_id = (SELECT run_id FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) ORDER BY time DESC LIMIT 1)\nORDER BY duration_ms DESC LIMIT 20"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^duration_ms$"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 12,
+      "type": "row",
+      "title": "Trends (one point per run)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Response time percentiles (all requests)",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT MAX(time) AS time, approx_percentile_cont(duration_ms, 0.5) AS \"p50\", approx_percentile_cont(duration_ms, 0.95) AS \"p95\", approx_percentile_cont(duration_ms, 0.99) AS \"p99\"\nFROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) GROUP BY run_id ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": true,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "p95 of the 10 slowest endpoints",
+      "description": "Top 10 endpoints by p95 over the time range. Narrow it with the Method / Endpoint variables.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 25,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT MAX(a.time) AS time, a.method || ' ' || a.endpoint AS ep, approx_percentile_cont(a.duration_ms, 0.95) AS p95\nFROM api_request a JOIN (SELECT method, endpoint FROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) GROUP BY method, endpoint ORDER BY approx_percentile_cont(duration_ms, 0.95) DESC LIMIT 10) t ON a.method = t.method AND a.endpoint = t.endpoint\nWHERE $__timeFilter(a.time) AND a.branch IN (${branch:singlequote}) AND a.job IN (${job:singlequote})\nGROUP BY a.run_id, a.method, a.endpoint ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": true,
+            "lineWidth": 2
+          },
+          "displayName": "${__field.labels.ep}"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "ep"
+            ],
+            "keepFields": false,
+            "naming": {
+              "asLabels": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Requests per run by status class",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 33,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT MAX(time) AS time, status_class, COUNT(*) AS requests\nFROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) GROUP BY run_id, status_class ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          },
+          "displayName": "${__field.labels.status_class}"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "2xx"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3xx"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4xx"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5xx"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "status_class"
+            ],
+            "keepFields": false,
+            "naming": {
+              "asLabels": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "type": "table",
+      "title": "Endpoints over the time range",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 33,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT method, endpoint, COUNT(*) AS \"requests\", COUNT(DISTINCT run_id) AS \"runs\",\n  approx_percentile_cont(duration_ms, 0.5) AS \"p50\", approx_percentile_cont(duration_ms, 0.95) AS \"p95\", approx_percentile_cont(duration_ms, 0.99) AS \"p99\", MAX(duration_ms) AS \"max\",\n  SUM(CASE WHEN status_class = '5xx' THEN 1 ELSE 0 END) AS \"5xx\"\nFROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) GROUP BY method, endpoint ORDER BY \"p95\" DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(p50|p95|p99|max)$"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5xx"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 17,
+      "type": "row",
+      "title": "Runs",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 41,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 18,
+      "type": "table",
+      "title": "Last 30 runs",
+      "description": "Click run_id to open the GitHub run.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cg6kuhge51ibkf"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 42,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cg6kuhge51ibkf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT MAX(time) AS time, run_id, branch, sha, job, COUNT(*) AS \"requests\",\n  approx_percentile_cont(duration_ms, 0.5) AS \"p50\", approx_percentile_cont(duration_ms, 0.95) AS \"p95\", MAX(duration_ms) AS \"max\",\n  SUM(CASE WHEN status_class = '5xx' THEN 1 ELSE 0 END) AS \"5xx\"\nFROM api_request WHERE $__timeFilter(time) AND branch IN (${branch:singlequote}) AND job IN (${job:singlequote}) AND method IN (${method:singlequote}) AND endpoint IN (${endpoint:singlequote}) GROUP BY run_id, branch, sha, job ORDER BY time DESC LIMIT 30"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(p50|p95|max)$"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5xx"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "run_id"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "GitHub run",
+                    "url": "https://github.com/dzmitry-viachaslavau/aqa_java_framework/actions/runs/${__value.raw}",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "time": {
     "from": "now-30d",
     "to": "now"
@@ -525,7 +525,7 @@
       "id": 9,
       "type": "table",
       "title": "Last run vs baseline",
-      "description": "Baseline = median of the last ${baseline_runs} main runs before the run on screen (30 days). Delta > 10 % is orange, > 25 % red.",
+      "description": "Baseline = median of the last ${baseline_runs} main runs before the run on screen (30 days). trend: slower (red) = p95 > 25 % AND > 20 ms above the baseline, watch (orange) = > 10 % AND > 10 ms, faster = 25 % and 20 ms below. Both limits are needed: smoke has 1 sample per request, so a few ms jitter is already 25 %.",
       "datasource": {
         "type": "influxdb",
         "uid": "dg6kvybloxam8e"
@@ -546,7 +546,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "WITH cur AS (\n  SELECT request, p50_ms, p95_ms, p99_ms, error_pct FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND time = (SELECT MAX(time) FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}))\n), base AS (\n  SELECT g.request, median(g.p95_ms) AS base_p95, median(g.error_pct) AS base_err, COUNT(*) AS runs\n  FROM gatling_request g JOIN (SELECT run_id, MAX(time) AS t FROM gatling_run\n  WHERE simulation = '${simulation}' AND profile = '${profile}' AND branch = 'main' AND time >= now() - INTERVAL '30 days' AND time < (SELECT MAX(time) FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}))\n  GROUP BY run_id ORDER BY t DESC LIMIT ${baseline_runs}) b ON g.run_id = b.run_id\n  WHERE g.simulation = '${simulation}' AND g.profile = '${profile}' AND g.branch = 'main'\n  GROUP BY g.request\n)\nSELECT c.request, c.p50_ms AS \"p50\", c.p95_ms AS \"p95\", c.p99_ms AS \"p99\", b.base_p95 AS \"p95 baseline\",\n  CASE WHEN b.base_p95 > 0 THEN 100.0 * (c.p95_ms - b.base_p95) / b.base_p95 END AS \"p95 delta %\",\n  c.error_pct AS \"errors %\", b.base_err AS \"errors baseline %\", b.runs AS \"baseline runs\"\nFROM cur c LEFT JOIN base b ON c.request = b.request\nORDER BY CASE WHEN c.request = 'All Requests' THEN 0 ELSE 1 END, c.request"
+          "rawSql": "WITH cur AS (\n  SELECT request, p50_ms, p95_ms, p99_ms, error_pct FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND time = (SELECT MAX(time) FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}))\n), base AS (\n  SELECT g.request, median(g.p95_ms) AS base_p95, median(g.error_pct) AS base_err, COUNT(*) AS runs\n  FROM gatling_request g JOIN (SELECT run_id, MAX(time) AS t FROM gatling_run\n  WHERE simulation = '${simulation}' AND profile = '${profile}' AND branch = 'main' AND time >= now() - INTERVAL '30 days' AND time < (SELECT MAX(time) FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}))\n  GROUP BY run_id ORDER BY t DESC LIMIT ${baseline_runs}) b ON g.run_id = b.run_id\n  WHERE g.simulation = '${simulation}' AND g.profile = '${profile}' AND g.branch = 'main'\n  GROUP BY g.request\n)\n, d AS (\n  SELECT c.*, b.base_p95, b.base_err, b.runs, c.p95_ms - b.base_p95 AS delta_ms,\n    CASE WHEN b.base_p95 > 0 THEN 100.0 * (c.p95_ms - b.base_p95) / b.base_p95 END AS delta_pct\n  FROM cur c LEFT JOIN base b ON c.request = b.request\n)\nSELECT request, p50_ms AS \"p50\", p95_ms AS \"p95\", p99_ms AS \"p99\", base_p95 AS \"p95 baseline\",\n  delta_ms AS \"p95 delta ms\", delta_pct AS \"p95 delta %\",\n  CASE WHEN base_p95 IS NULL THEN 'new' WHEN delta_pct > 25 AND delta_ms > 20 THEN 'slower'\n       WHEN delta_pct > 10 AND delta_ms > 10 THEN 'watch'\n       WHEN delta_pct < -25 AND delta_ms < -20 THEN 'faster' ELSE 'ok' END AS \"trend\",\n  error_pct AS \"errors %\", base_err AS \"errors baseline %\", runs AS \"baseline runs\"\nFROM d\nORDER BY CASE WHEN request = 'All Requests' THEN 0 ELSE 1 END, request"
         }
       ],
       "fieldConfig": {
@@ -575,6 +575,22 @@
           {
             "matcher": {
               "id": "byName",
+              "options": "p95 delta ms"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
               "options": "p95 delta %"
             },
             "properties": [
@@ -585,7 +601,15 @@
               {
                 "id": "decimals",
                 "value": 1
-              },
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "trend"
+            },
+            "properties": [
               {
                 "id": "custom.cellOptions",
                 "value": {
@@ -594,24 +618,34 @@
                 }
               },
               {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": null
-                    },
-                    {
-                      "color": "orange",
-                      "value": 10
-                    },
-                    {
-                      "color": "red",
-                      "value": 25
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "slower": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "watch": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "ok": {
+                        "color": "green",
+                        "index": 2
+                      },
+                      "faster": {
+                        "color": "blue",
+                        "index": 3
+                      },
+                      "new": {
+                        "color": "text",
+                        "index": 4
+                      }
                     }
-                  ]
-                }
+                  }
+                ]
               }
             ]
           },
