@@ -1,0 +1,21 @@
+POST http://localhost:8091/messages
+HTTP/1.1 200 OK
+Time: 19 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:45:24 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "subject": "AQA aqab9fd44fad0f9",
+    "message": "Message sent by an API test",
+    "user_id": "01m99axt5ty91tk8ybpxgpw5ah",
+    "status": "NEW",
+    "id": "01m99axt8q8ckcvg0ynmd55s5w",
+    "created_at": "2026-12-07 22:45:24"
+}

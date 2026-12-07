@@ -1,0 +1,18 @@
+PUT http://localhost:8091/brands/01m99ax9mkrvkmrpdv0ad9653q
+HTTP/1.1 422 Unprocessable Content
+Time: 36 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:45:07 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "name": [
+        "The name field must not be greater than 120 characters."
+    ]
+}

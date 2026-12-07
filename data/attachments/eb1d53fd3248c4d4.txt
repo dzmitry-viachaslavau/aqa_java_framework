@@ -1,0 +1,57 @@
+GET http://localhost:8091/reports/top10-purchased-products
+HTTP/1.1 200 OK
+Time: 25 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:45:21 GMT
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 57
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "name": "aqa5b2512c5474c Hammer",
+        "count": 53
+    },
+    {
+        "name": "Measuring Tape",
+        "count": 18
+    },
+    {
+        "name": "Mini Screwdriver",
+        "count": 18
+    },
+    {
+        "name": "Cordless Drill 24V",
+        "count": 18
+    },
+    {
+        "name": "Circular Saw",
+        "count": 17
+    },
+    {
+        "name": "Cordless Drill 20V",
+        "count": 17
+    },
+    {
+        "name": "Claw Hammer with Shock Reduction Grip",
+        "count": 17
+    },
+    {
+        "name": "Safety Goggles",
+        "count": 17
+    },
+    {
+        "name": "Protective Gloves",
+        "count": 17
+    },
+    {
+        "name": "Claw Hammer with Fiberglass Handle",
+        "count": 16
+    }
+]

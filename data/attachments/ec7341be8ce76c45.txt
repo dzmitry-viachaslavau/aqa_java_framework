@@ -1,0 +1,24 @@
+GET http://localhost:8091/invoices/search?q=aqaf944952e814c
+HTTP/1.1 200 OK
+Time: 46 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:44:35 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        
+    ],
+    "from": null,
+    "last_page": 1,
+    "per_page": 15,
+    "to": null,
+    "total": 0
+}

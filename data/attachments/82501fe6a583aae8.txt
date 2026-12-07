@@ -1,0 +1,21 @@
+GET http://localhost:8091/postcode-lookup?postcode=1011AB&country=NL&house_number=11111111111
+HTTP/1.1 422 Unprocessable Content
+Time: 28 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:45:22 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The house number field must not be greater than 10 characters.",
+    "errors": {
+        "house_number": [
+            "The house number field must not be greater than 10 characters."
+        ]
+    }
+}
