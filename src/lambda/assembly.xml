@@ -1,0 +1,50 @@
+<!-- Lambda deployment package for Java: classes at the root, every dependency jar in lib/.
+     Built by the lambda profile: mvn package -Plambda -DskipTests -->
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 https://maven.apache.org/xsd/assembly-2.2.0.xsd">
+    <id>lambda</id>
+    <formats>
+        <format>zip</format>
+    </formats>
+    <includeBaseDirectory>false</includeBaseDirectory>
+    <fileSets>
+        <fileSet>
+            <directory>${project.build.outputDirectory}</directory>
+            <outputDirectory>/</outputDirectory>
+        </fileSet>
+        <fileSet>
+            <directory>${project.build.testOutputDirectory}</directory>
+            <outputDirectory>/</outputDirectory>
+        </fileSet>
+    </fileSets>
+    <dependencySets>
+        <dependencySet>
+            <useProjectArtifact>false</useProjectArtifact>
+            <scope>test</scope>
+            <outputDirectory>lib</outputDirectory>
+            <!-- what only UI, Karate and Testcontainers need stays out: 53 MB instead of 128 MB, faster upload
+                 and cold start (Terraform deploys it through S3, above the 50 MB direct-upload limit) -->
+            <excludes>
+                <!-- UI only: no browser in a Lambda -->
+                <exclude>org.seleniumhq.selenium:*</exclude>
+                <!-- Karate tests are in the karate package, the runner scans only api; GraalJS, Armeria,
+                     Netty, OpenTelemetry and Thymeleaf come with Karate -->
+                <exclude>io.karatelabs:*</exclude>
+                <exclude>io.qameta.allure:allure-karate</exclude>
+                <exclude>org.graalvm.*:*</exclude>
+                <exclude>com.linecorp.armeria:*</exclude>
+                <exclude>io.netty:*</exclude>
+                <exclude>io.opentelemetry:*</exclude>
+                <exclude>io.micrometer:*</exclude>
+                <exclude>org.thymeleaf:*</exclude>
+                <exclude>com.aayushatharva.brotli4j:*</exclude>
+                <!-- the Testcontainers stand needs Docker; a Lambda talks to a running stand -->
+                <exclude>org.testcontainers:*</exclude>
+                <exclude>com.github.docker-java:*</exclude>
+                <exclude>net.java.dev.jna:*</exclude>
+                <exclude>org.mariadb.jdbc:*</exclude>
+            </excludes>
+        </dependencySet>
+    </dependencySets>
+</assembly>
