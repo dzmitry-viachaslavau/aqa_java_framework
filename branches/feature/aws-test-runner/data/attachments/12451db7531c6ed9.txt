@@ -1,0 +1,47 @@
+GET http://localhost:8091/products/01m99ammek447ybj16pjw4zhx5
+HTTP/1.1 200 OK
+Time: 30 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 22:40:23 GMT
+ETag: "6889c7c1af11c58d849d453a7f306359"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01m99ammek447ybj16pjw4zhx5",
+    "name": "aqafbfe04ac5aee Spanner",
+    "description": "Product created by an API test",
+    "price": 55.58,
+    "is_location_offer": false,
+    "is_rental": false,
+    "co2_rating": null,
+    "in_stock": false,
+    "is_eco_friendly": false,
+    "product_image": {
+        "id": "01M99AJ8226AWAGBZ6D0EKB5XE",
+        "by_name": "Helinton Fantin",
+        "by_url": "https://unsplash.com/@fantin",
+        "source_name": "Unsplash",
+        "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+        "file_name": "pliers01.avif",
+        "title": "Combination pliers"
+    },
+    "category": {
+        "id": "01M99AJ81WJXRE467K875Q5G6F",
+        "name": "Pliers",
+        "slug": "pliers",
+        "parent_id": "01M99AJ81TJJMSH80Q6D57ENPM"
+    },
+    "brand": {
+        "id": "01M99AJ7W72MRBGVRN7N74R167",
+        "name": "ForgeFlex Tools"
+    },
+    "specs": [
+        
+    ]
+}

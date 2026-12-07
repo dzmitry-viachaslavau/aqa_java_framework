@@ -1,0 +1,18 @@
+POST http://localhost:8091/products
+HTTP/1.1 422 Unprocessable Content
+Time: 14 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:40:25 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "description": [
+        "The description field must be a string."
+    ]
+}

@@ -1,0 +1,285 @@
+GET http://localhost:8091/products?by_brand=01M99AJ7W72MRBGVRN7N74R167
+HTTP/1.1 200 OK
+Time: 70 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 22:40:15 GMT
+ETag: "d375d5cc6a915d58d77723fb9a670444"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01M99AJ828XT74TTKRQWDHESDJ",
+            "name": "Combination Pliers",
+            "description": "Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold even with oily or gloved hands. The joint is precisely fitted to eliminate play and ensure smooth operation over thousands of cycles. Ideal for electricians, mechanics, and DIY enthusiasts tackling everyday projects around the workshop or job site.",
+            "price": 14.15,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99AJ8226AWAGBZ6D0EKB5XE",
+                "by_name": "Helinton Fantin",
+                "by_url": "https://unsplash.com/@fantin",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                "file_name": "pliers01.avif",
+                "title": "Combination pliers"
+            },
+            "category": {
+                "id": "01M99AJ81WJXRE467K875Q5G6F",
+                "name": "Pliers",
+                "slug": "pliers"
+            },
+            "brand": {
+                "id": "01M99AJ7W72MRBGVRN7N74R167",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99AJ82AK5D81MNWB2GFMPYS",
+            "name": "Pliers",
+            "description": "Reliable general-purpose pliers crafted from drop-forged carbon steel for long-lasting durability in demanding working conditions. The serrated jaws provide a firm grip on a variety of materials including wire, nails, small fasteners, and irregularly shaped objects. Comfortable rubber-coated handles absorb vibration and reduce hand fatigue during extended use, while the non-slip surface ensures confident handling. The precision pivot joint maintains alignment under load, delivering smooth, controlled jaw action with every squeeze. Heat-treated steel construction resists wear and deformation even under heavy use. A must-have foundational tool for any workshop, equally suited for professional tradespeople and home repair projects.",
+            "price": 12.01,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99AJ8226AWAGBZ6D0EKB5XF",
+                "by_name": "Everyday basics",
+                "by_url": "https://unsplash.com/@zanardi",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/I8eTuMmxIfo",
+                "file_name": "pliers02.avif",
+                "title": "Pliers"
+            },
+            "category": {
+                "id": "01M99AJ81WJXRE467K875Q5G6F",
+                "name": "Pliers",
+                "slug": "pliers"
+            },
+            "brand": {
+                "id": "01M99AJ7W72MRBGVRN7N74R167",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99AJ82G00NJRNPTX5S4HTJN",
+            "name": "Claw Hammer with Shock Reduction Grip",
+            "description": "Ergonomic claw hammer featuring an advanced shock reduction grip system that absorbs up to 70% of impact vibrations, protecting your wrist, elbow, and shoulder during prolonged nailing sessions. The 450g carbon steel head is precision-balanced and heat-treated for maximum hardness, ensuring accurate nail driving with minimal effort on every swing. The curved claw design effortlessly removes nails without damaging surrounding wood surfaces, making it equally useful for construction and renovation work. A fiberglass-reinforced handle combines lightweight strength with exceptional durability that far outlasts traditional wooden handles. The overmolded soft-grip zone conforms to your hand shape for a custom-feeling, fatigue-free hold throughout long working days. Recommended for professional framing, carpentry, and renovation projects where operator comfort matters as much as striking performance.",
+            "price": 13.41,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99AJ8226AWAGBZ6D0EKB5XK",
+                "by_name": "iMattSmart",
+                "by_url": "https://unsplash.com/@imattsmart",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/jaLaLQdkBOE",
+                "file_name": "hammer01.avif",
+                "title": "Claw Hammer"
+            },
+            "category": {
+                "id": "01M99AJ81WJXRE467K875Q5G6B",
+                "name": "Hammer",
+                "slug": "hammer"
+            },
+            "brand": {
+                "id": "01M99AJ7W72MRBGVRN7N74R167",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99AJ82G00NJRNPTX5S4HTJP",
+            "name": "Hammer",
+            "description": "A dependable standard claw hammer suitable for driving and removing nails in everyday construction, carpentry, and home improvement projects. The 350g carbon steel head is drop-forged and heat-treated for maximum hardness, then fitted to a traditional wooden handle that provides natural shock absorption with each strike. Well-balanced weight distribution between the head and handle ensures accurate strikes with minimal wrist effort, reducing fatigue during repetitive nailing tasks. The polished face resists rust and provides a smooth surface that drives nails cleanly without leaving marks on finish materials. A gently curved claw provides reliable nail extraction leverage without excessive force. This versatile hammer belongs in every toolbox, from professional carpentry workshops to home garages and apartment maintenance kits.",
+            "price": 12.58,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99AJ8226AWAGBZ6D0EKB5XM",
+                "by_name": "Jozsef Hocza",
+                "by_url": "https://unsplash.com/@hocza",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/D3nouOYbALc",
+                "file_name": "hammer02.avif",
+                "title": "Hammer"
+            },
+            "category": {
+                "id": "01M99AJ81WJXRE467K875Q5G6B",
+                "name": "Hammer",
+                "slug": "hammer"
+            },
+            "brand": {
+                "id": "01M99AJ7W72MRBGVRN7N74R167",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99AJ82HV1HJ1M6Q109ZYNCD",
+            "name": "Thor Hammer",
+            "description": "The legendary Thor Hammer combines premium craftsmanship with raw striking power in a tool that is truly built to last generations. Forged from Uru metal with a hand-wrapped leather grip, this extraordinary 5kg masterpiece delivers unmatched impact force for the most demanding demolition, forging, and heavy construction tasks. The perfectly balanced oversized head ensures every swing transfers maximum energy to the target, while the enlarged striking face covers more surface area than any conventional hammer. Despite its impressive mass, the ergonomic handle design and precise weight distribution allow for surprisingly controlled, accurate swings. This is not merely a tool but a statement piece for those who accept nothing less than the absolute best in their workshop. Comes with a lifetime warranty because true legends never fade. Please note: only one Thor Hammer is permitted per customer.",
+            "price": 11.14,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99AJ8226AWAGBZ6D0EKB5XP",
+                "by_name": "ANIRUDH",
+                "by_url": "https://unsplash.com/@lanirudhreddy",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/3esjG-nlgyk",
+                "file_name": "hammer04.avif",
+                "title": "Hammer"
+            },
+            "category": {
+                "id": "01M99AJ81WJXRE467K875Q5G6B",
+                "name": "Hammer",
+                "slug": "hammer"
+            },
+            "brand": {
+                "id": "01M99AJ7W72MRBGVRN7N74R167",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99AJ82J152NRRC9TSF4ZX00",
+            "name": "Sledgehammer",
+            "description": "Powerful sledgehammer designed for heavy demolition, driving stakes, breaking concrete, and splitting masonry with devastating efficiency. The 3.6kg forged steel head delivers tremendous impact force concentrated through a hardened striking face that resists chipping and mushrooming. A 900mm fiberglass handle provides excellent shock absorption, superior reach, and the flexibility needed to generate maximum swing velocity. Anti-vibration technology embedded in the handle dampens recoil forces, significantly reducing operator fatigue during extended demolition sessions. The overmolded grip zone prevents the handle from twisting or slipping out of sweaty or gloved hands during overhead swings. Built for construction workers, landscapers, and demolition crews who demand professional-grade striking tools that perform reliably under the most punishing conditions.",
+            "price": 17.75,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99AJ8226AWAGBZ6D0EKB5XQ",
+                "by_name": "Fausto Marqués",
+                "by_url": "https://unsplash.com/@faustomarques",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/A9dq-L3zzHA",
+                "file_name": "hammer05.avif",
+                "title": "Hammer"
+            },
+            "category": {
+                "id": "01M99AJ81WJXRE467K875Q5G6B",
+                "name": "Hammer",
+                "slug": "hammer"
+            },
+            "brand": {
+                "id": "01M99AJ7W72MRBGVRN7N74R167",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99AJ82KMQJ24JSZGHXDW6E5",
+            "name": "Claw Hammer with Fiberglass Handle",
+            "description": "Modern claw hammer featuring a durable fiberglass handle that outlasts wood, absorbs vibration more effectively, and shrugs off moisture without swelling, cracking, or loosening over time. The 400g carbon steel head is drop-forged and heat-treated to optimal hardness for reliable nail driving in softwood, hardwood, and engineered lumber. The fiberglass core is permanently bonded to the head and encased in a comfortable overmold grip that prevents slipping even when wet or oily. A magnetic nail starter near the head allows one-handed nail placement, freeing your other hand to hold materials in position. The curved claw provides smooth, controlled nail extraction with excellent leverage. Ideal for contractors and DIY builders who want a weather-resistant, maintenance-free hammer that performs reliably on every job site and in any season.",
+            "price": 20.14,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99AJ8226AWAGBZ6D0EKB5XR",
+                "by_name": "Jonny Gios",
+                "by_url": "https://unsplash.com/@supergios",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/ARaYGFeuwpU",
+                "file_name": "hammer06.avif",
+                "title": "Claw Hammer"
+            },
+            "category": {
+                "id": "01M99AJ81WJXRE467K875Q5G6B",
+                "name": "Hammer",
+                "slug": "hammer"
+            },
+            "brand": {
+                "id": "01M99AJ7W72MRBGVRN7N74R167",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99AJ82KMQJ24JSZGHXDW6E6",
+            "name": "Court Hammer",
+            "description": "Compact precision court hammer with a 300g carbon steel head designed for light-duty nailing, tapping dowels, and delicate assembly tasks where a full-size hammer would be too heavy and unwieldy. The short 280mm wooden handle provides excellent close-quarters control for detailed work in confined spaces such as cabinets, closets, and furniture interiors. The polished flat face drives small nails and brads without bending them, while the cross-peen on the opposite side is useful for starting small fasteners between your fingers. Perfectly weighted to provide enough force for trim carpentry and light framing without damaging delicate surfaces. The lacquered wooden handle resists moisture absorption and provides a warm, comfortable grip. A handy addition to any toolkit when precision and finesse matter more than raw striking power.",
+            "price": 18.63,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M99AJ8226AWAGBZ6D0EKB5XS",
+                "by_name": "Wesley Tingey",
+                "by_url": "https://unsplash.com/@wesleyphotography",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/9z9fxr_7Z-k",
+                "file_name": "hammer07.avif",
+                "title": "Hammer"
+            },
+            "category": {
+                "id": "01M99AJ81WJXRE467K875Q5G6B",
+                "name": "Hammer",
+                "slug": "hammer"
+            },
+            "brand": {
+                "id": "01M99AJ7W72MRBGVRN7N74R167",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M99AJ82ME5M287P6TKR9PNC6",
+            "name": "Wood Saw",
+            "description": "Traditional hand saw crafted with a high carbon steel blade featuring 7 teeth per inch for efficient crosscutting and ripping of timber, plywood, and composite boards. The 500mm blade length handles standard dimensional lumber, sheet goods, and tree branches with smooth, clean cuts that require minimal sanding afterward. Each tooth is precision-set and hardened to stay sharp through hundreds of cuts in both softwood and hardwood species. A comfortable contoured wooden handle provides a secure three-finger grip and natural wrist alignment that reduces fatigue during extended cutting sessions. The taper-ground blade is thinner at the back than at the teeth, reducing friction and binding during deep cuts. Essential for carpenters, woodworkers, and gardeners who appreciate the precision, quiet operation, and portability of a quality hand saw.",
+            "price": 12.18,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M99AJ8226AWAGBZ6D0EKB5XT",
+                "by_name": "Jonathan Cooper",
+                "by_url": "https://unsplash.com/@theshuttervision",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/fTpzd-PjyDQ",
+                "file_name": "saw01.avif",
+                "title": "Wood Saw"
+            },
+            "category": {
+                "id": "01M99AJ81WJXRE467K875Q5G6C",
+                "name": "Hand Saw",
+                "slug": "hand-saw"
+            },
+            "brand": {
+                "id": "01M99AJ7W72MRBGVRN7N74R167",
+                "name": "ForgeFlex Tools"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 5,
+    "per_page": 9,
+    "to": 9,
+    "total": 42
+}

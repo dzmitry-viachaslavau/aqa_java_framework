@@ -1,0 +1,18 @@
+POST http://localhost:8091/messages
+HTTP/1.1 422 Unprocessable Content
+Time: 10 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:40:38 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "subject": [
+        "The subject field is required."
+    ]
+}

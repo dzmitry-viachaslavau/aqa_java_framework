@@ -1,0 +1,21 @@
+GET http://localhost:8091/postcode-lookup?postcode=10115&country=DE
+HTTP/1.1 200 OK
+Time: 31 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:40:31 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "street": "Eckertplatz",
+    "house_number": "118",
+    "city": "Heidenheim an der Brenz",
+    "state": "Rheinland-Pfalz",
+    "country": "DE",
+    "postcode": "10115"
+}

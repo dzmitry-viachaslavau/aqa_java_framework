@@ -1,0 +1,15 @@
+GET http://localhost:8091/invoices/INV-2026000023/download-pdf
+HTTP/1.1 200 OK
+Time: 21 ms
+
+Server: nginx
+Content-Type: application/pdf
+Content-Length: 10520
+Connection: keep-alive
+Content-Disposition: attachment; filename=INV-2026000023.pdf
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 22:40:10 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+<binary body, 10520 bytes, application/pdf>
