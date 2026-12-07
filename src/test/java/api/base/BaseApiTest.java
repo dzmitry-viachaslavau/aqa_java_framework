@@ -10,6 +10,7 @@ import io.restassured.filter.log.RequestLoggingFilter;
 import io.restassured.filter.log.ResponseLoggingFilter;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
+import metrics.ApiLatencyFilter;
 import org.junit.jupiter.api.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,7 +21,8 @@ import tags.Regression;
  *
  * <p>The specification sets the API base URL, JSON content negotiation, filters that print every
  * request and response to the console, and the Allure filters that attach them to the report
- * (as HTML and as {@code .txt}).
+ * (as HTML and as {@code .txt}). The last filter, {@link ApiLatencyFilter}, sends the response
+ * time of every request to InfluxDB for the "API latency" dashboard.
  * It has no mutable state (no token, no user), so tests can safely run in parallel; anything
  * per-test, such as an auth token, is added in the test or in the client call.
  *
@@ -42,5 +44,6 @@ public abstract class BaseApiTest {
       .addFilter(new ResponseLoggingFilter(LogDetail.ALL))
       .addFilter(new AllureRestAssured())
       .addFilter(new AllureResponseTxtFilter())
+      .addFilter(new ApiLatencyFilter())
       .build();
 }
