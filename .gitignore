@@ -45,3 +45,10 @@ build/
 allure-results/
 allure-report/
 logs/
+
+### Terraform ###
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+localstack_providers_override.tf
