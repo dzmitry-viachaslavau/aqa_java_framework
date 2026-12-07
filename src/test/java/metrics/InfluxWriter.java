@@ -54,6 +54,7 @@ public final class InfluxWriter {
   private final String runId = env("GITHUB_RUN_ID", "local-" + System.currentTimeMillis());
   private final String branch = env("GITHUB_REF_NAME", "local");
   private final String job = env("GITHUB_JOB", "local");
+  private final String sha = shortSha(env("GITHUB_SHA", "local"));
   /** Attempts per test id: Surefire reruns a failed test in the same JVM. */
   private final Map<String, Integer> attempts = new ConcurrentHashMap<>();
   private final List<String> lines = new ArrayList<>();
@@ -102,9 +103,7 @@ public final class InfluxWriter {
         + ",test=" + tag(testName)
         + ",status=" + tag(status)
         + ",attempt=" + attempt
-        + ",run_id=" + tag(runId)
-        + ",branch=" + tag(branch)
-        + ",job=" + tag(job)
+        + runTags()
         + " duration_ms=" + durationMs + "i"
         + " " + System.currentTimeMillis();
     synchronized (lines) {
@@ -117,18 +116,49 @@ public final class InfluxWriter {
    * writer is disabled or the buffer is empty. A failure is logged, not thrown.
    */
   public void flush() {
-    String body;
+    List<String> batch;
     synchronized (lines) {
       if (lines.isEmpty()) {
         return;
       }
-      body = String.join("\n", lines);
+      batch = new ArrayList<>(lines);
       lines.clear();
     }
+    write(Config.influxBucket(), batch);
+  }
+
+  /**
+   * Tags that identify the current run, ready to append to a line protocol measurement:
+   * {@code ,run_id=...,branch=...,job=...,sha=...}. Other writers (the Gatling report publisher)
+   * use them so that their points can be joined with test results of the same run.
+   *
+   * @return run tags with a leading comma, values escaped
+   */
+  public String runTags() {
+    return ",run_id=" + tag(runId)
+        + ",branch=" + tag(branch)
+        + ",job=" + tag(job)
+        + ",sha=" + tag(sha);
+  }
+
+  /**
+   * Sends line protocol points to a bucket in one request. Does nothing when the writer is
+   * disabled or there are no points. A failure is logged, not thrown.
+   *
+   * @param bucket target bucket, e.g. {@link Config#influxBucket()} or
+   *               {@link Config#influxPerfBucket()}
+   * @param points line protocol lines with millisecond timestamps
+   * @return {@code true} when InfluxDB accepted the points
+   */
+  public boolean write(String bucket, List<String> points) {
+    if (!enabled() || points.isEmpty()) {
+      return false;
+    }
+    String body = String.join("\n", points);
     try {
       HttpRequest request = HttpRequest.newBuilder(URI.create(url + "/api/v2/write"
               + "?org=" + encode(Config.influxOrg())
-              + "&bucket=" + encode(Config.influxBucket())
+              + "&bucket=" + encode(bucket)
               + "&precision=ms"))
           .timeout(Duration.ofSeconds(10))
           .header("Authorization", "Token " + Config.influxToken())
@@ -137,14 +167,17 @@ public final class InfluxWriter {
           .build();
       HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
       if (response.statusCode() >= 300) {
-        LOG.warn("InfluxDB rejected test results: {} {}", response.statusCode(), response.body());
+        LOG.warn("InfluxDB rejected points: {} {}", response.statusCode(), response.body());
+        return false;
       }
+      return true;
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      LOG.warn("Sending test results to InfluxDB was interrupted");
+      LOG.warn("Sending points to InfluxDB was interrupted");
     } catch (Exception e) {
-      LOG.warn("Cannot send test results to InfluxDB at {}: {}", url, e.toString());
+      LOG.warn("Cannot send points to InfluxDB at {}: {}", url, e.toString());
     }
+    return false;
   }
 
   /**
@@ -155,7 +188,7 @@ public final class InfluxWriter {
    * @param value raw tag value, may be {@code null}
    * @return value safe to put after {@code tag=}
    */
-  static String tag(String value) {
+  public static String tag(String value) {
     if (value == null || value.isBlank()) {
       return "unknown";
     }
@@ -170,6 +203,10 @@ public final class InfluxWriter {
 
   private static String encode(String value) {
     return URLEncoder.encode(value, StandardCharsets.UTF_8);
+  }
+
+  private static String shortSha(String value) {
+    return value.length() > 7 ? value.substring(0, 7) : value;
   }
 
   private static String env(String name, String defaultValue) {
