@@ -70,7 +70,7 @@ public class AllureFailureExtension implements AfterTestExecutionCallback, After
       Allure.addAttachment("Screenshot on failure", "image/png",
           new ByteArrayInputStream(png), ".png");
       Allure.addAttachment("Page source", "text/html", driver.getPageSource(), ".html");
-      if (driver instanceof RemoteWebDriver remote) {
+      if (DriverFactory.unwrap(driver) instanceof RemoteWebDriver remote) {
         context.getStore(NAMESPACE).put(SESSION_ID, remote.getSessionId().toString());
       }
     } catch (RuntimeException e) {
