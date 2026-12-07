@@ -1,0 +1,75 @@
+{
+  "Comment": "One test run: every suite runs in the test-runner Lambda in parallel, then the run.json marker hands the results to the parser, then the run fails if any test failed",
+  "QueryLanguage": "JSONata",
+  "StartAt": "RunSuites",
+  "States": {
+    "RunSuites": {
+      "Type": "Map",
+      "Items": "{% $states.input.suites %}",
+      "ItemSelector": {
+        "runId": "{% $states.context.Execution.Input.runId %}",
+        "suite": "{% $states.context.Map.Item.Value.suite %}",
+        "tags": "{% $states.context.Map.Item.Value.tags %}"
+      },
+      "MaxConcurrency": 4,
+      "ItemProcessor": {
+        "ProcessorConfig": { "Mode": "INLINE" },
+        "StartAt": "RunSuite",
+        "States": {
+          "RunSuite": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "Arguments": {
+              "FunctionName": "${runner_arn}",
+              "Payload": "{% $states.input %}"
+            },
+            "Output": "{% $states.result.Payload %}",
+            "Retry": [
+              {
+                "Comment": "throttling and Lambda service errors, not failed tests: those are in the output",
+                "ErrorEquals": ["Lambda.ServiceException", "Lambda.TooManyRequestsException", "Lambda.SdkClientException"],
+                "IntervalSeconds": 2,
+                "MaxAttempts": 3,
+                "BackoffRate": 2
+              }
+            ],
+            "End": true
+          }
+        }
+      },
+      "Assign": { "results": "{% $states.result %}" },
+      "Next": "WriteMarker"
+    },
+    "WriteMarker": {
+      "Type": "Task",
+      "Comment": "written after all suites, so the parser sees the whole run once",
+      "Resource": "arn:aws:states:::aws-sdk:s3:putObject",
+      "Arguments": {
+        "Bucket": "${bucket}",
+        "Key": "{% 'runs/' & $states.context.Execution.Input.runId & '/run.json' %}",
+        "ContentType": "application/json",
+        "Body": "{% $string({'suite': 'api', 'suites': $results.suite, 'execution': $states.context.Execution.Id}) %}"
+      },
+      "Next": "AllPassed"
+    },
+    "AllPassed": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Condition": "{% $sum($results.(failed + aborted)) = 0 %}",
+          "Next": "Passed"
+        }
+      ],
+      "Default": "TestsFailed"
+    },
+    "Passed": {
+      "Type": "Succeed",
+      "Output": "{% {'runId': $states.context.Execution.Input.runId, 'results': $results} %}"
+    },
+    "TestsFailed": {
+      "Type": "Fail",
+      "Error": "TestsFailed",
+      "Cause": "{% 'Failed suites: ' & $join($results[failed + aborted > 0].suite, ', ') %}"
+    }
+  }
+}
