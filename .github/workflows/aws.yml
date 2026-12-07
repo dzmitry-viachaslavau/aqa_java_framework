@@ -1,0 +1,107 @@
+name: AWS infra
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["infra/**", "aws-lambda/**", ".github/workflows/aws.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aws-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  localstack:
+    name: Terraform + pipeline in LocalStack
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AWS_ACCESS_KEY_ID: test # LocalStack accepts any keys
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: eu-central-1
+      AWS_ENDPOINT_URL: http://localhost:4566 # aws CLI and tflocal send requests here
+      RUN_ID: ci-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+          cache-dependency-path: aws-lambda/pom.xml
+
+      # unit tests of the parser run here too, before anything is deployed
+      - name: Build results-parser Lambda
+        run: mvn -B -ntp -f aws-lambda/pom.xml package
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false # otherwise terraform output -raw prints extra text
+
+      - name: Terraform fmt
+        run: terraform fmt -check -recursive infra/terraform
+
+      # docker.sock: LocalStack runs every Lambda in its own container
+      - name: Start LocalStack
+        env:
+          LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
+        run: |
+          if [ -z "$LOCALSTACK_AUTH_TOKEN" ]; then
+            echo "::error::Repository secret LOCALSTACK_AUTH_TOKEN is not set (app.localstack.cloud, Hobby plan)"
+            exit 1
+          fi
+          docker run -d --name localstack -p 4566:4566 \
+            -e LOCALSTACK_AUTH_TOKEN \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            localstack/localstack
+          timeout 180 bash -c 'until curl -sf localhost:4566/_localstack/health > /dev/null; do sleep 2; done'
+
+      # tflocal writes an override with LocalStack endpoints; the Terraform code stays the same as for AWS
+      - run: pip install terraform-local
+
+      - name: Terraform apply
+        working-directory: infra/terraform
+        run: |
+          tflocal init -input=false
+          tflocal validate
+          tflocal apply -auto-approve -input=false -var lambda_architecture=x86_64
+
+      # the whole chain: results + run.json in S3 -> SQS -> parser Lambda -> summary.json + CloudWatch metrics
+      - name: Pipeline smoke
+        working-directory: infra/terraform
+        env: # through env, not ${{ }} in the script: a branch name is user input
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          bucket=$(terraform output -raw results_bucket)
+          aws s3 cp --recursive ../fixtures/allure-sample "s3://$bucket/runs/$RUN_ID/allure-results/"
+          jq -n --arg branch "$BRANCH" --arg commit "$COMMIT" '{suite: "api", branch: $branch, commit: $commit}' > /tmp/run.json
+          aws s3 cp /tmp/run.json "s3://$bucket/runs/$RUN_ID/run.json"
+
+          # the first call pulls the Lambda image, so the wait is long
+          for i in $(seq 1 60); do
+            aws s3 cp "s3://$bucket/runs/$RUN_ID/summary.json" /tmp/summary.json 2>/dev/null && break
+            sleep 3
+          done
+          cat /tmp/summary.json
+          jq -e '.passed == 2 and .failed == 1 and .broken == 0 and .skipped == 1 and .durationMs == 4100' /tmp/summary.json
+
+          aws cloudwatch list-metrics --namespace AQA/TestRuns --metric-name PassRate \
+            --query 'Metrics[].Dimensions[].Value' --output text | grep -qw api
+
+      - name: DLQ is empty
+        working-directory: infra/terraform
+        run: |
+          n=$(aws sqs get-queue-attributes --queue-url "$(terraform output -raw results_dlq_url)" \
+            --attribute-names ApproximateNumberOfMessages --query 'Attributes.ApproximateNumberOfMessages' --output text)
+          test "$n" = 0
+
+      - name: Lambda and LocalStack logs
+        if: failure()
+        run: |
+          aws logs tail /aws/lambda/aqa-results-parser --since 30m || true
+          docker logs localstack 2>&1 | tail -200
