@@ -1,0 +1,21 @@
+POST http://localhost:8091/carts/01m98x0f8r6vcpce33tg4xxmxf
+HTTP/1.1 422 Unprocessable Content
+Time: 111 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 18:42:12 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The product id field is required.",
+    "errors": {
+        "product_id": [
+            "The product id field is required."
+        ]
+    }
+}

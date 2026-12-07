@@ -1,0 +1,21 @@
+POST http://localhost:8091/payment/check
+HTTP/1.1 422 Unprocessable Content
+Time: 50 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 18:42:58 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The payment details.bank name field format is invalid.",
+    "errors": {
+        "payment_details.bank_name": [
+            "The payment details.bank name field format is invalid."
+        ]
+    }
+}

@@ -1,0 +1,30 @@
+GET http://localhost:8091/products/01m98x0vsb0prk18534r1cd65v/specs
+HTTP/1.1 200 OK
+Time: 55 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 18:42:25 GMT
+ETag: "af2419e31992e850cd8b10c8c0aed55d"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01m98x0whgah0fvhxtjcbgnw45",
+        "product_id": "01m98x0vsb0prk18534r1cd65v",
+        "spec_name": "aqa0dde7aa14c2b Length",
+        "spec_value": "42",
+        "spec_unit": null
+    },
+    {
+        "id": "01m98x0w6kndrxg6hcmshsxhf5",
+        "product_id": "01m98x0vsb0prk18534r1cd65v",
+        "spec_name": "aqa6468853ba31d Length",
+        "spec_value": "42",
+        "spec_unit": "mm"
+    }
+]

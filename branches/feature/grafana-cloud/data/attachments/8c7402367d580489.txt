@@ -1,0 +1,18 @@
+POST http://localhost:8091/users/register
+HTTP/1.1 422 Unprocessable Content
+Time: 77 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 18:42:52 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "password": [
+        "The password field must contain at least one number."
+    ]
+}

@@ -1,0 +1,16 @@
+PUT http://localhost:8091/invoices/01m98x0w3fmfhmbj4jr3bwg94j
+HTTP/1.1 404 Not Found
+Time: 66 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 18:42:25 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Requested item not found"
+}
