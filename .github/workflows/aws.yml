@@ -142,8 +142,9 @@ jobs:
             aws s3 cp "s3://$bucket/runs/$run/summary.json" /tmp/summary.json 2>/dev/null && break
             sleep 3
           done
+          aws s3 cp "s3://$bucket/runs/$run/run.json" - && echo
           cat /tmp/summary.json
-          jq -e '.total > 0 and .failed == 0 and .broken == 0' /tmp/summary.json
+          jq -e '.suite == "api" and .total > 0 and .failed == 0 and .broken == 0' /tmp/summary.json
 
       - name: DLQ is empty
         working-directory: infra/terraform

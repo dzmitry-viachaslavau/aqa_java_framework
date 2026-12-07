@@ -1,5 +1,6 @@
 package aws.parser;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -22,6 +23,15 @@ class S3EventsTest {
         String body = "{\"Service\":\"Amazon S3\",\"Event\":\"s3:TestEvent\",\"Bucket\":\"b\"}";
 
         assertThat(S3Events.markerKeys(body)).isEmpty();
+    }
+
+    @Test
+    void suiteFromMarkerObjectOrJsonString() throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+
+        assertThat(S3Events.suite(mapper.readTree("{\"suite\":\"api\"}"))).isEqualTo("api");
+        assertThat(S3Events.suite(mapper.readTree("\"{\\\"suite\\\":\\\"api\\\"}\""))).isEqualTo("api");
+        assertThat(S3Events.suite(mapper.readTree("{}"))).isEqualTo("all");
     }
 
     @Test

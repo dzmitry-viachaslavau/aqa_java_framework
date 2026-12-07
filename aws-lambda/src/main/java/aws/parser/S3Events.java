@@ -45,6 +45,25 @@ public final class S3Events {
     }
 
     /**
+     * Suite of a run from its {@code run.json}, {@code all} when the marker has none.
+     * <p>
+     * The state machine writes the marker with the {@code s3:putObject} SDK integration, which stores the body
+     * {@code $string(...)} as a JSON string ({@code "{\"suite\":\"api\"}"}), not as an object. Such a marker is
+     * parsed once more, so both forms give the same suite.
+     */
+    public static String suite(JsonNode marker) {
+        JsonNode json = marker;
+        if (marker.isTextual()) {
+            try {
+                json = MAPPER.readTree(marker.asText());
+            } catch (IOException e) {
+                return "all";
+            }
+        }
+        return json.path("suite").asText("all");
+    }
+
+    /**
      * Run folder of a marker key: {@code runs/42/run.json} gives {@code runs/42/}.
      */
     public static String runPrefix(String markerKey) {
