@@ -1,0 +1,40 @@
+GET http://localhost:8091/favorites
+HTTP/1.1 200 OK
+Time: 128 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 19:51:23 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01m990z5cnw487cpwd40g2cjkn",
+        "user_id": "01m990z520631a3nrvzqv4dr0p",
+        "product_id": "01M990XJAS7ZV3AQZ24VWJNAJJ",
+        "product": {
+            "id": "01M990XJAS7ZV3AQZ24VWJNAJJ",
+            "name": "Combination Pliers",
+            "description": "Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold even with oily or gloved hands. The joint is precisely fitted to eliminate play and ensure smooth operation over thousands of cycles. Ideal for electricians, mechanics, and DIY enthusiasts tackling everyday projects around the workshop or job site.",
+            "price": 14.15,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M990XJAKS19VM99XD8NMK149",
+                "by_name": "Helinton Fantin",
+                "by_url": "https://unsplash.com/@fantin",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                "file_name": "pliers01.avif",
+                "title": "Combination pliers"
+            }
+        }
+    }
+]

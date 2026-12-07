@@ -1,0 +1,53 @@
+GET http://localhost:8091/products?q=Thor%20Hammer
+HTTP/1.1 200 OK
+Time: 53 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 19:51:34 GMT
+ETag: "9f3b33b9bc0c771699adfe9539fcc443"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01M990XJBC2SM3M8Q9G6F73S2M",
+            "name": "Thor Hammer",
+            "description": "The legendary Thor Hammer combines premium craftsmanship with raw striking power in a tool that is truly built to last generations. Forged from Uru metal with a hand-wrapped leather grip, this extraordinary 5kg masterpiece delivers unmatched impact force for the most demanding demolition, forging, and heavy construction tasks. The perfectly balanced oversized head ensures every swing transfers maximum energy to the target, while the enlarged striking face covers more surface area than any conventional hammer. Despite its impressive mass, the ergonomic handle design and precise weight distribution allow for surprisingly controlled, accurate swings. This is not merely a tool but a statement piece for those who accept nothing less than the absolute best in their workshop. Comes with a lifetime warranty because true legends never fade. Please note: only one Thor Hammer is permitted per customer.",
+            "price": 11.14,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M990XJAKS19VM99XD8NMK14H",
+                "by_name": "ANIRUDH",
+                "by_url": "https://unsplash.com/@lanirudhreddy",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/3esjG-nlgyk",
+                "file_name": "hammer04.avif",
+                "title": "Hammer"
+            },
+            "category": {
+                "id": "01M990XJABYBX14B1FK5GTBV53",
+                "name": "Hammer",
+                "slug": "hammer"
+            },
+            "brand": {
+                "id": "01M990XJ2S7TY4TYXEFNF2470Q",
+                "name": "ForgeFlex Tools"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 1,
+    "per_page": 9,
+    "to": 1,
+    "total": 1
+}

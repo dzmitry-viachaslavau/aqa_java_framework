@@ -1,0 +1,18 @@
+POST http://localhost:8091/categories
+HTTP/1.1 409 Conflict
+Time: 58 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 19:51:58 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "slug": [
+        "A category already exists with this slug."
+    ]
+}

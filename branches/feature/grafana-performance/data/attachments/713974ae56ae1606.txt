@@ -1,0 +1,21 @@
+GET http://localhost:8091/postcode-lookup?country=GB&postcode=SW1A%201AA
+HTTP/1.1 200 OK
+Time: 45 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 19:52:17 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "street": "Oscar Squares",
+    "house_number": "99",
+    "city": "Charliechester",
+    "state": "",
+    "country": "GB",
+    "postcode": "SW1A 1AA"
+}

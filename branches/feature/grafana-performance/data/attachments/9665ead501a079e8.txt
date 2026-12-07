@@ -1,0 +1,18 @@
+PUT http://localhost:8091/invoices/01m990zesjmgdxxe7z6qjz24dy
+HTTP/1.1 422 Unprocessable Content
+Time: 30 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 19:51:32 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "payment_method": [
+        "The payment method field is required."
+    ]
+}
