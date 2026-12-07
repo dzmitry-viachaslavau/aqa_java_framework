@@ -34,6 +34,11 @@ permissions:
 
 env:
   MAVEN_CLI_OPTS: -B --no-transfer-progress
+  # test metrics for Grafana (InfluxDB Cloud); without the secrets (fork PR) the writer is off
+  INFLUX_URL: ${{ secrets.INFLUX_URL }}
+  INFLUX_TOKEN: ${{ secrets.INFLUX_TOKEN }}
+  INFLUX_ORG: aqa
+  INFLUX_BUCKET: tests
 
 jobs:
   # compiles main and test sources; its outputs give the inputs to every later job, with the defaults for
