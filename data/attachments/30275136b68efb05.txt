@@ -1,0 +1,27 @@
+POST http://localhost:8091/payment/check
+HTTP/1.1 422 Unprocessable Content
+Time: 38 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:37:25 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The payment details.bank name field is required. (and 2 more errors)",
+    "errors": {
+        "payment_details.bank_name": [
+            "The payment details.bank name field is required."
+        ],
+        "payment_details.account_name": [
+            "The payment details.account name field is required."
+        ],
+        "payment_details.account_number": [
+            "The payment details.account number field is required."
+        ]
+    }
+}

@@ -1,0 +1,39 @@
+<div>POST to http://localhost:8091/products</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;name&quot;: &quot;aqab3ee65c1e436 Hammer&quot;,
+    &quot;description&quot;: &quot;Product created by an API test&quot;,
+    &quot;price&quot;: 41.59,
+    &quot;category_id&quot;: &quot;01M996X9HAGQW8MW85P8QAFCYA&quot;,
+    &quot;brand_id&quot;: &quot;01M996X98YBKPC43TEXNXJAP2Y&quot;,
+    &quot;is_location_offer&quot;: false,
+    &quot;is_rental&quot;: false,
+    &quot;product_image_id&quot;: &quot;01M996X9HDTBC52GYGND6ADJP2&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://localhost:8091/products&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;name&quot;: &quot;aqab3ee65c1e436 Hammer&quot;,
+    &quot;description&quot;: &quot;Product created by an API test&quot;,
+    &quot;price&quot;: 41.59,
+    &quot;category_id&quot;: &quot;01M996X9HAGQW8MW85P8QAFCYA&quot;,
+    &quot;brand_id&quot;: &quot;01M996X98YBKPC43TEXNXJAP2Y&quot;,
+    &quot;is_location_offer&quot;: false,
+    &quot;is_rental&quot;: false,
+    &quot;product_image_id&quot;: &quot;01M996X9HDTBC52GYGND6ADJP2&quot;
+}&#39;
+    </div>
+

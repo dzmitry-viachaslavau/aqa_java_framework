@@ -1,0 +1,21 @@
+PUT http://localhost:8091/invoices/01m996z57fm10s8bdsfv5794r5/status
+HTTP/1.1 422 Unprocessable Content
+Time: 52 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:36:14 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The status message field must be between 5 and 50 characters.",
+    "errors": {
+        "status_message": [
+            "The status message field must be between 5 and 50 characters."
+        ]
+    }
+}
