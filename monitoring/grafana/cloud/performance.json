@@ -1,0 +1,1052 @@
+{
+  "uid": "aqa-performance",
+  "title": "Performance",
+  "tags": [
+    "aqa",
+    "perf",
+    "gatling"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "refresh": "",
+  "editable": true,
+  "graphTooltip": 1,
+  "templating": {
+    "list": [
+      {
+        "name": "simulation",
+        "label": "Simulation",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "dg6kvybloxam8e"
+        },
+        "query": "SELECT DISTINCT simulation FROM gatling_run WHERE $__timeFilter(time) ORDER BY simulation",
+        "definition": "SELECT DISTINCT simulation FROM gatling_run WHERE $__timeFilter(time) ORDER BY simulation",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false
+      },
+      {
+        "name": "profile",
+        "label": "Profile",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "dg6kvybloxam8e"
+        },
+        "query": "SELECT DISTINCT profile FROM gatling_run WHERE $__timeFilter(time) AND simulation = '${simulation}' ORDER BY profile",
+        "definition": "SELECT DISTINCT profile FROM gatling_run WHERE $__timeFilter(time) AND simulation = '${simulation}' ORDER BY profile",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false
+      },
+      {
+        "name": "branch",
+        "label": "Branch",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "dg6kvybloxam8e"
+        },
+        "query": "SELECT DISTINCT branch FROM gatling_run WHERE $__timeFilter(time) AND simulation = '${simulation}' ORDER BY branch",
+        "definition": "SELECT DISTINCT branch FROM gatling_run WHERE $__timeFilter(time) AND simulation = '${simulation}' ORDER BY branch",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "name": "baseline_runs",
+        "label": "Baseline runs",
+        "type": "custom",
+        "query": "5,10,20",
+        "current": {
+          "text": "10",
+          "value": "10"
+        },
+        "options": [
+          {
+            "text": "5",
+            "value": "5",
+            "selected": false
+          },
+          {
+            "text": "10",
+            "value": "10",
+            "selected": true
+          },
+          {
+            "text": "20",
+            "value": "20",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Last run",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "p50",
+      "description": "All Requests of the last run.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT p50_ms AS \"p50\" FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND request = 'All Requests' ORDER BY time DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 800
+              },
+              {
+                "color": "red",
+                "value": 1500
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "p95",
+      "description": "CI assertion: p95 < 1500 ms on the shared runner.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT p95_ms AS \"p95\" FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND request = 'All Requests' ORDER BY time DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 800
+              },
+              {
+                "color": "red",
+                "value": 1500
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "p99",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT p99_ms AS \"p99\" FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND request = 'All Requests' ORDER BY time DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 800
+              },
+              {
+                "color": "red",
+                "value": 1500
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Throughput",
+      "description": "Mean requests per second over the run.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT rps AS \"req/s\" FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND request = 'All Requests' ORDER BY time DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Errors",
+      "description": "Share of KO requests.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT error_pct AS \"errors %\" FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND request = 'All Requests' ORDER BY time DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.5
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Assertions",
+      "description": "Gatling assertions of the last run.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT CASE WHEN passed THEN 1 ELSE 0 END AS assertions FROM gatling_run WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) ORDER BY time DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "PASSED",
+                  "color": "green"
+                },
+                "0": {
+                  "text": "FAILED",
+                  "color": "red"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 8,
+      "type": "row",
+      "title": "Baseline",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Last run vs baseline",
+      "description": "Baseline = median of the last ${baseline_runs} main runs before the run on screen (30 days). Delta > 10 % is orange, > 25 % red.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (\n  SELECT request, p50_ms, p95_ms, p99_ms, error_pct FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND time = (SELECT MAX(time) FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}))\n), base AS (\n  SELECT g.request, median(g.p95_ms) AS base_p95, median(g.error_pct) AS base_err, COUNT(*) AS runs\n  FROM gatling_request g JOIN (SELECT run_id, MAX(time) AS t FROM gatling_run\n  WHERE simulation = '${simulation}' AND profile = '${profile}' AND branch = 'main' AND time >= now() - INTERVAL '30 days' AND time < (SELECT MAX(time) FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}))\n  GROUP BY run_id ORDER BY t DESC LIMIT ${baseline_runs}) b ON g.run_id = b.run_id\n  WHERE g.simulation = '${simulation}' AND g.profile = '${profile}' AND g.branch = 'main'\n  GROUP BY g.request\n)\nSELECT c.request, c.p50_ms AS \"p50\", c.p95_ms AS \"p95\", c.p99_ms AS \"p99\", b.base_p95 AS \"p95 baseline\",\n  CASE WHEN b.base_p95 > 0 THEN 100.0 * (c.p95_ms - b.base_p95) / b.base_p95 END AS \"p95 delta %\",\n  c.error_pct AS \"errors %\", b.base_err AS \"errors baseline %\", b.runs AS \"baseline runs\"\nFROM cur c LEFT JOIN base b ON c.request = b.request\nORDER BY CASE WHEN c.request = 'All Requests' THEN 0 ELSE 1 END, c.request"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^p\\d\\d( baseline)?$"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p95 delta %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 10
+                    },
+                    {
+                      "color": "red",
+                      "value": 25
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "errors.*"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "p95 vs baseline (All Requests)",
+      "description": "A point above the dashed line = slower than the usual main.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT time, p95_ms AS p95,\n  (SELECT median(g.p95_ms) FROM gatling_request g JOIN (SELECT run_id, MAX(time) AS t FROM gatling_run\n  WHERE simulation = '${simulation}' AND profile = '${profile}' AND branch = 'main' AND time >= now() - INTERVAL '30 days' AND time < (SELECT MAX(time) FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}))\n  GROUP BY run_id ORDER BY t DESC LIMIT ${baseline_runs}) b ON g.run_id = b.run_id\n   WHERE g.request = 'All Requests' AND g.simulation = '${simulation}' AND g.profile = '${profile}' AND g.branch = 'main') AS baseline\nFROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND request = 'All Requests' ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": true,
+            "lineWidth": 2
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "baseline"
+            },
+            "properties": [
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {}
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Trends (one point per run)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Response time percentiles (All Requests)",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT time, p50_ms AS p50, p95_ms AS p95, p99_ms AS p99 FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND request = 'All Requests' ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": true,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "p95 by request",
+      "description": "Which request got slower.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 23,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT time, request, p95_ms FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND request <> 'All Requests' ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": true,
+            "lineWidth": 2
+          },
+          "displayName": "${__field.labels.request}"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "request"
+            ],
+            "keepFields": false,
+            "naming": {
+              "asLabels": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Throughput",
+      "description": "Mean req/s of the run: depends on the injection profile, compare runs of one profile.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 31,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT time, rps AS \"req/s\" FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND request = 'All Requests' ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": {
+            "drawStyle": "line",
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": true,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Errors by request",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 31,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT time, request, error_pct FROM gatling_request WHERE $__timeFilter(time) AND simulation = '${simulation}' AND profile = '${profile}' AND branch IN (${branch:singlequote}) AND request <> 'All Requests' ORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": true,
+            "lineWidth": 2
+          },
+          "displayName": "${__field.labels.request}"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "request"
+            ],
+            "keepFields": false,
+            "naming": {
+              "asLabels": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "type": "row",
+      "title": "Runs",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 39,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 17,
+      "type": "table",
+      "title": "Last 30 runs",
+      "description": "Click run_id to open the GitHub run with the Gatling report artifact.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "dg6kvybloxam8e"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "dg6kvybloxam8e"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT r.time, r.run_id, r.branch, r.sha, r.job,\n  CASE WHEN r.passed THEN 'passed' ELSE 'failed' END AS assertions,\n  g.count AS requests, g.p95_ms AS \"p95\", g.rps AS \"req/s\", g.error_pct AS \"errors %\"\nFROM gatling_run r JOIN gatling_request g ON g.run_id = r.run_id AND g.time = r.time AND g.request = 'All Requests'\n  AND g.simulation = r.simulation AND g.profile = r.profile\nWHERE $__timeFilter(r.time) AND r.simulation = '${simulation}' AND r.profile = '${profile}'\n  AND r.branch IN (${branch:singlequote})\nORDER BY r.time DESC LIMIT 30"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p95"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "errors %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "assertions"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "passed": {
+                        "color": "green"
+                      },
+                      "failed": {
+                        "color": "red"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "run_id"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "GitHub run",
+                    "url": "https://github.com/dzmitry-viachaslavau/aqa_java_framework/actions/runs/${__value.raw}",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    }
+  ]
+}

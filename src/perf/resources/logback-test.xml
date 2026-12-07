@@ -11,6 +11,17 @@
     <!-- failed requests with their request and response: DEBUG; every request: -DhttpLog=TRACE; none: -DhttpLog=OFF -->
     <logger name="io.gatling.http.engine.response" level="${httpLog:-DEBUG}"/>
 
+    <!-- the Gatling report publisher (mvn -Pperf exec:java) runs inside the Maven JVM, which never flushes the
+         buffered CONSOLE appender: its outcome would be lost, so the metrics loggers write unbuffered -->
+    <appender name="METRICS" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%-5level] %logger{15} - %msg%n%rEx</pattern>
+        </encoder>
+    </appender>
+    <logger name="metrics" level="INFO" additivity="false">
+        <appender-ref ref="METRICS"/>
+    </logger>
+
     <root level="WARN">
         <appender-ref ref="CONSOLE"/>
     </root>

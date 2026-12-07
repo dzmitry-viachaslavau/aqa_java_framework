@@ -16,6 +16,9 @@
         <mariadb-client.version>4.0.0</mariadb-client.version>
         <selenium.version>4.51.0</selenium.version>
         <gatling.version>3.16.0</gatling.version>
+        <!-- the netty of Gatling ${gatling.version}: bump both together -->
+        <netty.version>4.2.18.Final</netty.version>
+        <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
         <karate.version>1.5.2</karate.version>
         <gatling-maven-plugin.version>4.21.12</gatling-maven-plugin.version>
         <build-helper-maven-plugin.version>3.8.0</build-helper-maven-plugin.version>
@@ -204,6 +207,20 @@
         <!-- load tests: mvn -Pperf ...; without the profile Gatling is not on the classpath -->
         <profile>
             <id>perf</id>
+            <!-- Karate (armeria) pulls netty-transport 4.2.6, older than the netty 4.2.18 of Gatling 3.16:
+                 on Linux the io_uring transport of Gatling then fails with IncompatibleClassChangeError.
+                 The BOM aligns all netty modules to the version Gatling is built with. -->
+            <dependencyManagement>
+                <dependencies>
+                    <dependency>
+                        <groupId>io.netty</groupId>
+                        <artifactId>netty-bom</artifactId>
+                        <version>${netty.version}</version>
+                        <type>pom</type>
+                        <scope>import</scope>
+                    </dependency>
+                </dependencies>
+            </dependencyManagement>
             <dependencies>
                 <!-- Gatling engine, Java DSL and the HTML report -->
                 <dependency>
@@ -258,6 +275,16 @@
                         <configuration>
                             <!-- a failed assertion fails the Maven build (and the CI job) -->
                             <failOnError>true</failOnError>
+                        </configuration>
+                    </plugin>
+                    <!-- mvn -Pperf exec:java: sends the statistics of the newest Gatling report to InfluxDB -->
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>${exec-maven-plugin.version}</version>
+                        <configuration>
+                            <mainClass>metrics.GatlingReportPublisher</mainClass>
+                            <classpathScope>test</classpathScope>
                         </configuration>
                     </plugin>
                 </plugins>

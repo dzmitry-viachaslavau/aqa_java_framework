@@ -83,7 +83,14 @@ public class InfluxTestListener implements TestExecutionListener {
         .filter(MethodSource.class::isInstance)
         .map(source -> ((MethodSource) source).getClassName())
         .orElse("unknown");
+    String methodName = id.getSource()
+        .filter(MethodSource.class::isInstance)
+        .map(source -> ((MethodSource) source).getMethodName())
+        .orElse(id.getDisplayName());
+    // a parameterized invocation is shown only as "[1] admin": prefix it with the method
+    boolean parameterized = id.getUniqueId().contains("[test-template-invocation:");
+    String testName = parameterized ? methodName + " " + id.getDisplayName() : id.getDisplayName();
     InfluxWriter.INSTANCE.record(
-        id.getUniqueId(), suite, className, id.getDisplayName(), status, durationMs);
+        id.getUniqueId(), suite, className, testName, status, durationMs);
   }
 }
