@@ -1,0 +1,18 @@
+PUT http://localhost:8091/invoices/01m996zvx53ae2n43yqr4ta91a
+HTTP/1.1 422 Unprocessable Content
+Time: 78 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:36:37 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "billing_country": [
+        "The billing_country does not match the entered address. The city does not belong to the selected country."
+    ]
+}

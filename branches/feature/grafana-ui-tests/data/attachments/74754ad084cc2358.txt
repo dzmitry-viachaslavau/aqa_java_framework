@@ -1,0 +1,30 @@
+GET http://localhost:8091/products/01m9970dw47svcphy8spa2nyca/specs
+HTTP/1.1 200 OK
+Time: 21 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 21:36:56 GMT
+ETag: "650d33f80d1f39f39d5823c1dfcd6914"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01m9970e35hwt4gf57ev1fw1et",
+        "product_id": "01m9970dw47svcphy8spa2nyca",
+        "spec_name": "aqa4b53800ce446 Length",
+        "spec_value": "42",
+        "spec_unit": "mm"
+    },
+    {
+        "id": "01m9970eaaz70fdrqbxrz4m1d3",
+        "product_id": "01m9970dw47svcphy8spa2nyca",
+        "spec_name": "aqa4d168c4b0fc9 Length",
+        "spec_value": "42",
+        "spec_unit": null
+    }
+]

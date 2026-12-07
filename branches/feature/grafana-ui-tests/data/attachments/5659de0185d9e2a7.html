@@ -1,0 +1,51 @@
+<div>POST to http://localhost:8091/users/register</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;first_name&quot;: &quot;Maria&quot;,
+    &quot;last_name&quot;: &quot;Brown&quot;,
+    &quot;address&quot;: {
+        &quot;street&quot;: &quot;Main street&quot;,
+        &quot;house_number&quot;: &quot;12&quot;,
+        &quot;city&quot;: &quot;Vienna&quot;,
+        &quot;state&quot;: &quot;Vienna&quot;,
+        &quot;country&quot;: &quot;AT&quot;,
+        &quot;postal_code&quot;: &quot;1010&quot;
+    },
+    &quot;phone&quot;: &quot;0987654321&quot;,
+    &quot;dob&quot;: &quot;1965-06-20&quot;,
+    &quot;password&quot;: &quot;Aa1!e2b1d5a8-85b6-4f42-af50-9e182b6f3302&quot;,
+    &quot;email&quot;: &quot;user-3d7ece54-db16-4a8e-af53-42408bd738ef@example.com&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://localhost:8091/users/register&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;first_name&quot;: &quot;Maria&quot;,
+    &quot;last_name&quot;: &quot;Brown&quot;,
+    &quot;address&quot;: {
+        &quot;street&quot;: &quot;Main street&quot;,
+        &quot;house_number&quot;: &quot;12&quot;,
+        &quot;city&quot;: &quot;Vienna&quot;,
+        &quot;state&quot;: &quot;Vienna&quot;,
+        &quot;country&quot;: &quot;AT&quot;,
+        &quot;postal_code&quot;: &quot;1010&quot;
+    },
+    &quot;phone&quot;: &quot;0987654321&quot;,
+    &quot;dob&quot;: &quot;1965-06-20&quot;,
+    &quot;password&quot;: &quot;Aa1!e2b1d5a8-85b6-4f42-af50-9e182b6f3302&quot;,
+    &quot;email&quot;: &quot;user-3d7ece54-db16-4a8e-af53-42408bd738ef@example.com&quot;
+}&#39;
+    </div>
+

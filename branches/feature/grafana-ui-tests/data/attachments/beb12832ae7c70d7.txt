@@ -1,0 +1,19 @@
+GET http://localhost:8091/status
+HTTP/1.1 200 OK
+Time: 43 ms
+
+Server: nginx
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Charset: utf-8
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:37:19 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "version": "5.0",
+    "environment": "local",
+    "app_name": "Toolshop"
+}

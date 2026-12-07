@@ -1,0 +1,49 @@
+<div>POST to http://localhost:8091/invoices/guest</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;payment_method&quot;: &quot;cash-on-delivery&quot;,
+    &quot;payment_details&quot;: [
+        
+    ],
+    &quot;billing_street&quot;: &quot;AQA aqa1c3363d83bd2 street&quot;,
+    &quot;billing_city&quot;: &quot;Mittersill&quot;,
+    &quot;billing_state&quot;: &quot;Vorarlberg&quot;,
+    &quot;billing_country&quot;: &quot;AT&quot;,
+    &quot;billing_postal_code&quot;: &quot;1010&quot;,
+    &quot;cart_id&quot;: &quot;01m9971dr7kxsxb3fzwbv9p43z&quot;,
+    &quot;guest_email&quot;: &quot;aqa-guest-38d01de3-b5e9-4756-be71-e5d6a8fdd922@example.com&quot;,
+    &quot;guest_first_name&quot;: &quot;Guest&quot;,
+    &quot;guest_last_name&quot;: &quot;Buyer&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://localhost:8091/invoices/guest&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;payment_method&quot;: &quot;cash-on-delivery&quot;,
+    &quot;payment_details&quot;: [
+        
+    ],
+    &quot;billing_street&quot;: &quot;AQA aqa1c3363d83bd2 street&quot;,
+    &quot;billing_city&quot;: &quot;Mittersill&quot;,
+    &quot;billing_state&quot;: &quot;Vorarlberg&quot;,
+    &quot;billing_country&quot;: &quot;AT&quot;,
+    &quot;billing_postal_code&quot;: &quot;1010&quot;,
+    &quot;cart_id&quot;: &quot;01m9971dr7kxsxb3fzwbv9p43z&quot;,
+    &quot;guest_email&quot;: &quot;aqa-guest-38d01de3-b5e9-4756-be71-e5d6a8fdd922@example.com&quot;,
+    &quot;guest_first_name&quot;: &quot;Guest&quot;,
+    &quot;guest_last_name&quot;: &quot;Buyer&quot;
+}&#39;
+    </div>
+
