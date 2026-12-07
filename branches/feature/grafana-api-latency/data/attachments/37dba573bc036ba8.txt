@@ -1,0 +1,21 @@
+POST http://localhost:8091/products/01m995t0qxtrgc92vhz51qw7ga/specs
+HTTP/1.1 422 Unprocessable Content
+Time: 13 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:15:57 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The spec name field must not be greater than 100 characters.",
+    "errors": {
+        "spec_name": [
+            "The spec name field must not be greater than 100 characters."
+        ]
+    }
+}

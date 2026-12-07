@@ -1,0 +1,21 @@
+POST http://localhost:8091/products/01m995szpds8yn2m86sepvy88d/specs
+HTTP/1.1 422 Unprocessable Content
+Time: 26 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:15:56 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The spec name field is required.",
+    "errors": {
+        "spec_name": [
+            "The spec name field is required."
+        ]
+    }
+}

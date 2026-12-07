@@ -1,0 +1,43 @@
+POST http://localhost:8091/products
+HTTP/1.1 201 Created
+Time: 43 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:16:20 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "name": "aqae027b749b5b6 Hammer",
+    "description": "Product created by an API test",
+    "price": 3.73,
+    "is_location_offer": false,
+    "is_rental": false,
+    "id": "01m995tq6ef50yxedkc2vszc8j",
+    "in_stock": null,
+    "is_eco_friendly": false,
+    "product_image": {
+        "id": "01M995RXNAJWZ1FPGRX65KEKJN",
+        "by_name": "Helinton Fantin",
+        "by_url": "https://unsplash.com/@fantin",
+        "source_name": "Unsplash",
+        "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+        "file_name": "pliers01.avif",
+        "title": "Combination pliers"
+    },
+    "category": {
+        "id": "01M995RXN806FKMFM2NFP0XAW3",
+        "name": "Pliers",
+        "slug": "pliers",
+        "parent_id": "01M995RXN66DWY4ARB7EQDKJQA"
+    },
+    "brand": {
+        "id": "01M995RXFTV1QTSDZNXMZKJ77B",
+        "name": "ForgeFlex Tools",
+        "slug": "forgeflex-tools"
+    }
+}

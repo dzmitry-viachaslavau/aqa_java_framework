@@ -1,0 +1,21 @@
+PUT http://localhost:8091/carts/01m995tqpg3fhh2f4xes6x8nyb/product/quantity
+HTTP/1.1 422 Unprocessable Content
+Time: 27 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:16:20 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The quantity field must be at least 1.",
+    "errors": {
+        "quantity": [
+            "The quantity field must be at least 1."
+        ]
+    }
+}

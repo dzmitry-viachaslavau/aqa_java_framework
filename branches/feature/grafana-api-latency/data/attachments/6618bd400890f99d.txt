@@ -1,0 +1,21 @@
+GET http://localhost:8091/postcode-lookup?postcode=1011AB&country=NL
+HTTP/1.1 200 OK
+Time: 41 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:16:35 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "street": "Autarboulevard",
+    "house_number": "147",
+    "city": "Stroe",
+    "state": "Groningen",
+    "country": "NL",
+    "postcode": "1011AB"
+}

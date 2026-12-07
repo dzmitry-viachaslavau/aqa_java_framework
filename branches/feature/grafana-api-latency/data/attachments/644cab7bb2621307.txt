@@ -1,0 +1,21 @@
+POST http://localhost:8091/payment/check
+HTTP/1.1 422 Unprocessable Content
+Time: 30 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:16:36 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The payment details.expiration date field must be a date after today.",
+    "errors": {
+        "payment_details.expiration_date": [
+            "The payment details.expiration date field must be a date after today."
+        ]
+    }
+}
