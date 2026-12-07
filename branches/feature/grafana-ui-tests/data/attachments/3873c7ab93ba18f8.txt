@@ -1,0 +1,140 @@
+GET http://localhost:8091/products?is_rental=true
+HTTP/1.1 200 OK
+Time: 77 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 21:50:42 GMT
+ETag: "eefcbac81f82afc864bdbc914cf7e8ed"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01M997P1H1VRQGM5FN0D0P5GYB",
+            "name": "Excavator",
+            "description": "Heavy-duty tracked excavator available for hourly rental, designed for professional foundation digging, trenching, utility installation, and general earthmoving operations on residential and commercial construction sites. The powerful hydraulic system delivers smooth, responsive boom, arm, and bucket controls for precise positioning and efficient material handling in both tight urban spaces and open excavation sites. An enclosed climate-controlled cab provides operator comfort during long shifts, with excellent forward, side, and rear visibility through large laminated safety-glass windows and an integrated rearview camera system. The rubber-tracked undercarriage minimizes ground disturbance on finished surfaces while providing stable, sure-footed mobility on slopes, soft ground, and uneven terrain. Quick-coupling hydraulic connections allow rapid attachment changes between digging buckets, grading blades, and hydraulic breakers without leaving the cab. Suitable for projects ranging from swimming pool excavation and basement digging to municipal utility trenching and site grading operations.",
+            "price": 136.5,
+            "is_location_offer": true,
+            "is_rental": true,
+            "co2_rating": "E",
+            "in_stock": false,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTMJ",
+                "by_name": "John Kakuk",
+                "by_url": "https://unsplash.com/@mgnfy",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/HvvPceHYLOg",
+                "file_name": "excavator01.avif",
+                "title": "Excavator"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEF",
+                "name": "Drill",
+                "slug": "drill"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M997P1H2DSMCCQ3SEB2E9AF7",
+            "name": "Bulldozer",
+            "description": "Robust tracked bulldozer available for hourly rental, built for heavy-duty grading, site clearing, land leveling, and large-volume earthmoving operations on construction and infrastructure projects. The wide-blade dozer pushes enormous volumes of soil, sand, gravel, and debris with ease, while the optional rear-mounted ripper attachment fractures compacted ground, asphalt, and embedded tree roots ahead of the blade pass. Ergonomic joystick cab controls and a fully automatic hydrostatic transmission allow operators of all experience levels to work efficiently and precisely from the first hour of rental. The enclosed cab features climate control, a suspension seat, and panoramic visibility for comfortable, fatigue-free operation during extended shifts. Integrated GPS rough-grading guidance is available as an optional add-on for projects requiring precise elevation control. Ideal for subdivision site preparation, road subgrade construction, agricultural land reclamation, and large-scale commercial landscaping projects.",
+            "price": 147.5,
+            "is_location_offer": true,
+            "is_rental": true,
+            "co2_rating": "E",
+            "in_stock": false,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTMK",
+                "by_name": "Zac Edmonds",
+                "by_url": "https://unsplash.com/@zacedmo",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/N1LBcqLP9ec",
+                "file_name": "bulldozer01.avif",
+                "title": "Bulldozer"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEF",
+                "name": "Drill",
+                "slug": "drill"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M997P1H4SJRSFRGV0XC7B9JE",
+            "name": "Crane",
+            "description": "Mobile hydraulic crane available for hourly rental, purpose-engineered for lifting, positioning, and placing heavy loads on active construction sites, industrial facilities, and infrastructure projects. The multi-section telescoping boom extends smoothly to reach elevated installation positions while the four-point hydraulic outrigger system provides a rock-solid, perfectly level base on uneven, sloped, or soft terrain. The precision proportional load control system allows millimeter-accurate positioning of suspended loads, while the rated capacity indicator and automatic overload cutoff ensure every lift is performed safely within the machines certified working limits. The fully enclosed operators cab features ergonomic controls, climate management, and unobstructed boom-tip visibility for confident operation in all weather conditions. Extensive safety systems including anti-two-block, swing-limit, and wind-speed monitoring protect both the operator and surrounding workers on busy sites. Perfect for structural steel erection, precast concrete placement, HVAC rooftop installation, and any material handling task that exceeds the reach or capacity of standard jobsite equipment.",
+            "price": 153.5,
+            "is_location_offer": true,
+            "is_rental": true,
+            "co2_rating": "E",
+            "in_stock": false,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTMH",
+                "by_name": "Ade Adebowale",
+                "by_url": "https://unsplash.com/@adebowax",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/DKr6BEdI2sE",
+                "file_name": "crane01.avif",
+                "title": "Crane"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEF",
+                "name": "Drill",
+                "slug": "drill"
+            },
+            "brand": {
+                "id": "01M997P166HZBZ1BB7T4D3DATQ",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01m997qrzshnacsy1ejvsz01hx",
+            "name": "aqa403b188fb3a3 Hammer",
+            "description": "Product created by an API test",
+            "price": 10,
+            "is_location_offer": false,
+            "is_rental": true,
+            "co2_rating": null,
+            "in_stock": false,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTKQ",
+                "by_name": "Helinton Fantin",
+                "by_url": "https://unsplash.com/@fantin",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                "file_name": "pliers01.avif",
+                "title": "Combination pliers"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPE9",
+                "name": "Pliers",
+                "slug": "pliers"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 1,
+    "per_page": 9,
+    "to": 4,
+    "total": 4
+}

@@ -1,0 +1,39 @@
+GET http://localhost:8091/carts/01m997rk3pjaxaqva9pvt84rz6
+HTTP/1.1 200 OK
+Time: 54 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:50:07 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01m997rk3pjaxaqva9pvt84rz6",
+    "additional_discount_percentage": null,
+    "lat": null,
+    "lng": null,
+    "cart_items": [
+        {
+            "id": "01m997rk7x5rc3mj53tyjykky3",
+            "quantity": 1,
+            "discount_percentage": null,
+            "cart_id": "01m997rk3pjaxaqva9pvt84rz6",
+            "product_id": "01M997P1F9P6ETR6TBZRAH98KB",
+            "product": {
+                "id": "01M997P1F9P6ETR6TBZRAH98KB",
+                "name": "Thor Hammer",
+                "description": "The legendary Thor Hammer combines premium craftsmanship with raw striking power in a tool that is truly built to last generations. Forged from Uru metal with a hand-wrapped leather grip, this extraordinary 5kg masterpiece delivers unmatched impact force for the most demanding demolition, forging, and heavy construction tasks. The perfectly balanced oversized head ensures every swing transfers maximum energy to the target, while the enlarged striking face covers more surface area than any conventional hammer. Despite its impressive mass, the ergonomic handle design and precise weight distribution allow for surprisingly controlled, accurate swings. This is not merely a tool but a statement piece for those who accept nothing less than the absolute best in their workshop. Comes with a lifetime warranty because true legends never fade. Please note: only one Thor Hammer is permitted per customer.",
+                "price": 11.14,
+                "is_location_offer": false,
+                "is_rental": false,
+                "co2_rating": "D",
+                "in_stock": true,
+                "is_eco_friendly": false
+            }
+        }
+    ]
+}

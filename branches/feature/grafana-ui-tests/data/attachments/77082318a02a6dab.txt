@@ -1,0 +1,21 @@
+PUT http://localhost:8091/products/01m997rn8eb0zfqbf34m6sbcyz/specs/01m997rnj5fbnmz8fsnsx01807
+HTTP/1.1 422 Unprocessable Content
+Time: 62 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:50:10 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The spec name field must not be greater than 100 characters.",
+    "errors": {
+        "spec_name": [
+            "The spec name field must not be greater than 100 characters."
+        ]
+    }
+}

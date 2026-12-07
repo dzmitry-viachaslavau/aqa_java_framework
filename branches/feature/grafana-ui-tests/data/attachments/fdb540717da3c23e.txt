@@ -1,0 +1,21 @@
+PUT http://localhost:8091/products/01m997rm94z0cg3fk6k72r8x8m/specs/01m997rmf55sa8b6k7dz2shn3q
+HTTP/1.1 422 Unprocessable Content
+Time: 33 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:50:09 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The spec name field must be a string.",
+    "errors": {
+        "spec_name": [
+            "The spec name field must be a string."
+        ]
+    }
+}

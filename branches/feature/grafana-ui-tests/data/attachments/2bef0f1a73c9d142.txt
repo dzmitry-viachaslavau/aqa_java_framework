@@ -1,0 +1,31 @@
+POST http://localhost:8091/invoices
+HTTP/1.1 201 Created
+Time: 91 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:50:25 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "billing_street": "AQA aqafab70ec33739 street",
+    "billing_city": "Mittersill",
+    "billing_state": "Vorarlberg",
+    "billing_country": "AT",
+    "billing_postal_code": "1010",
+    "user_id": "01m997qr9zwwyzbfnjk0beems1",
+    "invoice_date": "2026-12-07T21:50:25.011509Z",
+    "invoice_number": "INV-2026000038",
+    "id": "01m997s47yktah4n237vwbfm5k",
+    "created_at": "2026-12-07T21:50:25.000000Z",
+    "subtotal": 20,
+    "total": 20,
+    "additional_discount_percentage": null,
+    "additional_discount_amount": 0,
+    "eco_discount_percentage": 0,
+    "eco_discount_amount": 0
+}

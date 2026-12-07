@@ -1,0 +1,285 @@
+GET http://localhost:8091/products?page=4
+HTTP/1.1 200 OK
+Time: 104 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 21:50:43 GMT
+ETag: "013250dd40dd32ffc93f02dad5275604"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 4,
+    "data": [
+        {
+            "id": "01M997P1G1411CAD4NDW5HWV6E",
+            "name": "Protective Gloves",
+            "description": "Heavy-duty leather work gloves engineered to deliver an optimal combination of cut resistance, abrasion protection, and manual dexterity for demanding industrial and construction tasks. The full-grain cowhide leather palm provides excellent grip and wear resistance when handling rough timber, sharp metal edges, concrete blocks, and hot materials. Reinforced fingertips and a padded knuckle guard protect the most vulnerable areas of the hand and significantly extend the service life of the gloves under punishing daily conditions. An elastic wrist closure keeps debris out and holds the glove securely in place during vigorous activity. The leather softens and conforms to your hand shape with use, providing an increasingly comfortable custom fit over time. Available in size L, these gloves are suitable for construction, carpentry, metalwork, landscaping, and general workshop duties.",
+            "price": 21.42,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTMX",
+                "by_name": "Roman Kraft",
+                "by_url": "https://unsplash.com/@iamromankraft",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/pair-of-brown-and-yellow-leather-gloves-n_vD-7RxA3Q",
+                "file_name": "gloves01.avif",
+                "title": "Protective Gloves"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEK",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M997P1G3J3DJ75XPY33182JB",
+            "name": "Super-thin Protection Gloves",
+            "description": "Disposable nitrile examination gloves offering reliable chemical resistance and outstanding tactile sensitivity in a super-thin 0.1mm wall thickness for tasks requiring fine finger dexterity. The textured fingertips provide dependable grip on small parts, wet surfaces, oily components, and smooth materials that bare skin or thicker gloves would struggle to hold. Powder-free, latex-free construction eliminates the risk of powder contamination on sensitive work surfaces and significantly reduces the chance of allergic reactions common with natural rubber gloves. The ambidextrous design fits either hand, reducing waste when only one glove is needed for a quick task. Each glove is beaded at the cuff for easy donning and reliable stay-on performance. Box of 50 gloves in size M, perfect for painting, staining, adhesive application, precision assembly, first aid, and laboratory work.",
+            "price": 38.45,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTMY",
+                "by_name": "Gabriel Alenius",
+                "by_url": "https://unsplash.com/@gabrielalenius",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/a-person-wearing-a-yellow-jacket-and-black-gloves-dA-oPHeQZkA",
+                "file_name": "gloves02.avif",
+                "title": "Super-thin Protection Gloves"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEK",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M997P1G4MRTF4JSQ8J56G9YH",
+            "name": "Construction Helmet",
+            "description": "Ventilated high-density polyethylene construction helmet designed to protect against falling objects, lateral impacts, and electrical contact hazards on active building sites and industrial facilities. The six-point textile suspension system distributes impact forces evenly across the top of the head, while a foam comfort pad absorbs perspiration and provides cushioning for all-day wearability. An adjustable ratchet headband accommodates head sizes from 52 to 64cm with one-handed adjustment, even while wearing gloves. Four integrated ventilation slots promote cooling airflow to keep the wearer comfortable and alert during hot-weather work without compromising the structural integrity of the shell. Accessory slots on both sides accept clip-on ear defenders, face shields, and headlamps for job-specific customization. Meets international safety standards for industrial head protection across construction, mining, utility, and infrastructure projects.",
+            "price": 41.29,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTMZ",
+                "by_name": "Ümit Yıldırım",
+                "by_url": "https://unsplash.com/@umityildirim",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/red-hard-hat-on-pavement-9OB46apMbC4",
+                "file_name": "helmet01.avif",
+                "title": "Construction Helmet"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEK",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M997P1G5N20M3PY459WGWYDB",
+            "name": "Ear Protection",
+            "description": "Professional-grade over-ear hearing protectors providing 28 decibels of noise reduction rating for preserving hearing health in loud workshop, factory, and construction environments. Plush foam-filled ear cushions create a comfortable, pressure-free acoustic seal around the ears that blocks harmful noise while still allowing normal conversation at close range. The adjustable padded headband accommodates all head sizes and can be worn over a hard hat or directly on the head depending on the work environment. Lightweight ABS plastic ear cup shells are durable enough to withstand daily tossing into a toolbox or hanging from a belt hook without cracking. The wide headband distributes clamping pressure evenly, eliminating the discomfort and headaches associated with cheaper, tighter-fitting ear muffs. Essential hearing protection when operating power saws, routers, impact drivers, grinders, compressors, or working near any equipment exceeding 85 decibels.",
+            "price": 18.58,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTN6",
+                "by_name": "cetteup",
+                "by_url": "https://unsplash.com/@cetteup",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/black-and-red-3m-earmuffs-beside-miter-saw-IC5sX-7PRN8",
+                "file_name": "earprotection01.avif",
+                "title": "Ear Protection"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEK",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M997P1G7PG5VT37S7AQ9KRY7",
+            "name": "Screws",
+            "description": "Box of 100 general-purpose pan head machine screws in M5x30mm size, manufactured from zinc-plated mild steel for reliable corrosion resistance in indoor and sheltered outdoor applications. The Phillips drive recess is precisely formed to provide a secure, positive engagement with the screwdriver tip, significantly reducing the cam-out that damages both screws and tools. The pan head profile sits above the surface of the material, providing a clean, finished appearance and a bearing surface that distributes clamping force over a wider area than flat-head alternatives. Machine-threaded shanks ensure consistent, repeatable clamping force across all fastened joints and allow for easy removal and reinstallation during maintenance. Compatible with M5 hex nuts, nylon lock nuts, and threaded inserts. Suitable for joining sheet metal, machine assembly, wood-to-metal connections, and general workshop fabrication tasks.",
+            "price": 6.25,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "C",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTN0",
+                "by_name": "Eliza Diamond",
+                "by_url": "https://unsplash.com/@eliza28diamonds",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/gray-screw-bolt-lot-pvm5QvjFrJ8",
+                "file_name": "fasteners01.avif",
+                "title": "Screws"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEM",
+                "name": "Fasteners",
+                "slug": "fasteners"
+            },
+            "brand": {
+                "id": "01M997P166HZBZ1BB7T4D3DATQ",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01M997P1G88QGVVGDYJW324ZE0",
+            "name": "Nuts and bolts",
+            "description": "Comprehensive assorted set of 200 stainless steel nuts and bolts in popular metric sizes ranging from M3 to M10, providing a one-stop selection for repair, assembly, prototyping, and maintenance tasks across all trades. The 18-8 austenitic stainless steel composition delivers excellent corrosion resistance for both indoor and outdoor applications, including marine, food-processing, and chemical environments where carbon steel would quickly deteriorate. Hex bolt heads and matching hex nuts are manufactured to DIN standard tolerances for a precise, wobble-free thread engagement that inspires confidence in critical fastened joints. The set includes matching flat washers and spring washers for each size to ensure proper load distribution and vibration resistance. Supplied in a compartmentalized clear plastic case with labeled dividers for instant size identification and organized storage. An invaluable workshop consumable that eliminates trips to the hardware store for common fastener sizes.",
+            "price": 5.55,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "C",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTN1",
+                "by_name": "Edge2Edge Media",
+                "by_url": "https://unsplash.com/@edge2edgemedia",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/silver-and-black-metal-tools-qHhJkxare7A",
+                "file_name": "fasteners02.avif",
+                "title": "Nuts and bolts"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEM",
+                "name": "Fasteners",
+                "slug": "fasteners"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M997P1G90V372Z46EGWPY07F",
+            "name": "Cross-head screws",
+            "description": "Pack of 50 Phillips cross-head screws in M4x25mm size, manufactured from zinc-plated steel for dependable corrosion protection in indoor and semi-exposed environments. The cross-head drive pattern ensures efficient power transfer from both manual and powered screwdrivers, while the precisely formed recess depth minimizes cam-out and reduces the risk of damaging the screw head or work surface. A sharp, self-starting thread point eliminates the need for pre-drilling in softwood, MDF, and chipboard applications, speeding up assembly time considerably. The 25mm thread length provides strong pull-out resistance in materials 15mm thick and above. Ideal for fastening light-gauge metal brackets, cabinet hinges, electrical outlet boxes, and general hardware. Each screw is individually inspected to ensure consistent head formation and thread quality across the entire pack.",
+            "price": 7.99,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "C",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTN2",
+                "by_name": "Milad Fallah",
+                "by_url": "https://unsplash.com/@miladfallah90",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/silver-screw-lot-on-brown-wooden-table-wwZYL4BYFto",
+                "file_name": "fasteners03.avif",
+                "title": "Cross-head screws"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEM",
+                "name": "Fasteners",
+                "slug": "fasteners"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M997P1GB7BC97P4H4JN0FEVH",
+            "name": "Flat-Head Wood Screws",
+            "description": "Pack of 75 countersink flat-head wood screws in 4x40mm size, crafted from yellow zinc-plated steel for enhanced moisture resistance in both interior and sheltered exterior woodworking applications. The 82-degree countersink flat head sits perfectly flush with the timber surface for a clean, professional finish that can be painted, stained, or filled invisibly. Deep single-lead threads are designed to bite aggressively into both hardwood and softwood fibers for superior holding power that resists pull-out under load and vibration. The sharp gimlet point self-starts without pre-drilling in most softwoods, while a pilot hole is recommended for hardwoods to prevent splitting near edges. The yellow zinc coating provides a warm color that blends naturally with light-colored timbers. Perfect for furniture assembly, deck building, cabinet construction, and general woodworking joinery where appearance matters.",
+            "price": 3.95,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "C",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTN3",
+                "by_name": "Ben Lodge",
+                "by_url": "https://unsplash.com/@benlodge123",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/stainless-steel-11-screw-e3Y7qB67aow",
+                "file_name": "fasteners04.avif",
+                "title": "Flat-Head Wood Screws"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEM",
+                "name": "Fasteners",
+                "slug": "fasteners"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M997P1GCXQRCQ81Z50ZJ5B4S",
+            "name": "M4 Nuts",
+            "description": "Box of 100 M4 hexagonal nuts manufactured from A2-grade austenitic stainless steel for excellent resistance to rust, tarnishing, and corrosion in demanding indoor and outdoor environments. The precisely machined internal threads ensure smooth, easy engagement with M4 bolts, machine screws, and threaded rod without cross-threading or binding. The standard DIN 934 hex profile is compatible with 7mm sockets, open-end spanners, and adjustable wrenches for convenient tightening with any common hand or power tool. Chamfered edges on both faces allow the nut to start on the bolt thread from either direction, saving time during repetitive assembly operations. Consistent dimensional accuracy across all 100 pieces means reliable torque values and clamping forces in every joint. Essential workshop consumables for assembly, prototyping, equipment repair, and maintenance projects across mechanical, electrical, and general engineering trades.",
+            "price": 4.65,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "C",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M997P1EQAED0H0Q4BHVKKTN4",
+                "by_name": "Mika Baumeister",
+                "by_url": "https://unsplash.com/@kommumikation",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/silver-and-black-round-coins-c71yQepDEjo",
+                "file_name": "fasteners05.avif",
+                "title": "M4 Nuts"
+            },
+            "category": {
+                "id": "01M997P1EFKJD0CWAYBCVYBPEM",
+                "name": "Fasteners",
+                "slug": "fasteners"
+            },
+            "brand": {
+                "id": "01M997P165FGJBKYFGJBTW4WFY",
+                "name": "ForgeFlex Tools"
+            }
+        }
+    ],
+    "from": 28,
+    "last_page": 6,
+    "per_page": 9,
+    "to": 36,
+    "total": 51
+}

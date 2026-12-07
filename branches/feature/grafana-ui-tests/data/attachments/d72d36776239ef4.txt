@@ -1,0 +1,21 @@
+PUT http://localhost:8091/carts/01m997s9vak1g5qexvekmat474/product/quantity
+HTTP/1.1 422 Unprocessable Content
+Time: 69 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 21:50:31 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The quantity field must not be greater than 99.",
+    "errors": {
+        "quantity": [
+            "The quantity field must not be greater than 99."
+        ]
+    }
+}
