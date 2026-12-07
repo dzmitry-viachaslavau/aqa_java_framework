@@ -1,0 +1,21 @@
+POST http://localhost:8091/carts/01m98xxqrnckz4y1yg50n4zn5h
+HTTP/1.1 422 Unprocessable Content
+Time: 34 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 18:58:10 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The quantity field must not be greater than 99.",
+    "errors": {
+        "quantity": [
+            "The quantity field must not be greater than 99."
+        ]
+    }
+}

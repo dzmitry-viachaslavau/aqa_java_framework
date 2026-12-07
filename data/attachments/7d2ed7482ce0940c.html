@@ -1,0 +1,27 @@
+<div>POST to http://localhost:8091/users/login</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;email&quot;: &quot;user-c6dc9d18-a5db-4828-aeb3-de6fdd7e169c@example.com&quot;,
+    &quot;password&quot;: &quot;Aa1!ee084153-0948-4502-8027-179f184a0383&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://localhost:8091/users/login&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;email&quot;: &quot;user-c6dc9d18-a5db-4828-aeb3-de6fdd7e169c@example.com&quot;,
+    &quot;password&quot;: &quot;Aa1!ee084153-0948-4502-8027-179f184a0383&quot;
+}&#39;
+    </div>
+

@@ -1,0 +1,18 @@
+PATCH http://localhost:8091/brands/01m98xygmymt3mqs5az42190br
+HTTP/1.1 422 Unprocessable Content
+Time: 39 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 07 Dec 2026 18:58:35 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "slug": [
+        "The slug field must not be greater than 120 characters."
+    ]
+}

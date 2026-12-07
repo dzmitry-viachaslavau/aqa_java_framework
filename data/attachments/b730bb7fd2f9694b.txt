@@ -1,0 +1,285 @@
+GET http://localhost:8091/products?eco_friendly=true
+HTTP/1.1 200 OK
+Time: 35 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 07 Dec 2026 18:58:36 GMT
+ETag: "c36c4ee34a043759b87f1405bf2b8b2f"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01M98XVTSM8WCZ5JJWHVDBGKH1",
+            "name": "Wood Saw",
+            "description": "Traditional hand saw crafted with a high carbon steel blade featuring 7 teeth per inch for efficient crosscutting and ripping of timber, plywood, and composite boards. The 500mm blade length handles standard dimensional lumber, sheet goods, and tree branches with smooth, clean cuts that require minimal sanding afterward. Each tooth is precision-set and hardened to stay sharp through hundreds of cuts in both softwood and hardwood species. A comfortable contoured wooden handle provides a secure three-finger grip and natural wrist alignment that reduces fatigue during extended cutting sessions. The taper-ground blade is thinner at the back than at the teeth, reducing friction and binding during deep cuts. Essential for carpenters, woodworkers, and gardeners who appreciate the precision, quiet operation, and portability of a quality hand saw.",
+            "price": 12.18,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M98XVTS0C9JCTJSZJD6HTE5J",
+                "by_name": "Jonathan Cooper",
+                "by_url": "https://unsplash.com/@theshuttervision",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/fTpzd-PjyDQ",
+                "file_name": "saw01.avif",
+                "title": "Wood Saw"
+            },
+            "category": {
+                "id": "01M98XVTRXWW8V6QSZ8RYNNM9D",
+                "name": "Hand Saw",
+                "slug": "hand-saw"
+            },
+            "brand": {
+                "id": "01M98XVTHXT2G8FGFM7SFES8RM",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M98XVTT2NWFW3QW84MG8M0MC",
+            "name": "Safety Goggles",
+            "description": "Impact-resistant safety goggles with optically clear polycarbonate lenses providing UV400 protection against harmful ultraviolet radiation from welding flash, sunlight, and fluorescent lighting. The permanent anti-fog coating on the inner lens surface maintains clear, distortion-free vision even in humid, steamy, or rapidly changing temperature environments where untreated lenses would instantly cloud over. A soft PVC frame with integrated ventilation channels seals comfortably around the eyes to block airborne dust, wood chips, metal filings, and liquid splashes from reaching your eyes from any direction. The adjustable elastic headband stretches to fit over most prescription eyeglasses and hard hats without pressure points. Scratch-resistant outer lens coating extends the useful life of the goggles in abrasive workshop environments. Compliant with international safety standards for grinding, drilling, sawing, chemical handling, and laboratory work.",
+            "price": 24.26,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M98XVTS0C9JCTJSZJD6HTE6A",
+                "by_name": "wilson montoya",
+                "by_url": "https://unsplash.com/@dogblack22",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/black-framed-sunglasses-with-yellow-lens-Cf_d_nDtOcM",
+                "file_name": "goggles01.avif",
+                "title": "Safety Goggles"
+            },
+            "category": {
+                "id": "01M98XVTRXWW8V6QSZ8RYNNM9T",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M98XVTHXT2G8FGFM7SFES8RM",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M98XVTT467K4NYF8M5FQZYQS",
+            "name": "Safety Helmet Face Shield",
+            "description": "Combined safety helmet and full-face shield providing comprehensive head, face, and chin protection on construction sites, in industrial workshops, and during agricultural operations. The injection-molded ABS plastic shell absorbs and distributes impact energy from falling objects, while the optical-grade polycarbonate visor guards against flying debris, hot sparks, chemical splashes, and UV radiation. An adjustable six-point ratchet headband accommodates different head sizes from 52 to 64cm and can be worn comfortably for a full eight-hour working day without pressure points. The flip-up visor design allows quick transitions between protected work and unobstructed visibility without removing the helmet. Ventilation slots in the shell promote airflow to keep the wearer cool in warm conditions. Replacement visors are available separately, extending the service life of the complete assembly well beyond that of a single-piece face shield.",
+            "price": 35.62,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M98XVTS0C9JCTJSZJD6HTE6B",
+                "by_name": "Laurence Ziegler",
+                "by_url": "https://unsplash.com/@laurenceziegler",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/a-helmet-that-is-on-top-of-a-pile-of-leaves-niKVn6qfYAs",
+                "file_name": "goggles02.avif",
+                "title": "Safety Helmet Face Shield"
+            },
+            "category": {
+                "id": "01M98XVTRXWW8V6QSZ8RYNNM9T",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M98XVTHXT2G8FGFM7SFES8RM",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M98XVTT59GGZHTQS9XV5PQED",
+            "name": "Protective Gloves",
+            "description": "Heavy-duty leather work gloves engineered to deliver an optimal combination of cut resistance, abrasion protection, and manual dexterity for demanding industrial and construction tasks. The full-grain cowhide leather palm provides excellent grip and wear resistance when handling rough timber, sharp metal edges, concrete blocks, and hot materials. Reinforced fingertips and a padded knuckle guard protect the most vulnerable areas of the hand and significantly extend the service life of the gloves under punishing daily conditions. An elastic wrist closure keeps debris out and holds the glove securely in place during vigorous activity. The leather softens and conforms to your hand shape with use, providing an increasingly comfortable custom fit over time. Available in size L, these gloves are suitable for construction, carpentry, metalwork, landscaping, and general workshop duties.",
+            "price": 21.42,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M98XVTS0C9JCTJSZJD6HTE6C",
+                "by_name": "Roman Kraft",
+                "by_url": "https://unsplash.com/@iamromankraft",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/pair-of-brown-and-yellow-leather-gloves-n_vD-7RxA3Q",
+                "file_name": "gloves01.avif",
+                "title": "Protective Gloves"
+            },
+            "category": {
+                "id": "01M98XVTRXWW8V6QSZ8RYNNM9T",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M98XVTHXT2G8FGFM7SFES8RM",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M98XVTT6S84DA544VXVPGZ8H",
+            "name": "Super-thin Protection Gloves",
+            "description": "Disposable nitrile examination gloves offering reliable chemical resistance and outstanding tactile sensitivity in a super-thin 0.1mm wall thickness for tasks requiring fine finger dexterity. The textured fingertips provide dependable grip on small parts, wet surfaces, oily components, and smooth materials that bare skin or thicker gloves would struggle to hold. Powder-free, latex-free construction eliminates the risk of powder contamination on sensitive work surfaces and significantly reduces the chance of allergic reactions common with natural rubber gloves. The ambidextrous design fits either hand, reducing waste when only one glove is needed for a quick task. Each glove is beaded at the cuff for easy donning and reliable stay-on performance. Box of 50 gloves in size M, perfect for painting, staining, adhesive application, precision assembly, first aid, and laboratory work.",
+            "price": 38.45,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M98XVTS0C9JCTJSZJD6HTE6D",
+                "by_name": "Gabriel Alenius",
+                "by_url": "https://unsplash.com/@gabrielalenius",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/a-person-wearing-a-yellow-jacket-and-black-gloves-dA-oPHeQZkA",
+                "file_name": "gloves02.avif",
+                "title": "Super-thin Protection Gloves"
+            },
+            "category": {
+                "id": "01M98XVTRXWW8V6QSZ8RYNNM9T",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M98XVTHXT2G8FGFM7SFES8RM",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M98XVTT7TX41F68EN5P294DT",
+            "name": "Construction Helmet",
+            "description": "Ventilated high-density polyethylene construction helmet designed to protect against falling objects, lateral impacts, and electrical contact hazards on active building sites and industrial facilities. The six-point textile suspension system distributes impact forces evenly across the top of the head, while a foam comfort pad absorbs perspiration and provides cushioning for all-day wearability. An adjustable ratchet headband accommodates head sizes from 52 to 64cm with one-handed adjustment, even while wearing gloves. Four integrated ventilation slots promote cooling airflow to keep the wearer comfortable and alert during hot-weather work without compromising the structural integrity of the shell. Accessory slots on both sides accept clip-on ear defenders, face shields, and headlamps for job-specific customization. Meets international safety standards for industrial head protection across construction, mining, utility, and infrastructure projects.",
+            "price": 41.29,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M98XVTS0C9JCTJSZJD6HTE6E",
+                "by_name": "Ümit Yıldırım",
+                "by_url": "https://unsplash.com/@umityildirim",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/red-hard-hat-on-pavement-9OB46apMbC4",
+                "file_name": "helmet01.avif",
+                "title": "Construction Helmet"
+            },
+            "category": {
+                "id": "01M98XVTRXWW8V6QSZ8RYNNM9T",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M98XVTHXT2G8FGFM7SFES8RM",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M98XVTT8YWC7PMQCJACZYH23",
+            "name": "Ear Protection",
+            "description": "Professional-grade over-ear hearing protectors providing 28 decibels of noise reduction rating for preserving hearing health in loud workshop, factory, and construction environments. Plush foam-filled ear cushions create a comfortable, pressure-free acoustic seal around the ears that blocks harmful noise while still allowing normal conversation at close range. The adjustable padded headband accommodates all head sizes and can be worn over a hard hat or directly on the head depending on the work environment. Lightweight ABS plastic ear cup shells are durable enough to withstand daily tossing into a toolbox or hanging from a belt hook without cracking. The wide headband distributes clamping pressure evenly, eliminating the discomfort and headaches associated with cheaper, tighter-fitting ear muffs. Essential hearing protection when operating power saws, routers, impact drivers, grinders, compressors, or working near any equipment exceeding 85 decibels.",
+            "price": 18.58,
+            "is_location_offer": true,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M98XVTS0C9JCTJSZJD6HTE6N",
+                "by_name": "cetteup",
+                "by_url": "https://unsplash.com/@cetteup",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/black-and-red-3m-earmuffs-beside-miter-saw-IC5sX-7PRN8",
+                "file_name": "earprotection01.avif",
+                "title": "Ear Protection"
+            },
+            "category": {
+                "id": "01M98XVTRXWW8V6QSZ8RYNNM9T",
+                "name": "Safety Gear",
+                "slug": "safety-gear"
+            },
+            "brand": {
+                "id": "01M98XVTHXT2G8FGFM7SFES8RM",
+                "name": "ForgeFlex Tools"
+            }
+        },
+        {
+            "id": "01M98XVTTFDKCP90VGW7NSNBJE",
+            "name": "Drawer Tool Cabinet",
+            "description": "Professional rolling tool cabinet featuring five full-extension ball-bearing drawer slides rated for smooth, quiet, jam-free operation even when loaded to their 25kg per-drawer capacity. Constructed entirely from cold-rolled 18-gauge steel with a durable powder-coated finish that resists scratches, workshop chemicals, solvent splashes, and surface rust. Each drawer includes textured anti-slip liners to keep tools organized and prevent them from sliding around during transport between work areas. A central keyed cylinder lock simultaneously secures all five drawers, protecting your valuable tool investment from unauthorized access on shared job sites. The 680x460x1000mm cabinet rolls on four swivel casters with brakes, allowing easy repositioning around any workshop or garage floor. With a combined 200kg load capacity and a solid steel worktop surface, this cabinet serves as both mobile storage and an auxiliary work surface.",
+            "price": 89.55,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M98XVTS0C9JCTJSZJD6HTE6P",
+                "by_name": "Tekton",
+                "by_url": "https://unsplash.com/@tekton_tools",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/black-and-gray-metal-tool-LtphNTXHQAc",
+                "file_name": "toolcabinet02.avif",
+                "title": "Drawer Tool Cabinet"
+            },
+            "category": {
+                "id": "01M98XVTRXWW8V6QSZ8RYNNM9R",
+                "name": "Storage Solutions",
+                "slug": "storage solutions"
+            },
+            "brand": {
+                "id": "01M98XVTHXT2G8FGFM7SFES8RN",
+                "name": "MightyCraft Hardware"
+            }
+        },
+        {
+            "id": "01M98XVTTGWX68JWPTY16G07X4",
+            "name": "Tool Cabinet",
+            "description": "Versatile wall-mounted or freestanding tool cabinet built from heavy-gauge welded steel with three spacious drawers and an upper compartment for organized, secure tool storage. The textured powder-coated exterior resists workshop chemicals, oil stains, and everyday bumps and scrapes, maintaining a professional appearance through years of hard use. A keyed cylinder lock secures the entire cabinet, keeping expensive hand tools and precision instruments safe from unauthorized access in shared workshops. Adjustable drawer dividers allow you to customize compartment sizes for different tool collections, from small precision instruments to bulky power tool accessories. Pre-drilled mounting holes on the back panel allow quick, secure wall attachment using standard lag screws or wall anchors. A compact 600x400x800mm footprint makes this cabinet ideal for smaller workshops, garage walls, service vans, and mobile repair stations.",
+            "price": 86.71,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "B",
+            "in_stock": true,
+            "is_eco_friendly": true,
+            "product_image": {
+                "id": "01M98XVTS0C9JCTJSZJD6HTE6Q",
+                "by_name": "Georg Eiermann",
+                "by_url": "https://unsplash.com/@georgeiermann",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/a-group-of-wooden-objects-uXWbowHdJqk",
+                "file_name": "toolcabinet01.avif",
+                "title": "Tool Cabinet"
+            },
+            "category": {
+                "id": "01M98XVTRXWW8V6QSZ8RYNNM9R",
+                "name": "Storage Solutions",
+                "slug": "storage solutions"
+            },
+            "brand": {
+                "id": "01M98XVTHXT2G8FGFM7SFES8RM",
+                "name": "ForgeFlex Tools"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 2,
+    "per_page": 9,
+    "to": 9,
+    "total": 12
+}
