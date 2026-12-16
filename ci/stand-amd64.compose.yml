@@ -4,8 +4,22 @@
 # - cron: runs on the amd64 API image of the sprint instead. It does only what the tests need: invoice:generate
 #   (the PDF of an invoice) and the queue. The full Laravel scheduler is not used on purpose: in production
 #   mode it runs migrate:fresh every hour and would wipe the database in the middle of a run.
+# - cache: Redis instead of the default file store. ProductService flushes the cache on every product write;
+#   with a file store that is Cache::flush() of the WHOLE store (no tags), which under parallel tests resets the
+#   reports rate limiter, deletes the cache folder while other requests write to it (500) and drops cached auth
+#   users (401). With Redis the flush is tagged and touches only the product cache, as on the public Toolshop.
+#   predis ships with the API (composer.json), so no PHP extension is needed.
 # The build context is relative to /tmp/toolshop, the folder of the first compose file.
 services:
+  redis:
+    image: redis:7-alpine
+  laravel-api:
+    environment:
+      CACHE_DRIVER: redis
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
+    depends_on:
+      - redis
   web:
     image: toolshop-web:local
     build:
@@ -16,6 +30,10 @@ services:
     environment:
       # no mail server on the stand: mails go to the log, so the mail jobs do not time out and block the queue
       MAIL_MAILER: log
+      # the same cache as the API: invoice jobs and the API must see one store
+      CACHE_DRIVER: redis
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
     # invoice:generate queues a PDF job for EVERY invoice that has no PDF file yet, also for those already
     # in the queue. So one pass is: clear the queue (no duplicates left from the last pass), generate, then
     # four workers for at most 15 s (--max-time: while tests run they keep queueing mails, the queue is never
