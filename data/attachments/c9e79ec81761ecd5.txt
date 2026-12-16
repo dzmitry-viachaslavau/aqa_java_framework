@@ -1,0 +1,21 @@
+PUT http://localhost:8091/carts/01ma0hgr6gjjmg8ga3ck0ngtjm/product/quantity
+HTTP/1.1 422 Unprocessable Content
+Time: 25 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 23:03:08 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The selected product id is invalid.",
+    "errors": {
+        "product_id": [
+            "The selected product id is invalid."
+        ]
+    }
+}

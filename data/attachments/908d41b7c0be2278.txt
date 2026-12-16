@@ -1,0 +1,18 @@
+PUT http://localhost:8091/categories/01ma0hh4s9r91dahkbpps0aqry
+HTTP/1.1 422 Unprocessable Content
+Time: 48 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 23:03:21 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "name": [
+        "The name field must be a string."
+    ]
+}

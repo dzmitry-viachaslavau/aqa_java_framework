@@ -1,0 +1,18 @@
+POST http://localhost:8091/messages/01ma0hhv8jpdkc2cc6gafkmxf8/attach-file
+HTTP/1.1 400 Bad Request
+Time: 27 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 23:03:44 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "errors": [
+        "Currently we only allow empty files."
+    ]
+}
