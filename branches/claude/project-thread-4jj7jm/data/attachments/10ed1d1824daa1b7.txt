@@ -1,0 +1,18 @@
+PUT http://localhost:8091/invoices/01ma0ggq2b0h50wcdj3y1ybkzn
+HTTP/1.1 422 Unprocessable Content
+Time: 50 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 22:45:38 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "billing_street": [
+        "The billing street field must not be greater than 70 characters."
+    ]
+}
