@@ -1,0 +1,16 @@
+GET http://localhost:8091/reports/customers-by-country
+HTTP/1.1 429 Too Many Requests
+Time: 29 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 23:03:41 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Too many requests"
+}

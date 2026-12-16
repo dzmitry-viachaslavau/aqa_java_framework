@@ -1,0 +1,165 @@
+GET http://localhost:8091/messages
+HTTP/1.1 200 OK
+Time: 77 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 23:03:29 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01ma0hhbgmg3rpksf0qpqzjtrx",
+            "user_id": "01ma0hhb8119rwpzfbd78x1aqz",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa3973b9b0c292",
+            "message": "Message sent by an API test",
+            "status": "IN_PROGRESS",
+            "created_at": "2026-12-16 23:03:28",
+            "user": null
+        },
+        {
+            "id": "01ma0hhc899wjscf0wjj3myncg",
+            "user_id": "01ma0hhbxktbyk18g4aknbvh36",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa2dad6dbc582f",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-16 23:03:28",
+            "user": {
+                "id": "01ma0hhbxktbyk18g4aknbvh36",
+                "provider": null,
+                "first_name": "Elena",
+                "last_name": "Petrova",
+                "phone": "0987654321",
+                "dob": "1996-09-23",
+                "email": "user-98109525-9afb-4131-a7e5-fbfc91698602@example.com",
+                "totp_enabled": false,
+                "created_at": "2026-12-16 23:03:28",
+                "address": {
+                    "street": "Main street",
+                    "house_number": "12",
+                    "city": "Vienna",
+                    "state": "Vienna",
+                    "country": "AT",
+                    "postal_code": "1010"
+                },
+                "enabled": true,
+                "role": "user",
+                "failed_login_attempts": 0
+            }
+        },
+        {
+            "id": "01ma0hhcad7j0aqtf1qf70b79k",
+            "user_id": null,
+            "name": "AQA Tester",
+            "email": "aqa-74f4a0b4-3e4d-4f2f-b873-820c5333acb2@example.com",
+            "subject": "AQA aqaae3b19028bc1",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-16 23:03:28",
+            "user": null
+        },
+        {
+            "id": "01ma0hhav26rxhr58snkbhxc0g",
+            "user_id": "01ma0hhahxzk7272b15tf5jz8n",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqad9588fd8afca",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-16 23:03:27",
+            "user": null
+        },
+        {
+            "id": "01ma0hha48tshhq9bvq6r6webs",
+            "user_id": "01ma0hh9ssxzkaga2h9sbgagq8",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa793d86fc5ddd",
+            "message": "Message sent by an API test",
+            "status": "IN_PROGRESS",
+            "created_at": "2026-12-16 23:03:26",
+            "user": null
+        },
+        {
+            "id": "01ma0hh95zps686p9rr5e3k1rb",
+            "user_id": "01ma0hh8ftah46xjb25c1rx2tk",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa89e9ee3039bd",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-16 23:03:25",
+            "user": null
+        },
+        {
+            "id": "01ma0hh97tbjz65qqkb1hq4ebs",
+            "user_id": "01ma0hh8ftah46xjb25c1rx2tk",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa80e2a520554c",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-16 23:03:25",
+            "user": null
+        },
+        {
+            "id": "01ma0hh9bwqm8cdrx4pq3g4aqb",
+            "user_id": "01ma0hh8tkzk8dj6xj7rd5ydvm",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqad192a17adfe9",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-16 23:03:25",
+            "user": null
+        },
+        {
+            "id": "01ma0hh8191xybxr5sh5aq7f6e",
+            "user_id": null,
+            "name": "AQA Tester",
+            "email": "aqa-d20eb839-3758-4dbb-b0ee-187bb5833f40@example.com",
+            "subject": "AQA aqa53c7e4375489",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-16 23:03:24",
+            "user": null
+        },
+        {
+            "id": "01ma0hh6zxwzrnwcfsyq2q3h45",
+            "user_id": "01ma0hh6kw9eeepda31rea1c9w",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa7c85b5c253e5",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-16 23:03:23",
+            "user": null
+        },
+        {
+            "id": "01ma0hh73ar1hv138z0b2q8s5j",
+            "user_id": null,
+            "name": "AQA Tester",
+            "email": "aqa-2094ef7e-a7fa-4110-a677-6abc2aa82ee4@example.com",
+            "subject": "AQA aqad55e4472b9b0",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-16 23:03:23",
+            "user": null
+        }
+    ],
+    "from": 1,
+    "last_page": 1,
+    "per_page": 15,
+    "to": 11,
+    "total": 11
+}

@@ -1,0 +1,22 @@
+POST http://localhost:8091/messages
+HTTP/1.1 200 OK
+Time: 66 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 23:03:24 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "name": "AQA Tester",
+    "email": "aqa-d20eb839-3758-4dbb-b0ee-187bb5833f40@example.com",
+    "subject": "AQA aqa53c7e4375489",
+    "message": "Message sent by an API test",
+    "status": "NEW",
+    "id": "01ma0hh8191xybxr5sh5aq7f6e",
+    "created_at": "2026-12-16 23:03:24"
+}
