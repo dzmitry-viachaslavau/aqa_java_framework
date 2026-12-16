@@ -482,14 +482,18 @@ public class InvoicesReadTest extends BaseInvoicesTest {
   @Test
   @DisplayName("GET /invoices/{number}/download-pdf-status returns 200 COMPLETED for a finished PDF")
   @Description("""
-      1. Take the number of an invoice of the seeded customer (its PDF exists since the seed).
-      2. Request GET /invoices/{number}/download-pdf-status with the customer's token.
-      3. Verify the response status is 200 and the status is COMPLETED.
+      1. Take the number of an invoice of the seeded customer.
+      2. Wait until the stand has generated its PDF (the cron of the stand makes the PDFs of the
+         seed after the start, so the first tests of a run may come before it).
+      3. Request GET /invoices/{number}/download-pdf-status with the customer's token.
+      4. Verify the response status is 200 and the status is COMPLETED.
       """)
   void pdfStatusOfSeededInvoiceIsCompletedTest() {
     String number = seededInvoiceNumber();
+    String token = customerToken();
+    awaitPdfCompleted(number, token);
 
-    Response response = invoices.pdfStatus(number, customerToken());
+    Response response = invoices.pdfStatus(number, token);
 
     assertThat(response.statusCode()).as("get the PDF status").isEqualTo(200);
     assertThat(response.as(PdfStatusResponse.class).status()).as("PDF status")
@@ -503,15 +507,18 @@ public class InvoicesReadTest extends BaseInvoicesTest {
   @DisplayName("GET /invoices/{number}/download-pdf returns 200 and the PDF file")
   @Description("""
       1. Take the number of an invoice of the seeded customer.
-      2. Request GET /invoices/{number}/download-pdf with the customer's token.
-      3. Verify the response status is 200 and the content type is application/pdf.
-      4. Verify the Content-Disposition is an attachment named <number>.pdf.
-      5. Verify the body is not empty and starts with "%PDF-".
+      2. Wait until the stand has generated its PDF (status COMPLETED).
+      3. Request GET /invoices/{number}/download-pdf with the customer's token.
+      4. Verify the response status is 200 and the content type is application/pdf.
+      5. Verify the Content-Disposition is an attachment named <number>.pdf.
+      6. Verify the body is not empty and starts with "%PDF-".
       """)
   void downloadPdfReturnsPdfFileTest() {
     String number = seededInvoiceNumber();
+    String token = customerToken();
+    awaitPdfCompleted(number, token);
 
-    Response response = invoices.downloadPdf(number, customerToken());
+    Response response = invoices.downloadPdf(number, token);
 
     assertThat(response.statusCode()).as("download the PDF").isEqualTo(200);
     assertAll(
@@ -622,11 +629,7 @@ public class InvoicesReadTest extends BaseInvoicesTest {
     InvoiceResponse created = createBuyerInvoice();
     String token = tokenOf(fixtures().buyer());
 
-    await().atMost(Duration.ofSeconds(150)).pollInterval(Duration.ofSeconds(5))
-        .untilAsserted(() -> assertThat(
-            invoices.pdfStatus(created.invoiceNumber(), token).jsonPath().getString("status"))
-            .as("PDF status of the new invoice")
-            .isEqualTo("COMPLETED"));
+    awaitPdfCompleted(created.invoiceNumber(), token);
 
     Response response = invoices.downloadPdf(created.invoiceNumber(), token);
     assertThat(response.statusCode()).as("download the PDF of the new invoice").isEqualTo(200);
@@ -689,5 +692,20 @@ public class InvoicesReadTest extends BaseInvoicesTest {
 
   private static List<String> idsOf(Response response) {
     return response.as(InvoicePage.class).data().stream().map(InvoiceResponse::id).toList();
+  }
+
+  /**
+   * Waits until the PDF of an invoice is generated: the cron of the stand makes PDFs in the
+   * background, for the invoices of the seed as well as for new ones.
+   *
+   * @param number invoice number
+   * @param token  token of a user who may see the invoice
+   */
+  private void awaitPdfCompleted(String number, String token) {
+    await().atMost(Duration.ofSeconds(150)).pollInterval(Duration.ofSeconds(5))
+        .untilAsserted(() -> assertThat(
+            invoices.pdfStatus(number, token).jsonPath().getString("status"))
+            .as("PDF status of invoice %s", number)
+            .isEqualTo("COMPLETED"));
   }
 }
