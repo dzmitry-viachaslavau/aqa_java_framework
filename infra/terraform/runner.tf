@@ -8,7 +8,8 @@ resource "aws_s3_object" "runner_package" {
 }
 
 resource "aws_iam_role" "runner" {
-  name = "${var.name_prefix}-test-runner"
+  name                 = "${var.name_prefix}-test-runner"
+  permissions_boundary = var.permissions_boundary
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
