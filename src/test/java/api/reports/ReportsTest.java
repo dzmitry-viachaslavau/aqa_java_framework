@@ -114,13 +114,18 @@ public class ReportsTest extends BaseAuthApiTest {
 
   /**
    * One row per billing country with a non-negative sales sum.
+   *
+   * <p>The report sums only COMPLETED invoices. The seed has none: rows appear only after another
+   * test has completed an invoice, and the report is cached for 5 minutes. So an empty report is
+   * valid here, and the rules are checked on every row there is.
    */
   @Test
   @DisplayName("GET /reports/total-sales-per-country returns 200 and one row per country")
   @Description("""
       1. Request GET /reports/total-sales-per-country with the admin token.
       2. Verify the response status is 200 and the content type is JSON.
-      3. Verify every row has a non-blank billing_country and a total_sales that is not negative.
+      3. Verify every row (the list may be empty: only COMPLETED invoices count) has a non-blank
+         billing_country and a total_sales that is not negative.
       4. Verify no country appears twice.
       """)
   void totalSalesPerCountryTest() {
@@ -130,7 +135,7 @@ public class ReportsTest extends BaseAuthApiTest {
     assertThat(response.contentType()).contains("application/json");
     List<CountrySales> rows = List.of(response.as(CountrySales[].class));
     assertAll(
-        () -> assertThat(rows).isNotEmpty().allSatisfy(row -> {
+        () -> assertThat(rows).allSatisfy(row -> {
           assertThat(row.billingCountry()).isNotBlank();
           assertThat(row.totalSales()).isNotNegative();
         }),
