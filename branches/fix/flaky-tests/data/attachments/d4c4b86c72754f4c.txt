@@ -1,0 +1,133 @@
+GET http://localhost:8091/users?page=1
+HTTP/1.1 200 OK
+Time: 50 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 22:58:48 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01MA0H6Q911W98XK87X3GP5ZVS",
+            "provider": null,
+            "first_name": "Jane",
+            "last_name": "Doe",
+            "phone": null,
+            "dob": "1980-02-02",
+            "email": "customer@practicesoftwaretesting.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-16 22:57:39",
+            "address": {
+                "street": "Test street 98",
+                "house_number": null,
+                "city": "Vienna",
+                "state": null,
+                "country": "Austria",
+                "postal_code": null
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        },
+        {
+            "id": "01MA0H6QAK0MY8ABWESNDZ557G",
+            "provider": null,
+            "first_name": "Jack",
+            "last_name": "Howe",
+            "phone": null,
+            "dob": "1980-03-03",
+            "email": "customer2@practicesoftwaretesting.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-16 22:57:39",
+            "address": {
+                "street": "Test street 654",
+                "house_number": null,
+                "city": "Frankfurt",
+                "state": null,
+                "country": "Germany",
+                "postal_code": null
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        },
+        {
+            "id": "01MA0H6QC6VXBJPB0ENKPKZ968",
+            "provider": null,
+            "first_name": "Bob",
+            "last_name": "Smith",
+            "phone": null,
+            "dob": "1985-05-05",
+            "email": "customer3@practicesoftwaretesting.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-16 22:57:39",
+            "address": {
+                "street": "Test street 200",
+                "house_number": null,
+                "city": "London",
+                "state": null,
+                "country": "United Kingdom",
+                "postal_code": null
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        },
+        {
+            "id": "01ma0h8qx473zzthhfcwyg5n0z",
+            "provider": null,
+            "first_name": "John",
+            "last_name": "Petrova",
+            "phone": "0987654321",
+            "dob": "1975-06-04",
+            "email": "user-7423fd89-9d9e-4074-b9cf-38c902ff8aab@example.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-16 22:58:45",
+            "address": {
+                "street": "Main street",
+                "house_number": "12",
+                "city": "Vienna",
+                "state": "Vienna",
+                "country": "AT",
+                "postal_code": "1010"
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        },
+        {
+            "id": "01ma0h8s5j437t3q4a6sasmhs7",
+            "provider": null,
+            "first_name": "John",
+            "last_name": "Ivanov",
+            "phone": "0987654321",
+            "dob": "1979-09-22",
+            "email": "user-a9dc9cac-2d3a-44f4-b720-ae62708bef39@example.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-16 22:58:47",
+            "address": {
+                "street": "Main street",
+                "house_number": "12",
+                "city": "Vienna",
+                "state": "Vienna",
+                "country": "AT",
+                "postal_code": "1010"
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        }
+    ],
+    "from": 1,
+    "last_page": 1,
+    "per_page": 15,
+    "to": 5,
+    "total": 5
+}
