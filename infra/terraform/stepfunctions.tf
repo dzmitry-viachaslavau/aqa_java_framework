@@ -1,5 +1,6 @@
 resource "aws_iam_role" "test_run" {
-  name = "${var.name_prefix}-test-run"
+  name                 = "${var.name_prefix}-test-run"
+  permissions_boundary = var.permissions_boundary
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{

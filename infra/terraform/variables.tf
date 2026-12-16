@@ -57,3 +57,9 @@ variable "test_env" {
   default     = {}
   sensitive   = true
 }
+
+variable "permissions_boundary" {
+  description = "ARN of the boundary policy from infra/bootstrap (required by the deploy role in AWS); null in LocalStack"
+  type        = string
+  default     = null
+}
