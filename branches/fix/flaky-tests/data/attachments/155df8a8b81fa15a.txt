@@ -1,0 +1,201 @@
+GET http://localhost:8091/categories/tree
+HTTP/1.1 200 OK
+Time: 57 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Wed, 16 Dec 2026 23:17:12 GMT
+ETag: "0c3581d2a58c0ce73eb34fc03aa7feb2"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01MA0J91BDXJ6ATN86G29SFXDD",
+        "name": "Hand Tools",
+        "slug": "hand-tools",
+        "parent_id": null,
+        "sub_categories": [
+            {
+                "id": "01MA0J91BGCNE40AKECMJ99108",
+                "name": "Hammer",
+                "slug": "hammer",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDD",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ99109",
+                "name": "Hand Saw",
+                "slug": "hand-saw",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDD",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910A",
+                "name": "Wrench",
+                "slug": "wrench",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDD",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910B",
+                "name": "Screwdriver",
+                "slug": "screwdriver",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDD",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910C",
+                "name": "Pliers",
+                "slug": "pliers",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDD",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910D",
+                "name": "Chisels",
+                "slug": "chisels",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDD",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910E",
+                "name": "Measures",
+                "slug": "measures",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDD",
+                "sub_categories": [
+                    
+                ]
+            }
+        ]
+    },
+    {
+        "id": "01MA0J91BDXJ6ATN86G29SFXDE",
+        "name": "Power Tools",
+        "slug": "power-tools",
+        "parent_id": null,
+        "sub_categories": [
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910F",
+                "name": "Grinder",
+                "slug": "grinder",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDE",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910G",
+                "name": "Sander",
+                "slug": "sander",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDE",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910H",
+                "name": "Saw",
+                "slug": "saw",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDE",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910J",
+                "name": "Drill",
+                "slug": "drill",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDE",
+                "sub_categories": [
+                    
+                ]
+            }
+        ]
+    },
+    {
+        "id": "01MA0J91BDXJ6ATN86G29SFXDF",
+        "name": "Other",
+        "slug": "other",
+        "parent_id": null,
+        "sub_categories": [
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910K",
+                "name": "Tool Belts",
+                "slug": "tool-belts",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDF",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910M",
+                "name": "Storage Solutions",
+                "slug": "storage solutions",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDF",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910N",
+                "name": "Workbench",
+                "slug": "workbench",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDF",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910P",
+                "name": "Safety Gear",
+                "slug": "safety-gear",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDF",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MA0J91BGCNE40AKECMJ9910Q",
+                "name": "Fasteners",
+                "slug": "fasteners",
+                "parent_id": "01MA0J91BDXJ6ATN86G29SFXDF",
+                "sub_categories": [
+                    
+                ]
+            }
+        ]
+    },
+    {
+        "id": "01ma0jag07amgaxjjfxfr46e27",
+        "name": "aqa37a829d91b7a Tools",
+        "slug": "aqa37a829d91b7a",
+        "parent_id": null,
+        "sub_categories": [
+            {
+                "id": "01ma0jagc853srtpbx62d45b2z",
+                "name": "aqa82b9dc4adae0 Tools",
+                "slug": "aqa82b9dc4adae0",
+                "parent_id": "01ma0jag07amgaxjjfxfr46e27",
+                "sub_categories": [
+                    
+                ]
+            }
+        ]
+    }
+]

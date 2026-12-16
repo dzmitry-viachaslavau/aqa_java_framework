@@ -1,0 +1,73 @@
+GET http://localhost:8091/invoices/01ma0jd3rbcw342s6n8pejyyj2
+HTTP/1.1 200 OK
+Time: 46 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 23:18:37 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01ma0jd3rbcw342s6n8pejyyj2",
+    "invoice_date": "2026-12-16 23:18:37",
+    "additional_discount_percentage": null,
+    "additional_discount_amount": 0,
+    "eco_discount_percentage": 0,
+    "eco_discount_amount": 0,
+    "invoice_number": "INV-2026000040",
+    "billing_street": "AQA aqa933a304e57b4 street",
+    "billing_city": "Mittersill",
+    "billing_state": "Vorarlberg",
+    "billing_country": "AT",
+    "billing_postal_code": "1010",
+    "subtotal": 40,
+    "total": 40,
+    "status": "AWAITING_FULFILLMENT",
+    "status_message": null,
+    "created_at": "2026-12-16T23:18:37.000000Z",
+    "user_id": "01ma0jcc13hnjp9mgfmtcraq7c",
+    "invoicelines": [
+        {
+            "id": "01ma0jd3rgsq72vt5e62waz2je",
+            "invoice_id": "01ma0jd3rbcw342s6n8pejyyj2",
+            "product_id": "01ma0jccjvrb96nza8b8je7h2x",
+            "unit_price": 20,
+            "quantity": 2,
+            "discount_percentage": null,
+            "discounted_price": null,
+            "product": {
+                "id": "01ma0jccjvrb96nza8b8je7h2x",
+                "name": "aqa3892cfe211ff Hammer",
+                "description": "Product created by an API test",
+                "price": 20,
+                "co2_rating": null,
+                "is_rental": false,
+                "in_stock": null,
+                "is_eco_friendly": false,
+                "product_image": {
+                    "id": "01MA0J91BNRH2CR978252HFR93",
+                    "by_name": "Helinton Fantin",
+                    "by_url": "https://unsplash.com/@fantin"
+                },
+                "category": {
+                    "id": "01MA0J91BGCNE40AKECMJ9910C",
+                    "name": "Pliers"
+                },
+                "brand": {
+                    "id": "01MA0J912DN7FP59ZQKAR3WM1X",
+                    "name": "ForgeFlex Tools"
+                }
+            }
+        }
+    ],
+    "payment": {
+        "payment_method": "cash-on-delivery",
+        "payment_details": [
+            
+        ]
+    }
+}

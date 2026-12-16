@@ -1,0 +1,16 @@
+GET http://localhost:8091/invoices/01ma0jdgsj21d1c3v30ync5gx9/download-pdf
+HTTP/1.1 404 Not Found
+Time: 27 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 23:18:51 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Document not created. Try again later."
+}
