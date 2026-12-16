@@ -1,0 +1,17 @@
+DELETE http://localhost:8091/brands/01ma0ha2jgkjx532qpcfn9tw2t
+HTTP/1.1 409 Conflict
+Time: 50 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 22:59:30 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "success": false,
+    "message": "Seems like this brand is used elsewhere."
+}

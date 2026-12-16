@@ -1,0 +1,1586 @@
+GET http://localhost:8091/invoices
+HTTP/1.1 200 OK
+Time: 23 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 22:59:51 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01MA0H74FB9C6PM066Q3FNEMR7",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000043",
+            "invoice_date": "2026-12-10 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 855.58,
+            "subtotal": null,
+            "billing_street": "Test street 44",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76P25FNZ6Z1ZTYKH8QPH",
+                    "invoice_id": "01MA0H74FB9C6PM066Q3FNEMR7",
+                    "product_id": "01MA0H73FRQ904J6WWKXMTACTE",
+                    "unit_price": 22.96,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FRQ904J6WWKXMTACTE",
+                        "name": "Swiss Woodcarving Chisels",
+                        "price": 22.96,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QH",
+                            "by_name": "Clay Banks",
+                            "by_url": "https://unsplash.com/@claybanks",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/brown-wooden-handled-stainless-steel-fork-and-bread-knife-PHO_ilA8dGg",
+                            "file_name": "chisels03.avif",
+                            "title": "Chisel"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76P3VBJZKGRB2TM3GGNJ",
+                    "invoice_id": "01MA0H74FB9C6PM066Q3FNEMR7",
+                    "product_id": "01MA0H73GA2HBQ1BV8EYM0ANCC",
+                    "unit_price": 178.2,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GA2HBQ1BV8EYM0ANCC",
+                        "name": "Workbench with Drawers",
+                        "price": 178.2,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2R4",
+                            "by_name": "Matteo Minoglio",
+                            "by_url": "https://unsplash.com/@ilmino",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/opened-brown-wooden-drawers-m8-NX7WxbpM",
+                            "file_name": "workbench02.avif",
+                            "title": "Workbench with Drawers"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76P4WFBCKTBX626BH59G",
+                    "invoice_id": "01MA0H74FB9C6PM066Q3FNEMR7",
+                    "product_id": "01MA0H73FTSHD8RFS39GCSAMN7",
+                    "unit_price": 10.07,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FTSHD8RFS39GCSAMN7",
+                        "name": "Measuring Tape",
+                        "price": 10.07,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QK",
+                            "by_name": "Diana Polekhina",
+                            "by_url": "https://unsplash.com/@diana_pole",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/silver-and-black-necklace-on-yellow-textile-iUfusOthmgQ",
+                            "file_name": "measure02.avif",
+                            "title": "Measuring Tape"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76P5YJ5XGD87M0KCH16G",
+                    "invoice_id": "01MA0H74FB9C6PM066Q3FNEMR7",
+                    "product_id": "01MA0H73FQQ040KB68GRB43VJB",
+                    "unit_price": 45.23,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FQQ040KB68GRB43VJB",
+                        "name": "Wood Carving Chisels",
+                        "price": 45.23,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QG",
+                            "by_name": "Octavian Iordache",
+                            "by_url": "https://unsplash.com/@octavianiordache",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/brown-wooden-wall-mounted-rack-FgP27oU8LWw",
+                            "file_name": "chisels02.avif",
+                            "title": "Chisel"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76P61BQ737JSSQM56MAA",
+                    "invoice_id": "01MA0H74FB9C6PM066Q3FNEMR7",
+                    "product_id": "01MA0H73GJNBF5Y2WZ644ST61J",
+                    "unit_price": 66.54,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GJNBF5Y2WZ644ST61J",
+                        "name": "Cordless Drill 24V",
+                        "price": 66.54,
+                        "co2_rating": "E",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2Q9",
+                            "by_name": "NeONBRAND",
+                            "by_url": "https://unsplash.com/@neonbrand",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/CuDoRFyTkAQ",
+                            "file_name": "drill02.avif",
+                            "title": "Cordless Drill"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "buy-now-pay-later"
+            }
+        },
+        {
+            "id": "01MA0H74FB9C6PM066Q3FNEMR6",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000042",
+            "invoice_date": "2026-11-22 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 3.95,
+            "subtotal": null,
+            "billing_street": "Test street 43",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76P1S4HD1QZ1BF6BPREZ",
+                    "invoice_id": "01MA0H74FB9C6PM066Q3FNEMR6",
+                    "product_id": "01MA0H73G5T2GYHZE1K8M4XJFG",
+                    "unit_price": 3.95,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G5T2GYHZE1K8M4XJFG",
+                        "name": "Flat-Head Wood Screws",
+                        "price": 3.95,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QY",
+                            "by_name": "Ben Lodge",
+                            "by_url": "https://unsplash.com/@benlodge123",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/stainless-steel-11-screw-e3Y7qB67aow",
+                            "file_name": "fasteners04.avif",
+                            "title": "Flat-Head Wood Screws"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01MA0H74FACABTHR9BPCW2MJBK",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000041",
+            "invoice_date": "2026-11-22 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 131.91,
+            "subtotal": null,
+            "billing_street": "Test street 42",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76NY0154655BTZHJ6143",
+                    "invoice_id": "01MA0H74FACABTHR9BPCW2MJBK",
+                    "product_id": "01MA0H73G4KHG4YSS7Z3WJY0AJ",
+                    "unit_price": 5.55,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G4KHG4YSS7Z3WJY0AJ",
+                        "name": "Nuts and bolts",
+                        "price": 5.55,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QW",
+                            "by_name": "Edge2Edge Media",
+                            "by_url": "https://unsplash.com/@edge2edgemedia",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/silver-and-black-metal-tools-qHhJkxare7A",
+                            "file_name": "fasteners02.avif",
+                            "title": "Nuts and bolts"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76NZQBQ8G4NBT7SS7F7J",
+                    "invoice_id": "01MA0H74FACABTHR9BPCW2MJBK",
+                    "product_id": "01MA0H73FY67QVRSG53XTR45BV",
+                    "unit_price": 35.62,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FY67QVRSG53XTR45BV",
+                        "name": "Safety Helmet Face Shield",
+                        "price": 35.62,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QQ",
+                            "by_name": "Laurence Ziegler",
+                            "by_url": "https://unsplash.com/@laurenceziegler",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/a-helmet-that-is-on-top-of-a-pile-of-leaves-niKVn6qfYAs",
+                            "file_name": "goggles02.avif",
+                            "title": "Safety Helmet Face Shield"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76P0KYA2RPYY5BR2DRQW",
+                    "invoice_id": "01MA0H74FACABTHR9BPCW2MJBK",
+                    "product_id": "01MA0H73G6YKJ75Y3GNT98QS3R",
+                    "unit_price": 4.65,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G6YKJ75Y3GNT98QS3R",
+                        "name": "M4 Nuts",
+                        "price": 4.65,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QZ",
+                            "by_name": "Mika Baumeister",
+                            "by_url": "https://unsplash.com/@kommumikation",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/silver-and-black-round-coins-c71yQepDEjo",
+                            "file_name": "fasteners05.avif",
+                            "title": "M4 Nuts"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "gift-card"
+            }
+        },
+        {
+            "id": "01MA0H74FACABTHR9BPCW2MJBJ",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000040",
+            "invoice_date": "2026-11-16 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 18.34,
+            "subtotal": null,
+            "billing_street": "Test street 41",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76NX6DSQSDBBXZ76YH34",
+                    "invoice_id": "01MA0H74FACABTHR9BPCW2MJBJ",
+                    "product_id": "01MA0H73F9RR3E25QNYHC13ZRA",
+                    "unit_price": 9.17,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73F9RR3E25QNYHC13ZRA",
+                        "name": "Slip Joint Pliers",
+                        "price": 9.17,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2PP",
+                            "by_name": "Yasin Hasan",
+                            "by_url": "https://unsplash.com/@yasin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/dwlxTSpfKXg",
+                            "file_name": "pliers05.avif",
+                            "title": "Slip joint pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "credit-card"
+            }
+        },
+        {
+            "id": "01MA0H74F9DVXC3E656G6SVP6J",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000038",
+            "invoice_date": "2026-11-07 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 22.96,
+            "subtotal": null,
+            "billing_street": "Test street 39",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76NR73GER3XKQG9VDW4J",
+                    "invoice_id": "01MA0H74F9DVXC3E656G6SVP6J",
+                    "product_id": "01MA0H73FCNHEK2DP2CVHZ2H79",
+                    "unit_price": 11.48,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FCNHEK2DP2CVHZ2H79",
+                        "name": "Claw Hammer",
+                        "price": 11.48,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2PS",
+                            "by_name": "Andrew George",
+                            "by_url": "https://unsplash.com/@andrewjoegeorge",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/YU2mCvXR0wA",
+                            "file_name": "hammer03.avif",
+                            "title": "Claw Hammer"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "buy-now-pay-later"
+            }
+        },
+        {
+            "id": "01MA0H74F9DVXC3E656G6SVP6H",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000037",
+            "invoice_date": "2026-10-29 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 39.42,
+            "subtotal": null,
+            "billing_street": "Test street 38",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76NKNKFPEK949KDDQ9JA",
+                    "invoice_id": "01MA0H74F9DVXC3E656G6SVP6H",
+                    "product_id": "01MA0H73FKF2B0E33PF1QBSG4E",
+                    "unit_price": 14.14,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FKF2B0E33PF1QBSG4E",
+                        "name": "Angled Spanner",
+                        "price": 14.14,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2Q0",
+                            "by_name": "Tekton",
+                            "by_url": "https://unsplash.com/@tekton_tools",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/9z7t48S5C_g",
+                            "file_name": "wrench02.avif",
+                            "title": "Wrench"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76NMZ7MEF946HZNHW8CW",
+                    "invoice_id": "01MA0H74F9DVXC3E656G6SVP6H",
+                    "product_id": "01MA0H73FD748VGJ43XDGFXEQW",
+                    "unit_price": 11.14,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FD748VGJ43XDGFXEQW",
+                        "name": "Thor Hammer",
+                        "price": 11.14,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2PT",
+                            "by_name": "ANIRUDH",
+                            "by_url": "https://unsplash.com/@lanirudhreddy",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/3esjG-nlgyk",
+                            "file_name": "hammer04.avif",
+                            "title": "Hammer"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01MA0H74F8ES610SH4YMV6SE26",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000036",
+            "invoice_date": "2026-10-25 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 113.73,
+            "subtotal": null,
+            "billing_street": "Test street 37",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76NGXJ5T5KM71EB9D62M",
+                    "invoice_id": "01MA0H74F8ES610SH4YMV6SE26",
+                    "product_id": "01MA0H73G106MZ3TFF4YT91WPZ",
+                    "unit_price": 41.29,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G106MZ3TFF4YT91WPZ",
+                        "name": "Construction Helmet",
+                        "price": 41.29,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QT",
+                            "by_name": "Ümit Yıldırım",
+                            "by_url": "https://unsplash.com/@umityildirim",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/red-hard-hat-on-pavement-9OB46apMbC4",
+                            "file_name": "helmet01.avif",
+                            "title": "Construction Helmet"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76NGXJ5T5KM71EB9D62N",
+                    "invoice_id": "01MA0H74F8ES610SH4YMV6SE26",
+                    "product_id": "01MA0H73FJSENVRGX5GERRRT10",
+                    "unit_price": 20.33,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FJSENVRGX5GERRRT10",
+                        "name": "Adjustable Wrench",
+                        "price": 20.33,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2PZ",
+                            "by_name": "Recha Oktaviani",
+                            "by_url": "https://unsplash.com/@rechaoktaviani",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/t__61ap00Mc",
+                            "file_name": "wrench01.avif",
+                            "title": "Adjustable wrench"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76NHHVA9EGANV4G8JAF8",
+                    "invoice_id": "01MA0H74F8ES610SH4YMV6SE26",
+                    "product_id": "01MA0H73FSDEMX7MXB610CB9N0",
+                    "unit_price": 7.23,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FSDEMX7MXB610CB9N0",
+                        "name": "Tape Measure 7.5m",
+                        "price": 7.23,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QJ",
+                            "by_name": "Brett Jordan",
+                            "by_url": "https://unsplash.com/@brett_jordan",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/blue-and-yellow-measuring-tape-faOPbPmznfQ",
+                            "file_name": "measure01.avif",
+                            "title": "Tape Measure 7.5m"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76NJJSBDWTG9S5AFVAFE",
+                    "invoice_id": "01MA0H74F8ES610SH4YMV6SE26",
+                    "product_id": "01MA0H73FA5YHTZB90T4S5WX6F",
+                    "unit_price": 13.41,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FA5YHTZB90T4S5WX6F",
+                        "name": "Claw Hammer with Shock Reduction Grip",
+                        "price": 13.41,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2PQ",
+                            "by_name": "iMattSmart",
+                            "by_url": "https://unsplash.com/@imattsmart",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/jaLaLQdkBOE",
+                            "file_name": "hammer01.avif",
+                            "title": "Claw Hammer"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76NJJSBDWTG9S5AFVAFF",
+                    "invoice_id": "01MA0H74F8ES610SH4YMV6SE26",
+                    "product_id": "01MA0H73G6YKJ75Y3GNT98QS3R",
+                    "unit_price": 4.65,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G6YKJ75Y3GNT98QS3R",
+                        "name": "M4 Nuts",
+                        "price": 4.65,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QZ",
+                            "by_name": "Mika Baumeister",
+                            "by_url": "https://unsplash.com/@kommumikation",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/silver-and-black-round-coins-c71yQepDEjo",
+                            "file_name": "fasteners05.avif",
+                            "title": "M4 Nuts"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "gift-card"
+            }
+        },
+        {
+            "id": "01MA0H74EXRYQHHM5XCQSJF4EH",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000035",
+            "invoice_date": "2026-10-11 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 36.54,
+            "subtotal": null,
+            "billing_street": "Test street 36",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76NE4S2VB5AFZCK88GCF",
+                    "invoice_id": "01MA0H74EXRYQHHM5XCQSJF4EH",
+                    "product_id": "01MA0H73FHVCDZYJKNC87E2A3V",
+                    "unit_price": 12.18,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FHVCDZYJKNC87E2A3V",
+                        "name": "Wood Saw",
+                        "price": 12.18,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2PY",
+                            "by_name": "Jonathan Cooper",
+                            "by_url": "https://unsplash.com/@theshuttervision",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/fTpzd-PjyDQ",
+                            "file_name": "saw01.avif",
+                            "title": "Wood Saw"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "credit-card"
+            }
+        },
+        {
+            "id": "01MA0H74EW4WYN2PNSBD872GJS",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000033",
+            "invoice_date": "2026-10-02 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 314.87,
+            "subtotal": null,
+            "billing_street": "Test street 34",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76JTYFAC6Z8XMBPQKEYK",
+                    "invoice_id": "01MA0H74EW4WYN2PNSBD872GJS",
+                    "product_id": "01MA0H73GG7V2XEFJWDXJXGWCF",
+                    "unit_price": 100.79,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GG7V2XEFJWDXJXGWCF",
+                        "name": "Random Orbit Sander",
+                        "price": 100.79,
+                        "co2_rating": "E",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2Q7",
+                            "by_name": "Adi Goldstein",
+                            "by_url": "https://unsplash.com/@adigold1",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/aO4c6o4H2MI",
+                            "file_name": "sander03.avif",
+                            "title": "Random orbit sander"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76JVQQ22QWRY2YZ2CSB2",
+                    "invoice_id": "01MA0H74EW4WYN2PNSBD872GJS",
+                    "product_id": "01MA0H73G3NVJ87ZWC2QEMQ77F",
+                    "unit_price": 6.25,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G3NVJ87ZWC2QEMQ77F",
+                        "name": "Screws",
+                        "price": 6.25,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QV",
+                            "by_name": "Eliza Diamond",
+                            "by_url": "https://unsplash.com/@eliza28diamonds",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/gray-screw-bolt-lot-pvm5QvjFrJ8",
+                            "file_name": "fasteners01.avif",
+                            "title": "Screws"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "buy-now-pay-later"
+            }
+        },
+        {
+            "id": "01MA0H74EW4WYN2PNSBD872GJR",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000032",
+            "invoice_date": "2026-09-18 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 550.92,
+            "subtotal": null,
+            "billing_street": "Test street 33",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76JMFP0WM4B35803VRA3",
+                    "invoice_id": "01MA0H74EW4WYN2PNSBD872GJR",
+                    "product_id": "01MA0H73G996EF36T3KB798XYQ",
+                    "unit_price": 86.71,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G996EF36T3KB798XYQ",
+                        "name": "Tool Cabinet",
+                        "price": 86.71,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2R3",
+                            "by_name": "Georg Eiermann",
+                            "by_url": "https://unsplash.com/@georgeiermann",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/a-group-of-wooden-objects-uXWbowHdJqk",
+                            "file_name": "toolcabinet01.avif",
+                            "title": "Tool Cabinet"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76JNDF36Z0RJP6028FVK",
+                    "invoice_id": "01MA0H74EW4WYN2PNSBD872GJR",
+                    "product_id": "01MA0H73FGMZYXKHF6N8YEFJS7",
+                    "unit_price": 18.63,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FGMZYXKHF6N8YEFJS7",
+                        "name": "Court Hammer",
+                        "price": 18.63,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2PX",
+                            "by_name": "Wesley Tingey",
+                            "by_url": "https://unsplash.com/@wesleyphotography",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/9z9fxr_7Z-k",
+                            "file_name": "hammer07.avif",
+                            "title": "Hammer"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76JP9P7R7DZRZ9T71F4F",
+                    "invoice_id": "01MA0H74EW4WYN2PNSBD872GJR",
+                    "product_id": "01MA0H73FW4MX2PC6S5WVZ7AF1",
+                    "unit_price": 15.75,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FW4MX2PC6S5WVZ7AF1",
+                        "name": "Square Ruler",
+                        "price": 15.75,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QN",
+                            "by_name": "Markus Spiske",
+                            "by_url": "https://unsplash.com/@markusspiske",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/brown-ruler-with-stand-pwpVGQ-A5qI",
+                            "file_name": "measure04.avif",
+                            "title": "Square Ruler"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76JP9P7R7DZRZ9T71F4G",
+                    "invoice_id": "01MA0H74EW4WYN2PNSBD872GJR",
+                    "product_id": "01MA0H73GCRDHNMVNH16Y0JA7E",
+                    "unit_price": 61.16,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GCRDHNMVNH16Y0JA7E",
+                        "name": "Leather toolbelt",
+                        "price": 61.16,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2R6",
+                            "by_name": "jesse orrico",
+                            "by_url": "https://unsplash.com/@jessedo81",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/brown-handled-hammer-and-with-tool-belt-L94dWXNKwrY",
+                            "file_name": "toolbelt01.avif",
+                            "title": "Leather toolbelt"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76JQW3X5FC6SE7PABH3G",
+                    "invoice_id": "01MA0H74EW4WYN2PNSBD872GJR",
+                    "product_id": "01MA0H73FSDEMX7MXB610CB9N0",
+                    "unit_price": 7.23,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FSDEMX7MXB610CB9N0",
+                        "name": "Tape Measure 7.5m",
+                        "price": 7.23,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QJ",
+                            "by_name": "Brett Jordan",
+                            "by_url": "https://unsplash.com/@brett_jordan",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/blue-and-yellow-measuring-tape-faOPbPmznfQ",
+                            "file_name": "measure01.avif",
+                            "title": "Tape Measure 7.5m"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76JRRN5NGD2ZQJ79XW4C",
+                    "invoice_id": "01MA0H74EW4WYN2PNSBD872GJR",
+                    "product_id": "01MA0H73F8HYZ316AFK68EH56W",
+                    "unit_price": 14.24,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73F8HYZ316AFK68EH56W",
+                        "name": "Long Nose Pliers",
+                        "price": 14.24,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2PN",
+                            "by_name": "Brett Jordan",
+                            "by_url": "https://unsplash.com/@brett_jordan",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/GamuDTVm02g",
+                            "file_name": "pliers04.avif",
+                            "title": "Long nose pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01MA0H74EVHNJ9A2X0WTJE7N43",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000031",
+            "invoice_date": "2026-09-13 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 1258.31,
+            "subtotal": null,
+            "billing_street": "Test street 32",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76FCQMSNT5R165H19ZSN",
+                    "invoice_id": "01MA0H74EVHNJ9A2X0WTJE7N43",
+                    "product_id": "01MA0H73GMS141VFYTVSFKEAC0",
+                    "unit_price": 46.5,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GMS141VFYTVSFKEAC0",
+                        "name": "Cordless Drill 12V",
+                        "price": 46.5,
+                        "co2_rating": "E",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QB",
+                            "by_name": "Manik Roy",
+                            "by_url": "https://unsplash.com/@pixnum",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/_UGTrlvki_A",
+                            "file_name": "drill04.avif",
+                            "title": "Cordless Drill"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76FFKEWSWKANPQ87DY27",
+                    "invoice_id": "01MA0H74EVHNJ9A2X0WTJE7N43",
+                    "product_id": "01MA0H73G2TWVFD068NQ4KN9VQ",
+                    "unit_price": 18.58,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G2TWVFD068NQ4KN9VQ",
+                        "name": "Ear Protection",
+                        "price": 18.58,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2R1",
+                            "by_name": "cetteup",
+                            "by_url": "https://unsplash.com/@cetteup",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/black-and-red-3m-earmuffs-beside-miter-saw-IC5sX-7PRN8",
+                            "file_name": "earprotection01.avif",
+                            "title": "Ear Protection"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76HVCEC1A539VF8NGP8S",
+                    "invoice_id": "01MA0H74EVHNJ9A2X0WTJE7N43",
+                    "product_id": "01MA0H73GA2HBQ1BV8EYM0ANCC",
+                    "unit_price": 178.2,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GA2HBQ1BV8EYM0ANCC",
+                        "name": "Workbench with Drawers",
+                        "price": 178.2,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2R4",
+                            "by_name": "Matteo Minoglio",
+                            "by_url": "https://unsplash.com/@ilmino",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/opened-brown-wooden-drawers-m8-NX7WxbpM",
+                            "file_name": "workbench02.avif",
+                            "title": "Workbench with Drawers"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76HWK1CTBD1X1AK1MH75",
+                    "invoice_id": "01MA0H74EVHNJ9A2X0WTJE7N43",
+                    "product_id": "01MA0H73GG7V2XEFJWDXJXGWCF",
+                    "unit_price": 100.79,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GG7V2XEFJWDXJXGWCF",
+                        "name": "Random Orbit Sander",
+                        "price": 100.79,
+                        "co2_rating": "E",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2Q7",
+                            "by_name": "Adi Goldstein",
+                            "by_url": "https://unsplash.com/@adigold1",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/aO4c6o4H2MI",
+                            "file_name": "sander03.avif",
+                            "title": "Random orbit sander"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76HXRMP1BPBH964ZNG5Q",
+                    "invoice_id": "01MA0H74EVHNJ9A2X0WTJE7N43",
+                    "product_id": "01MA0H73FY67QVRSG53XTR45BV",
+                    "unit_price": 35.62,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FY67QVRSG53XTR45BV",
+                        "name": "Safety Helmet Face Shield",
+                        "price": 35.62,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QQ",
+                            "by_name": "Laurence Ziegler",
+                            "by_url": "https://unsplash.com/@laurenceziegler",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/a-helmet-that-is-on-top-of-a-pile-of-leaves-niKVn6qfYAs",
+                            "file_name": "goggles02.avif",
+                            "title": "Safety Helmet Face Shield"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76JJFRW59WFYXDB6MFCH",
+                    "invoice_id": "01MA0H74EVHNJ9A2X0WTJE7N43",
+                    "product_id": "01MA0H73GKWSTH57066M5MV1G6",
+                    "unit_price": 119.24,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GKWSTH57066M5MV1G6",
+                        "name": "Cordless Drill 18V",
+                        "price": 119.24,
+                        "co2_rating": "E",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QA",
+                            "by_name": "Jonathan Cooper",
+                            "by_url": "https://unsplash.com/@theshuttervision",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/7sZwThSntdw",
+                            "file_name": "drill03.avif",
+                            "title": "Cordless Drill 18V"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "gift-card"
+            }
+        },
+        {
+            "id": "01MA0H74ETK924FNH2TZA59R54",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000030",
+            "invoice_date": "2026-09-07 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 851.59,
+            "subtotal": null,
+            "billing_street": "Test street 31",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76F7DB87MJBPN8N0J9AM",
+                    "invoice_id": "01MA0H74ETK924FNH2TZA59R54",
+                    "product_id": "01MA0H73GHQEPV8P5W1JQBEE22",
+                    "unit_price": 125.23,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GHQEPV8P5W1JQBEE22",
+                        "name": "Cordless Drill 20V",
+                        "price": 125.23,
+                        "co2_rating": "E",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2Q8",
+                            "by_name": "Syed Hussaini",
+                            "by_url": "https://unsplash.com/@syhussaini",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/MXeDE_yCdHQ",
+                            "file_name": "drill01.avif",
+                            "title": "Cordless Drill"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76F8RHX9BBPGC9R7QE4J",
+                    "invoice_id": "01MA0H74ETK924FNH2TZA59R54",
+                    "product_id": "01MA0H73GJNBF5Y2WZ644ST61J",
+                    "unit_price": 66.54,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GJNBF5Y2WZ644ST61J",
+                        "name": "Cordless Drill 24V",
+                        "price": 66.54,
+                        "co2_rating": "E",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2Q9",
+                            "by_name": "NeONBRAND",
+                            "by_url": "https://unsplash.com/@neonbrand",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/CuDoRFyTkAQ",
+                            "file_name": "drill02.avif",
+                            "title": "Cordless Drill"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76F9QCRF2V32XVQCXZ8B",
+                    "invoice_id": "01MA0H74ETK924FNH2TZA59R54",
+                    "product_id": "01MA0H73F40M8Q7K07YFTCKZZB",
+                    "unit_price": 14.15,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73F40M8Q7K07YFTCKZZB",
+                        "name": "Combination Pliers",
+                        "price": 14.15,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EY1X7VPTEJQHRX0HJX",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76FAF044ZDH23VW7QBYH",
+                    "invoice_id": "01MA0H74ETK924FNH2TZA59R54",
+                    "product_id": "01MA0H73G8GNDZ19JV8D6S8FD3",
+                    "unit_price": 89.55,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G8GNDZ19JV8D6S8FD3",
+                        "name": "Drawer Tool Cabinet",
+                        "price": 89.55,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2R2",
+                            "by_name": "Tekton",
+                            "by_url": "https://unsplash.com/@tekton_tools",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/black-and-gray-metal-tool-LtphNTXHQAc",
+                            "file_name": "toolcabinet02.avif",
+                            "title": "Drawer Tool Cabinet"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76FBJF82SG07E7R9DRKS",
+                    "invoice_id": "01MA0H74ETK924FNH2TZA59R54",
+                    "product_id": "01MA0H73FRQ904J6WWKXMTACTE",
+                    "unit_price": 22.96,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FRQ904J6WWKXMTACTE",
+                        "name": "Swiss Woodcarving Chisels",
+                        "price": 22.96,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QH",
+                            "by_name": "Clay Banks",
+                            "by_url": "https://unsplash.com/@claybanks",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/brown-wooden-handled-stainless-steel-fork-and-bread-knife-PHO_ilA8dGg",
+                            "file_name": "chisels03.avif",
+                            "title": "Chisel"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "credit-card"
+            }
+        },
+        {
+            "id": "01MA0H74ES7JSAZK3XYY9FT8WX",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000028",
+            "invoice_date": "2026-08-13 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 213.02,
+            "subtotal": null,
+            "billing_street": "Test street 29",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76F00EJJH64MMRX5YRWS",
+                    "invoice_id": "01MA0H74ES7JSAZK3XYY9FT8WX",
+                    "product_id": "01MA0H73G5T2GYHZE1K8M4XJFG",
+                    "unit_price": 3.95,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G5T2GYHZE1K8M4XJFG",
+                        "name": "Flat-Head Wood Screws",
+                        "price": 3.95,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QY",
+                            "by_name": "Ben Lodge",
+                            "by_url": "https://unsplash.com/@benlodge123",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/stainless-steel-11-screw-e3Y7qB67aow",
+                            "file_name": "fasteners04.avif",
+                            "title": "Flat-Head Wood Screws"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76F124E4NPYP8XJ42GKS",
+                    "invoice_id": "01MA0H74ES7JSAZK3XYY9FT8WX",
+                    "product_id": "01MA0H73FEFGY6W69EBR6P6FDQ",
+                    "unit_price": 17.75,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FEFGY6W69EBR6P6FDQ",
+                        "name": "Sledgehammer",
+                        "price": 17.75,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2PV",
+                            "by_name": "Fausto Marqués",
+                            "by_url": "https://unsplash.com/@faustomarques",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/A9dq-L3zzHA",
+                            "file_name": "hammer05.avif",
+                            "title": "Hammer"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76F124E4NPYP8XJ42GKT",
+                    "invoice_id": "01MA0H74ES7JSAZK3XYY9FT8WX",
+                    "product_id": "01MA0H73FXA9Q3AM94QDDKKH0E",
+                    "unit_price": 24.26,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FXA9Q3AM94QDDKKH0E",
+                        "name": "Safety Goggles",
+                        "price": 24.26,
+                        "co2_rating": "B",
+                        "in_stock": false,
+                        "is_eco_friendly": true,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QP",
+                            "by_name": "wilson montoya",
+                            "by_url": "https://unsplash.com/@dogblack22",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/black-framed-sunglasses-with-yellow-lens-Cf_d_nDtOcM",
+                            "file_name": "goggles01.avif",
+                            "title": "Safety Goggles"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76F2M1GXSM8EHWPZWWG7",
+                    "invoice_id": "01MA0H74ES7JSAZK3XYY9FT8WX",
+                    "product_id": "01MA0H73GG7V2XEFJWDXJXGWCF",
+                    "unit_price": 100.79,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GG7V2XEFJWDXJXGWCF",
+                        "name": "Random Orbit Sander",
+                        "price": 100.79,
+                        "co2_rating": "E",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2Q7",
+                            "by_name": "Adi Goldstein",
+                            "by_url": "https://unsplash.com/@adigold1",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/aO4c6o4H2MI",
+                            "file_name": "sander03.avif",
+                            "title": "Random orbit sander"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "buy-now-pay-later"
+            }
+        },
+        {
+            "id": "01MA0H748AB4N6M7AH6JNAN7YY",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000027",
+            "invoice_date": "2026-08-02 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 382.41,
+            "subtotal": null,
+            "billing_street": "Test street 28",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76EV5555GY3YN20VX9J4",
+                    "invoice_id": "01MA0H748AB4N6M7AH6JNAN7YY",
+                    "product_id": "01MA0H73FMW82WBPQ8RC3YP6PG",
+                    "unit_price": 38.51,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FMW82WBPQ8RC3YP6PG",
+                        "name": "Open-end Spanners (Set)",
+                        "price": 38.51,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2Q1",
+                            "by_name": "Akshat Swaminath",
+                            "by_url": "https://unsplash.com/@akshat_swaminath",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/hg34mNWFRaI",
+                            "file_name": "wrench03.avif",
+                            "title": "Open-end spanners (Set)"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76EW029WPHDGP3DN3KEY",
+                    "invoice_id": "01MA0H748AB4N6M7AH6JNAN7YY",
+                    "product_id": "01MA0H73G4KHG4YSS7Z3WJY0AJ",
+                    "unit_price": 5.55,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G4KHG4YSS7Z3WJY0AJ",
+                        "name": "Nuts and bolts",
+                        "price": 5.55,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2QW",
+                            "by_name": "Edge2Edge Media",
+                            "by_url": "https://unsplash.com/@edge2edgemedia",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/silver-and-black-metal-tools-qHhJkxare7A",
+                            "file_name": "fasteners02.avif",
+                            "title": "Nuts and bolts"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76EX235MGP8VQ4Z1AF7B",
+                    "invoice_id": "01MA0H748AB4N6M7AH6JNAN7YY",
+                    "product_id": "01MA0H73GHQEPV8P5W1JQBEE22",
+                    "unit_price": 125.23,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GHQEPV8P5W1JQBEE22",
+                        "name": "Cordless Drill 20V",
+                        "price": 125.23,
+                        "co2_rating": "E",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2Q8",
+                            "by_name": "Syed Hussaini",
+                            "by_url": "https://unsplash.com/@syhussaini",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/MXeDE_yCdHQ",
+                            "file_name": "drill01.avif",
+                            "title": "Cordless Drill"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76EYGBRG9V7TECZ7VACR",
+                    "invoice_id": "01MA0H748AB4N6M7AH6JNAN7YY",
+                    "product_id": "01MA0H73FFZ0W4R91AG49NASG6",
+                    "unit_price": 20.14,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73FFZ0W4R91AG49NASG6",
+                        "name": "Claw Hammer with Fiberglass Handle",
+                        "price": 20.14,
+                        "co2_rating": "D",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2PW",
+                            "by_name": "Jonny Gios",
+                            "by_url": "https://unsplash.com/@supergios",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/ARaYGFeuwpU",
+                            "file_name": "hammer06.avif",
+                            "title": "Claw Hammer"
+                        }
+                    }
+                },
+                {
+                    "id": "01MA0H76EZF11PAKYVW5SAZK5G",
+                    "invoice_id": "01MA0H748AB4N6M7AH6JNAN7YY",
+                    "product_id": "01MA0H73G7XNW8CF68EJ84YVXF",
+                    "unit_price": 3.55,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73G7XNW8CF68EJ84YVXF",
+                        "name": "Washers",
+                        "price": 3.55,
+                        "co2_rating": "C",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2R0",
+                            "by_name": "Robert Ruggiero",
+                            "by_url": "https://unsplash.com/@robert2301",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/a-pile-of-different-colored-washers-sitting-on-top-of-a-table-oY6774he6GQ",
+                            "file_name": "fasteners06.avif",
+                            "title": "Washers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01MA0H748995TR9TFRHG4RNAFP",
+            "user_id": "01MA0H738SHHNQPRPGR4SFJDWZ",
+            "invoice_number": "INV-20260000026",
+            "invoice_date": "2026-08-02 22:57:52",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 220.77,
+            "subtotal": null,
+            "billing_street": "Test street 27",
+            "billing_city": "Utrecht",
+            "billing_state": "Utrecht",
+            "billing_country": "The Netherlands",
+            "billing_postal_code": "1122AB",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": null,
+            "invoicelines": [
+                {
+                    "id": "01MA0H76ET9V8R8BE47K5CHAW3",
+                    "invoice_id": "01MA0H748995TR9TFRHG4RNAFP",
+                    "product_id": "01MA0H73GE3AJ465A7FZK98YS8",
+                    "unit_price": 73.59,
+                    "quantity": 3,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01MA0H73GE3AJ465A7FZK98YS8",
+                        "name": "Belt Sander",
+                        "price": 73.59,
+                        "co2_rating": "E",
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA0H73EZ79SD9ZK14WR1J2Q5",
+                            "by_name": "Luther.M.E. Bottrill",
+                            "by_url": "https://unsplash.com/@luthermeb",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/7kHN1-9dD_4",
+                            "file_name": "sander02.avif",
+                            "title": "Belt sander"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "gift-card"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 11,
+    "per_page": 15,
+    "to": 15,
+    "total": 161
+}

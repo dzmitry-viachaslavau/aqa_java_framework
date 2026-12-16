@@ -1,0 +1,18 @@
+PATCH http://localhost:8091/categories/01ma0h9d7dk67w2ca2pqmxt7bk
+HTTP/1.1 409 Conflict
+Time: 65 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 22:59:07 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "slug": [
+        "The slug has already been taken."
+    ]
+}
