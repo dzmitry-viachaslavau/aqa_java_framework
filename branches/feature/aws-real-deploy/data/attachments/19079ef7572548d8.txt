@@ -1,0 +1,16 @@
+DELETE http://localhost:8091/products/01ma0j8az5ma3hqm59p8vgxs0m
+HTTP/1.1 401 Unauthorized
+Time: 26 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 23:16:01 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Unauthorized"
+}
