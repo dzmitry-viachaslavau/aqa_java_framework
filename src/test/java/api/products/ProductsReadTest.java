@@ -15,6 +15,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import tags.KnownBug;
 import tags.Smoke;
 
+import java.time.Duration;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -22,6 +23,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 import static org.junit.jupiter.api.Assertions.assertAll;
 
 /**
@@ -109,21 +111,27 @@ public class ProductsReadTest extends BaseProductsTest {
   @Test
   @DisplayName("GET /products returns the remainder of the products on the last page")
   @Description("""
-      1. Request page 1 and read last_page and total.
+      1. Request page 1 and read last_page.
       2. Request the last page.
-      3. Verify the response status is 200 and current_page equals last_page.
-      4. Verify the page holds total minus 9 times (last_page - 1) products.
+      3. Verify the response status is 200 and current_page equals last_page of that response.
+      4. Verify the page holds total minus 9 times (last_page - 1) products, with total of that
+         response.
+      Other tests create and delete products in parallel, so the expected size is computed from
+      the same response; if the last page moved between the two requests, both are repeated.
       """)
   void lastPageHoldsRemainderTest() {
-    ProductPage first = products.getProducts(1).as(ProductPage.class);
+    await().atMost(Duration.ofSeconds(15)).pollInterval(Duration.ofMillis(500))
+        .untilAsserted(() -> {
+          int lastPage = products.getProducts(1).as(ProductPage.class).lastPage();
 
-    Response response = products.getProducts(first.lastPage());
+          Response response = products.getProducts(lastPage);
 
-    assertThat(response.statusCode()).isEqualTo(200);
-    ProductPage last = response.as(ProductPage.class);
-    assertAll(
-        () -> assertThat(last.currentPage()).isEqualTo(first.lastPage()),
-        () -> assertThat(last.data()).hasSize(first.total() - PAGE_SIZE * (first.lastPage() - 1)));
+          assertThat(response.statusCode()).isEqualTo(200);
+          ProductPage last = response.as(ProductPage.class);
+          assertThat(last.currentPage()).as("current page").isEqualTo(last.lastPage());
+          assertThat(last.data()).as("products on the last page")
+              .hasSize(last.total() - PAGE_SIZE * (last.lastPage() - 1));
+        });
   }
 
   /**
