@@ -1,0 +1,82 @@
+GET http://localhost:8091/products?by_brand=01ma0gj111aw4cebtye461ht2b
+HTTP/1.1 200 OK
+Time: 69 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Wed, 16 Dec 2026 22:46:22 GMT
+ETag: "a8190d20149c0ad11bfb48e2f57f09bc"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01ma0gj191edf53j6qpw9txhps",
+            "name": "aqad6e8f24556fa Hammer",
+            "description": "Product created by an API test",
+            "price": 54.34,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": null,
+            "in_stock": false,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01MA0GFD6G4K3WTWN88TFX8XC8",
+                "by_name": "Helinton Fantin",
+                "by_url": "https://unsplash.com/@fantin",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                "file_name": "pliers01.avif",
+                "title": "Combination pliers"
+            },
+            "category": {
+                "id": "01MA0GFD6AJWK7QFZKS7W68W5J",
+                "name": "Pliers",
+                "slug": "pliers"
+            },
+            "brand": {
+                "id": "01ma0gj111aw4cebtye461ht2b",
+                "name": "aqa51cff97fdea8 Tools"
+            }
+        },
+        {
+            "id": "01ma0gj1jrzj1p4wr0spppy5vj",
+            "name": "aqa56c30dba6e85 Hammer",
+            "description": "Product created by an API test",
+            "price": 90.56,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": null,
+            "in_stock": false,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01MA0GFD6G4K3WTWN88TFX8XC8",
+                "by_name": "Helinton Fantin",
+                "by_url": "https://unsplash.com/@fantin",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                "file_name": "pliers01.avif",
+                "title": "Combination pliers"
+            },
+            "category": {
+                "id": "01MA0GFD6AJWK7QFZKS7W68W5J",
+                "name": "Pliers",
+                "slug": "pliers"
+            },
+            "brand": {
+                "id": "01ma0gj111aw4cebtye461ht2b",
+                "name": "aqa51cff97fdea8 Tools"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 1,
+    "per_page": 9,
+    "to": 2,
+    "total": 2
+}
