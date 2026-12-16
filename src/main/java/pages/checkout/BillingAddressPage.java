@@ -45,7 +45,7 @@ public class BillingAddressPage extends BasePage {
     selectCountry(address.countryCode());
     fillPostalCode(address.postalCode());
     fillHouseNumber(address.houseNumber());
-    waitForAddressAutofill();
+    waitForAddressAutofill(address);
     fillStreet(address.street());
     fillCity(address.city());
     fillState(address.state());
@@ -95,12 +95,16 @@ public class BillingAddressPage extends BasePage {
   }
 
   /**
-   * Waits until the street, the city and the state are not empty, which is when the form has
-   * looked them up.
+   * Waits until the form has looked up the given postal code: the city and the state hold the
+   * values of that lookup. "Not empty" is not enough: the form opens prefilled with the address of
+   * the customer's profile, and the lookup of the new postal code may answer after the fields have
+   * been typed and overwrite them; the stand then refuses the order (422).
+   *
+   * @param address address being entered; its city and state agree with the lookup
    */
-  private void waitForAddressAutofill() {
-    wait.until(driver -> !driver.findElement(STREET).getAttribute("value").isEmpty()
-        && !driver.findElement(CITY).getAttribute("value").isEmpty()
-        && !driver.findElement(STATE).getAttribute("value").isEmpty());
+  private void waitForAddressAutofill(BillingAddress address) {
+    wait.until(ExpectedConditions.and(
+        ExpectedConditions.attributeToBe(CITY, "value", address.city()),
+        ExpectedConditions.attributeToBe(STATE, "value", address.state())));
   }
 }
