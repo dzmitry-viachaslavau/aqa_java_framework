@@ -1,0 +1,39 @@
+GET http://localhost:8091/carts/01ma0jb0ma7wvs94c9z06nv954
+HTTP/1.1 200 OK
+Time: 30 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 16 Dec 2026 23:17:29 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01ma0jb0ma7wvs94c9z06nv954",
+    "additional_discount_percentage": null,
+    "lat": null,
+    "lng": null,
+    "cart_items": [
+        {
+            "id": "01ma0jb0wrr925n131k9h30wdw",
+            "quantity": 2,
+            "discount_percentage": null,
+            "cart_id": "01ma0jb0ma7wvs94c9z06nv954",
+            "product_id": "01ma0jb0spa9bnacr3crst08j4",
+            "product": {
+                "id": "01ma0jb0spa9bnacr3crst08j4",
+                "name": "aqa1ff1a7a60bed Hammer",
+                "description": "Product created by an API test",
+                "price": 32.27,
+                "is_location_offer": false,
+                "is_rental": false,
+                "co2_rating": null,
+                "in_stock": false,
+                "is_eco_friendly": false
+            }
+        }
+    ]
+}
