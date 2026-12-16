@@ -367,13 +367,20 @@ public class ProductsReadTest extends BaseProductsTest {
   @Test
   @DisplayName("QUERY /products applies a filter from the body")
   @Description("""
-      1. Take the brand id of the first catalogue product.
+      1. Create a brand and two products of that brand (a brand of its own: other tests keep
+         adding products with the brands of the seed, so their counts change during a run).
       2. Request QUERY /products with the JSON body {"by_brand": "<brand id>"}.
-      3. Verify the response status is 200 and 'data' is not empty.
-      4. Verify every product has that brand and the total equals the one of GET with by_brand.
+      3. Verify the response status is 200.
+      4. Verify the page holds exactly the two products and the total is 2, the same as GET with
+         by_brand.
       """)
   void queryProductsAppliesFilterTest() {
-    String brandId = catalogueProduct().brand().id();
+    ProductResponse template = catalogueProduct();
+    String brandId = createBrand();
+    ProductResponse first =
+        createProduct(ProductRequestFactory.valid(template).withBrandId(brandId));
+    ProductResponse second =
+        createProduct(ProductRequestFactory.valid(template).withBrandId(brandId));
     ProductPage expected = products.getProducts(Map.of("by_brand", brandId)).as(ProductPage.class);
 
     Response response = products.queryProducts(Map.of("by_brand", brandId));
@@ -381,10 +388,13 @@ public class ProductsReadTest extends BaseProductsTest {
     assertThat(response.statusCode()).isEqualTo(200);
     ProductPage actual = response.as(ProductPage.class);
     assertAll(
+        () -> assertThat(ids(actual)).as("products of the brand")
+            .containsExactlyInAnyOrder(first.id(), second.id()),
         () -> assertThat(actual.data())
-            .isNotEmpty()
             .allSatisfy(product -> assertThat(product.brand().id()).isEqualTo(brandId)),
-        () -> assertThat(actual.total()).isEqualTo(expected.total()));
+        () -> assertThat(actual.total()).as("total").isEqualTo(2),
+        () -> assertThat(actual.total()).as("total of GET with by_brand")
+            .isEqualTo(expected.total()));
   }
 
   /**
