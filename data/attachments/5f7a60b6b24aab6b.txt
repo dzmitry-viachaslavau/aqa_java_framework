@@ -1,0 +1,728 @@
+GET http://localhost:8091/invoices
+HTTP/1.1 200 OK
+Time: 48 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Sat, 19 Dec 2026 23:05:02 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01ma88tcn4w18swsvv4nghn2jt",
+            "user_id": "01ma88sbzjkgyzpmp4cxgvnc6a",
+            "invoice_number": "INV-2026000039",
+            "invoice_date": "2026-12-19 23:05:02",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 20,
+            "subtotal": 20,
+            "billing_street": "AQA aqada216c65558f street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88tcnj8vt3mwkzbtenhbh3",
+                    "invoice_id": "01ma88tcn4w18swsvv4nghn2jt",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88tcn63zak4epf30cwm7dq",
+            "user_id": null,
+            "invoice_number": "INV-2026000039",
+            "invoice_date": "2026-12-19 23:05:02",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 40,
+            "subtotal": 40,
+            "billing_street": "AQA aqa3dc2f7d728f1 street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88tcnjqa2dtsg417en73nm",
+                    "invoice_id": "01ma88tcn63zak4epf30cwm7dq",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88tcxde1fsc4hcxbpwptn9",
+            "user_id": null,
+            "invoice_number": "INV-2026000040",
+            "invoice_date": "2026-12-19 23:05:02",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 20,
+            "subtotal": 20,
+            "billing_street": "AQA aqaa98b3c2ad476 street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88tcxrxneznge5j01s9wh8",
+                    "invoice_id": "01ma88tcxde1fsc4hcxbpwptn9",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88tc6wj1931za29gwjcspa",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000038",
+            "invoice_date": "2026-12-19 23:05:01",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 40,
+            "subtotal": 40,
+            "billing_street": "AQA aqa5927d17c5d9b street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88tc73g4tfzjww9ewb08kx",
+                    "invoice_id": "01ma88tc6wj1931za29gwjcspa",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88tag13qrma9a97ez519ga",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000035",
+            "invoice_date": "2026-12-19 23:05:00",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 40,
+            "subtotal": 40,
+            "billing_street": "AQA aqaa85dbdcdd0d2 street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88tagc2wprvnkh70859z2z",
+                    "invoice_id": "01ma88tag13qrma9a97ez519ga",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88taz47qj3f5qwyf0c09yt",
+            "user_id": "01ma88sbzjkgyzpmp4cxgvnc6a",
+            "invoice_number": "INV-2026000036",
+            "invoice_date": "2026-12-19 23:05:00",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 20,
+            "subtotal": 20,
+            "billing_street": "AQA aqa94968fadad6f street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88tazdbyrzwaty70v2wzcb",
+                    "invoice_id": "01ma88taz47qj3f5qwyf0c09yt",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88t9v31b5vb6k3wpgax3ms",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000034",
+            "invoice_date": "2026-12-19 23:04:59",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 40,
+            "subtotal": 40,
+            "billing_street": "AQA aqa65fe2e875994 street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88t9vnrdetymjgkdbqak89",
+                    "invoice_id": "01ma88t9v31b5vb6k3wpgax3ms",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88t92y74wt63wjdtsy81f6",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000033",
+            "invoice_date": "2026-12-19 23:04:58",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 40,
+            "subtotal": 40,
+            "billing_street": "AQA aqa2c0568f6e39e street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88t933bzmmpj62jyfdvt3a",
+                    "invoice_id": "01ma88t92y74wt63wjdtsy81f6",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88t7xfb48jbs5438phcjwk",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000032",
+            "invoice_date": "2026-12-19 23:04:57",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 40,
+            "subtotal": 40,
+            "billing_street": "AQA aqae90713df25e4 street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88t7xzpwb24hrfvdnf174w",
+                    "invoice_id": "01ma88t7xfb48jbs5438phcjwk",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88t72tp4xpznxtv6rcw7kx",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000031",
+            "invoice_date": "2026-12-19 23:04:56",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 40,
+            "subtotal": 40,
+            "billing_street": "AQA aqae921389d40b5 street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88t73ankystjq59mgp5qzz",
+                    "invoice_id": "01ma88t72tp4xpznxtv6rcw7kx",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88t64x0wp37g9d846djcgk",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000030",
+            "invoice_date": "2026-12-19 23:04:55",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 40,
+            "subtotal": 40,
+            "billing_street": "AQA aqabcdfa66912fa street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88t65c67ms3cs8dcvr2efw",
+                    "invoice_id": "01ma88t64x0wp37g9d846djcgk",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 2,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        },
+        {
+            "id": "01ma88t4skdwbresr6vem78f34",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000028",
+            "invoice_date": "2026-12-19 23:04:54",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 20,
+            "subtotal": 20,
+            "billing_street": "AQA aqab6e08f75de92 street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88t4t4vtfqcfshpqgdj60n",
+                    "invoice_id": "01ma88t4skdwbresr6vem78f34",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "buy-now-pay-later"
+            }
+        },
+        {
+            "id": "01ma88t5d5cjz306b0fra28tkd",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000029",
+            "invoice_date": "2026-12-19 23:04:54",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 20,
+            "subtotal": 20,
+            "billing_street": "AQA aqa6e370155b4fb street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88t5dmv3eeven8mke94pwn",
+                    "invoice_id": "01ma88t5d5cjz306b0fra28tkd",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "gift-card"
+            }
+        },
+        {
+            "id": "01ma88t3r1313fz0b9dvm1ctvr",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000026",
+            "invoice_date": "2026-12-19 23:04:53",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 20,
+            "subtotal": 20,
+            "billing_street": "AQA aqa14b69f26b8f6 street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88t3rg6k53wd474w8pvsgp",
+                    "invoice_id": "01ma88t3r1313fz0b9dvm1ctvr",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "credit-card"
+            }
+        },
+        {
+            "id": "01ma88t480desrzfvg60wykpq0",
+            "user_id": "01ma88sbkzatqg7jyett3cxsze",
+            "invoice_number": "INV-2026000027",
+            "invoice_date": "2026-12-19 23:04:53",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 20,
+            "subtotal": 20,
+            "billing_street": "AQA aqa704b1087786c street",
+            "billing_city": "Mittersill",
+            "billing_state": "Vorarlberg",
+            "billing_country": "AT",
+            "billing_postal_code": "1010",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01ma88t4896h0cnyew7545q8kn",
+                    "invoice_id": "01ma88t480desrzfvg60wykpq0",
+                    "product_id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                    "unit_price": 20,
+                    "quantity": 1,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01ma88sc8yh8rjhqqd7vhj77kk",
+                        "name": "aqaec89ed2cedfe Hammer",
+                        "price": 20,
+                        "co2_rating": null,
+                        "in_stock": null,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MA88R9XX2TFXQDWYHKHVW86F",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "bank-transfer"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 16,
+    "per_page": 15,
+    "to": 15,
+    "total": 237
+}
