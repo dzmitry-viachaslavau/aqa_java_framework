@@ -1,0 +1,16 @@
+GET http://localhost:8091/invoices/01ma87qjvdwwy5p5r84p335xr7
+HTTP/1.1 401 Unauthorized
+Time: 10 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Sat, 19 Dec 2026 22:46:01 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Unauthorized"
+}

@@ -1,0 +1,18 @@
+PATCH http://localhost:8091/invoices/01ma87qz9nk0zhzc7z6nfx775k
+HTTP/1.1 422 Unprocessable Content
+Time: 25 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Sat, 19 Dec 2026 22:46:14 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "billing_street": [
+        "The billing_street must not contain subscript/superscript characters."
+    ]
+}

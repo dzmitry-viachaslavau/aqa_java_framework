@@ -1,0 +1,130 @@
+GET http://localhost:8091/categories
+HTTP/1.1 200 OK
+Time: 42 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Sat, 19 Dec 2026 22:45:25 GMT
+ETag: "3789e567fcf39fc92d5106df6d40b0e6"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01MA87NH91BMHFEFBJ67CM178P",
+        "name": "Hand Tools",
+        "slug": "hand-tools",
+        "parent_id": null
+    },
+    {
+        "id": "01MA87NH91BMHFEFBJ67CM178Q",
+        "name": "Power Tools",
+        "slug": "power-tools",
+        "parent_id": null
+    },
+    {
+        "id": "01MA87NH91BMHFEFBJ67CM178R",
+        "name": "Other",
+        "slug": "other",
+        "parent_id": null
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2F9V",
+        "name": "Hammer",
+        "slug": "hammer",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178P"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2F9W",
+        "name": "Hand Saw",
+        "slug": "hand-saw",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178P"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2F9X",
+        "name": "Wrench",
+        "slug": "wrench",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178P"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2F9Y",
+        "name": "Screwdriver",
+        "slug": "screwdriver",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178P"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2F9Z",
+        "name": "Pliers",
+        "slug": "pliers",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178P"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FA0",
+        "name": "Chisels",
+        "slug": "chisels",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178P"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FA1",
+        "name": "Measures",
+        "slug": "measures",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178P"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FA2",
+        "name": "Grinder",
+        "slug": "grinder",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178Q"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FA3",
+        "name": "Sander",
+        "slug": "sander",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178Q"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FA4",
+        "name": "Saw",
+        "slug": "saw",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178Q"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FA5",
+        "name": "Drill",
+        "slug": "drill",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178Q"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FA6",
+        "name": "Tool Belts",
+        "slug": "tool-belts",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178R"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FA7",
+        "name": "Storage Solutions",
+        "slug": "storage solutions",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178R"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FA8",
+        "name": "Workbench",
+        "slug": "workbench",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178R"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FA9",
+        "name": "Safety Gear",
+        "slug": "safety-gear",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178R"
+    },
+    {
+        "id": "01MA87NH94V16Z4557QNRB2FAA",
+        "name": "Fasteners",
+        "slug": "fasteners",
+        "parent_id": "01MA87NH91BMHFEFBJ67CM178R"
+    }
+]
