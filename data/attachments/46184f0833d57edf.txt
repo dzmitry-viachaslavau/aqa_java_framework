@@ -1,0 +1,39 @@
+GET http://localhost:8091/carts/01ma883f4244133wk4cedgrmch
+HTTP/1.1 200 OK
+Time: 22 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Sat, 19 Dec 2026 22:52:31 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01ma883f4244133wk4cedgrmch",
+    "additional_discount_percentage": null,
+    "lat": null,
+    "lng": null,
+    "cart_items": [
+        {
+            "id": "01ma883ffr1mhrxppx2ta5d2qg",
+            "quantity": 1,
+            "discount_percentage": null,
+            "cart_id": "01ma883f4244133wk4cedgrmch",
+            "product_id": "01ma883fec4yb3v4f6c0r5jbxb",
+            "product": {
+                "id": "01ma883fec4yb3v4f6c0r5jbxb",
+                "name": "aqaba1030214ef5 Hammer",
+                "description": "Product created by an API test",
+                "price": 13.7,
+                "is_location_offer": false,
+                "is_rental": true,
+                "co2_rating": null,
+                "in_stock": false,
+                "is_eco_friendly": false
+            }
+        }
+    ]
+}

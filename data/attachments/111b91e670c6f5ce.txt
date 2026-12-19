@@ -1,0 +1,18 @@
+PUT http://localhost:8091/categories/01ma882yssznsv49khbg5k9264
+HTTP/1.1 422 Unprocessable Content
+Time: 49 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Sat, 19 Dec 2026 22:52:14 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "slug": [
+        "The slug field must only contain letters, numbers, dashes, and underscores."
+    ]
+}
