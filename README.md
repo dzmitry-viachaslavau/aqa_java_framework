@@ -527,7 +527,8 @@ flowchart LR
    `Passed`, `Failed`, `PassRate` and `DurationSeconds` per suite to the CloudWatch namespace `AQA/TestRuns`.
    A message that fails 3 times goes to the dead-letter queue.
 5. **CloudWatch** has the dashboard `aqa-test-runs`, an alarm per suite when the pass rate drops below 95%,
-   and an alarm on a non-empty DLQ. Alarms go to the SNS topic `aqa-test-alerts`.
+   and an alarm on a non-empty DLQ. Alarms go to the SNS topic `aqa-test-alerts` and, if the variable
+   `ALERT_EMAIL` is set in the GitHub environment `aws`, by email.
 6. A `Choice` state fails the execution if any test failed or was aborted, so the run is red in the console
    and in GitHub Actions.
 

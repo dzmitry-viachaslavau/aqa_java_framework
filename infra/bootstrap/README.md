@@ -31,7 +31,8 @@ terraform apply
 ```
 
 Put the three outputs into **Settings → Environments → aws → Environment variables** of the repository:
-`AWS_ROLE_ARN`, `TF_STATE_BUCKET`, `PERMISSIONS_BOUNDARY`.
+`AWS_ROLE_ARN`, `TF_STATE_BUCKET`, `PERMISSIONS_BOUNDARY`. Optionally add `ALERT_EMAIL`: the CloudWatch
+alarms are sent there (AWS first sends a confirmation email to that address, after each new deploy).
 
 The state of this stack is local (`terraform.tfstate`, git-ignored): it creates the bucket the other state
 lives in. Keep the file; if it is lost, `terraform import` the four resources.
