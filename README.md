@@ -8,6 +8,7 @@ a demo e-commerce application (Angular front end, Laravel REST API)
 <p align="center">
   <a href="https://github.com/dzmitry-viachaslavau/aqa_java_framework/actions/workflows/ci.yml"><img src="https://github.com/dzmitry-viachaslavau/aqa_java_framework/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://dzmitry-viachaslavau.github.io/aqa_java_framework/"><img src="https://img.shields.io/badge/Allure-report-F5A623" alt="Allure report"></a>
+  <a href="https://github.com/dzmitry-viachaslavau/aqa_java_framework/actions/workflows/aws.yml"><img src="https://github.com/dzmitry-viachaslavau/aqa_java_framework/actions/workflows/aws.yml/badge.svg?branch=main" alt="AWS infra"></a>
   <img src="https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white" alt="Java 21">
   <img src="https://img.shields.io/badge/Selenium-4.51-43B02A?logo=selenium&logoColor=white" alt="Selenium 4">
   <img src="https://img.shields.io/badge/JUnit-5.14-25A162?logo=junit5&logoColor=white" alt="JUnit 5">
@@ -34,7 +35,9 @@ a demo e-commerce application (Angular front end, Laravel REST API)
 <p align="center">
   <img src="media/logo/restassured.png" height="30" alt="REST Assured" title="REST Assured">&nbsp;&nbsp;
   <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" height="30" alt="GitHub Actions" title="GitHub Actions">&nbsp;&nbsp;
-  <img src="https://img.shields.io/badge/Testcontainers-291A3F?style=for-the-badge&logo=testcontainers&logoColor=white" height="30" alt="Testcontainers" title="Testcontainers">
+  <img src="https://img.shields.io/badge/Testcontainers-291A3F?style=for-the-badge&logo=testcontainers&logoColor=white" height="30" alt="Testcontainers" title="Testcontainers">&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" height="30" alt="AWS" title="AWS Lambda, Step Functions, S3, SQS, CloudWatch">&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white" height="30" alt="Terraform" title="Terraform">
 </p>
 
 ---
@@ -52,6 +55,7 @@ the application in every job and runs on every pull request.
 | 🖥️ **UI** | end-to-end scenarios in Chrome: login, purchase through the checkout, invoice list and details, contact form |
 | 🚀 **Load** | Gatling simulations: a full customer journey with smoke / load / stress profiles, and probes that find where each endpoint degrades |
 | 📊 **Metrics** | every test result goes to InfluxDB; Grafana shows pass rate, duration and flaky tests over time |
+| ☁️ **AWS** | the API suite as a serverless pipeline: Step Functions, Lambda, S3, SQS, CloudWatch alarms; Terraform, tested in LocalStack on every pull request, deployed with GitHub OIDC |
 | ⚙️ **CI** | GitHub Actions on every pull request and by hand, with a choice of scope, suite and environment; isolated stand per job; DB checks on Testcontainers; Allure report on GitHub Pages |
 
 ## ✨ Highlights
@@ -129,6 +133,7 @@ flowchart LR
 | Reporting | Allure (with history), Gatling HTML report, JUnit XML as GitHub check runs |
 | Test metrics | InfluxDB 2 and Grafana: pass rate, duration and flaky tests over time |
 | CI | GitHub Actions (`workflow_dispatch` inputs, composite actions), Testcontainers, GitHub Pages |
+| Cloud test infra | AWS Lambda (Java 21, arm64), Step Functions (JSONata), S3, SQS + DLQ, CloudWatch, SNS; Terraform, LocalStack, GitHub OIDC |
 
 ## 📁 Project structure
 
@@ -154,8 +159,14 @@ src/test/resources
 src/perf
 ├── java/perf/     Gatling simulations (compiled only with -Pperf)
 └── resources/     users.csv feeder, logback config (failed requests are logged in full)
+src/lambda                         TestRunnerHandler: the API tests as a Lambda (-Plambda), assembly of the zip
+aws-lambda/                        results-parser Lambda (own Maven project): Allure results → summary.json + CloudWatch
+infra/terraform/                   the AWS stack: S3, SQS, Lambdas, Step Functions (statemachine/), CloudWatch, SNS
+infra/bootstrap/                   one-time account setup: state bucket, GitHub OIDC, deploy role, permissions boundary
 ci/                                compose overrides of the CI stand (amd64 web image, performance build)
 .github/workflows/ci.yml           pipeline: compile → test → report → publish
+.github/workflows/aws.yml          AWS stack in LocalStack on pull requests
+.github/workflows/aws-deploy.yml   AWS stack in a real account, by hand (run / deploy / destroy)
 .github/actions/                   composite actions: toolshop-stand, video-browser, run-tests
 monitoring/                        Grafana data source and the "Test metrics" dashboard
 docker-compose.monitoring.yml      InfluxDB 2 + Grafana for test metrics
@@ -477,6 +488,96 @@ flowchart LR
 | Allure report of any run | run summary → artifact `allure-report` → `index.html` |
 | Failed tests | check runs **Test report (test-…)** and the job summary on the run or the pull request |
 | Gatling report | run summary → artifact `gatling-report` |
+
+## ☁️ Serverless test infrastructure in AWS
+
+The API suite also runs as a serverless pipeline in AWS. Step Functions runs the tests inside a Lambda, the
+results go to S3 and through SQS to a parser Lambda, and the parser publishes the pass rate to CloudWatch,
+where alarms watch it. The whole stack is Terraform. It is checked in LocalStack on every pull request that
+touches it, and deployed to a real AWS account by hand with GitHub OIDC, with no access keys anywhere.
+
+```mermaid
+flowchart LR
+  gh["GitHub Actions<br/>aws-deploy.yml"] -- "OIDC → 1-hour role" --> sfn["Step Functions<br/>aqa-test-run"]
+  sfn -- "Map: a suite per item" --> runner["Lambda aqa-test-runner<br/>JUnit 5 API tests"]
+  runner -- "HTTP" --> toolshop["Toolshop API"]
+  runner -- "allure-results" --> s3[("S3<br/>runs/&lt;runId&gt;/")]
+  sfn -- "run.json marker, written last" --> s3
+  s3 -- "ObjectCreated *run.json" --> sqs["SQS<br/>aqa-test-results"]
+  sqs -- "after 3 receives" --> dlq["DLQ"]
+  sqs --> parser["Lambda aqa-results-parser"]
+  parser -- "summary.json" --> s3
+  parser -- "AQA/TestRuns" --> cw["CloudWatch<br/>dashboard + alarms"]
+  dlq -.-> cw
+  cw -- "alarm" --> sns["SNS<br/>aqa-test-alerts"]
+```
+
+### How a run goes
+
+1. **Step Functions** gets `{"runId": "...", "suites": [{"suite": "smoke", "tags": "smoke & !db"}]}` and
+   runs every suite in the **test-runner Lambda** in parallel (`Map`, up to 4 at a time). Throttling and
+   Lambda service errors are retried; failed tests are not errors, they come back in the output.
+2. The runner is the framework itself: `mvn package -Plambda` builds the API tests and their dependencies
+   into `target/aqa-tests-lambda.zip`, and `TestRunnerHandler` starts the JUnit Platform on package `api`
+   with the tag expression of the suite. Allure results go to `s3://…/runs/<runId>/allure-results/`.
+3. After all suites the state machine writes `run.json` (suite, branch, commit). It is written last on
+   purpose: its S3 event means "the run is complete", so the parser sees every run exactly once.
+4. **S3 → SQS → parser Lambda.** The parser reads the Allure results, counts only the last attempt of each
+   test (a Surefire rerun does not count twice), writes `summary.json` next to them and publishes
+   `Passed`, `Failed`, `PassRate` and `DurationSeconds` per suite to the CloudWatch namespace `AQA/TestRuns`.
+   A message that fails 3 times goes to the dead-letter queue.
+5. **CloudWatch** has the dashboard `aqa-test-runs`, an alarm per suite when the pass rate drops below 95%,
+   and an alarm on a non-empty DLQ. Alarms go to the SNS topic `aqa-test-alerts`.
+6. A `Choice` state fails the execution if any test failed or was aborted, so the run is red in the console
+   and in GitHub Actions.
+
+### Two workflows
+
+| Workflow | When | Where | What it checks |
+| --- | --- | --- | --- |
+| [`aws.yml`](.github/workflows/aws.yml) | every pull request that touches `infra/`, `aws-lambda/`, `src/lambda/` | LocalStack in the GitHub runner, `tflocal` | `terraform fmt` and `validate`, apply, the S3 → SQS → parser chain on fixed fixtures (exact counts), a full Step Functions run against a Toolshop stand on the same runner |
+| [`aws-deploy.yml`](.github/workflows/aws-deploy.yml) | by hand: `run`, `deploy` or `destroy` | a real AWS account, `eu-central-1` | the same Terraform with remote state in S3; the smoke suite runs against the public Toolshop; `run` destroys the stack at the end, even after a failure |
+
+The Terraform code is the same in both: LocalStack differs only by `tflocal` endpoints, `x86_64` Lambdas
+(the runner is x86; AWS uses `arm64` Graviton, about 20% cheaper) and local state.
+
+### Security
+
+- **No AWS keys.** The deploy job exchanges its GitHub OIDC token for 1-hour credentials of the role
+  `aqa-github-deploy`. The role trusts only jobs of this repository in the GitHub environment `aws`.
+- **Least privilege.** The role manages only `aqa-*` resources in one region. Every role it creates must
+  carry the permissions boundary `aqa-service-boundary`, so a Lambda role can never do more than the test
+  pipeline needs, and the deploy role cannot change itself (explicit deny).
+- **Bootstrap apart.** [`infra/bootstrap`](infra/bootstrap/README.md) (state bucket, OIDC provider, deploy
+  role, boundary) is applied once from a laptop with an IAM Identity Center session.
+- Test accounts come from the `DOTENV_FILE` secret into a Terraform variable and are masked in the logs.
+
+### Cost
+
+One run stays within the free tier of Lambda, Step Functions, SQS and S3. CloudWatch custom metrics are
+billed per hour only while they are published, and `run` removes the whole stack after the test run.
+
+## 🧭 Architecture decisions and trade-offs
+
+Why the framework is built the way it is, and what each choice costs.
+
+| Decision | Why | Trade-off |
+| --- | --- | --- |
+| **One Maven module** for API, UI, Karate, DB and load tests | one set of DTOs and settings: a changed API field breaks every layer in one place | a bigger build; Gatling and the Lambda package sit behind profiles (`-Pperf`, `-Plambda`) to keep `mvn test` fast |
+| **Own Toolshop stand in every CI job** (Docker Compose on the runner) | jobs share no data, run in parallel, and a red test means the code, not another job's leftovers | stand start-up time in every job; the published web image is arm64-only, so CI builds an amd64 one |
+| **Testcontainers for DB checks** | the `@Db` tests need a database they may read directly; a throwaway MariaDB + API gives that on a laptop and in CI the same way, with no DB credentials in secrets | the DB job is slower than the API job, and Docker is required locally |
+| **Redis cache in the CI stand** instead of the file cache | the file store was the root cause of flaky 500 and 401 responses: a product write flushed the whole cache folder while other requests used it | one more container, and a stand that differs from the default Toolshop setup (it now matches the public site) |
+| **GitHub Actions** (moved from GitLab CI) | free runners for a public repository, check runs on pull requests, OIDC to AWS, GitHub Pages for Allure | vendor lock-in to workflow YAML; composite actions keep the duplication down |
+| **Failed test = red job**, one Surefire rerun | a pass on rerun is reported as flaky and stays visible in Allure and Grafana; a test that still fails blocks the merge | a real flaky test blocks merges until it is fixed, which is the point |
+| **Known bugs as skipped tests** (`@KnownBug`) | 35 Toolshop bugs are documented in the code; the pipeline is green only when nothing *new* broke | skipped tests must be revisited when the application is fixed |
+| **Allure on GitHub Pages, a folder per branch** | a report link for every branch without a report server | the `gh-pages` branch grows; history is kept in the Actions cache, which can be evicted |
+| **InfluxDB Cloud + Grafana Cloud** for metrics in CI (InfluxDB 2 + Grafana in Docker locally) | GitHub runners need a public endpoint, and free tiers are enough for test metrics | the cloud InfluxDB is version 3 with SQL, so cloud dashboards use SQL and the local one uses Flux |
+| **Own Gatling collector** instead of Graphite → Telegraf | Gatling 3.12+ dropped the Graphite writer; percentiles per request are pushed after the simulation | metrics come at the end of a run, not live during it |
+| **SQS instead of Kinesis** between S3 and the parser | one event per run, no ordering or replay needed; SQS is free at this volume and has a DLQ out of the box | no stream replay; Kinesis would bill per shard-hour even when idle |
+| **`run.json` marker** as the trigger | the parser starts once, when all suites are done, not on each of hundreds of result files | the marker must be written last; Step Functions does that |
+| **Tests inside a Lambda** instead of a container on ECS | no cluster to run, pay per run; the same JUnit tests, no rewrite | 15-minute limit and a 53 MB package deployed through S3; long or UI suites do not fit |
+| **LocalStack on every pull request**, real AWS by hand | infra changes are tested for free and without credentials; the real account sees only reviewed code | LocalStack differs in details (e.g. how `s3:putObject` stores a body), so the parser handles both; ECR is not in the LocalStack Hobby plan, so the Lambdas are zip packages |
+| **Terraform state in S3 with a lock file** | no DynamoDB table to pay for and manage (`use_lockfile`, Terraform 1.10+) | the bootstrap stack keeps local state, since it creates the bucket |
 
 ## 🐞 Bugs found in Toolshop
 
