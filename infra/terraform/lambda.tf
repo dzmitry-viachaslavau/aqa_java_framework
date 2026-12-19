@@ -1,5 +1,6 @@
 resource "aws_iam_role" "parser" {
-  name = "${var.name_prefix}-results-parser"
+  name                 = "${var.name_prefix}-results-parser"
+  permissions_boundary = var.permissions_boundary
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
