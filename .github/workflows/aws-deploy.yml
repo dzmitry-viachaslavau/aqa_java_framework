@@ -96,12 +96,14 @@ jobs:
         env:
           DOTENV: ${{ secrets.DOTENV_FILE }}
           BOUNDARY: ${{ vars.PERMISSIONS_BOUNDARY }}
+          ALERT_EMAIL: ${{ vars.ALERT_EMAIL }} # optional: alarms are sent here, AWS asks to confirm first
         run: |
           test_env=$(printf '%s\n' "$DOTENV" | grep -E '^(CUSTOMER|ADMIN)_(EMAIL|PASSWORD)=' | tr -d '\r' \
             | jq -R -n '[inputs | capture("^(?<key>[^=]+)=(?<value>.*)$")] | from_entries')
           for v in $(jq -r '.[]' <<< "$test_env"); do echo "::add-mask::$v"; done
           {
             echo "TF_VAR_permissions_boundary=$BOUNDARY"
+            echo "TF_VAR_alert_email=$ALERT_EMAIL"
             echo "TF_VAR_test_env<<EOF"
             echo "$test_env"
             echo "EOF"
