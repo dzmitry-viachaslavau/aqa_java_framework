@@ -1,0 +1,16 @@
+GET http://localhost:8091/messages/01ma88q7f2fgr7e7srwfywwpj4
+HTTP/1.1 401 Unauthorized
+Time: 20 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Sat, 19 Dec 2026 23:03:18 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Unauthorized"
+}
