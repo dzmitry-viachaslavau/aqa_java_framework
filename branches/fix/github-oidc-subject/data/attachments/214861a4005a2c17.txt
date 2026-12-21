@@ -1,0 +1,16 @@
+PUT http://localhost:8091/brands/01macmm4r1t9nyxaesk56qm7d4
+HTTP/1.1 409 Conflict
+Time: 36 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 15:48:18 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Duplicate Entry"
+}

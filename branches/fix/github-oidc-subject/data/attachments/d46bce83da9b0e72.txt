@@ -1,0 +1,30 @@
+GET http://localhost:8091/products/01macmk5hdspm6zb3190npybgz/specs
+HTTP/1.1 200 OK
+Time: 50 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 21 Dec 2026 15:47:46 GMT
+ETag: "836cfd9990491ee7d8e17bfbe1ae6685"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01macmk63f2k827fnvxqhs67qn",
+        "product_id": "01macmk5hdspm6zb3190npybgz",
+        "spec_name": "aqa42224677ae96 Length",
+        "spec_value": "42",
+        "spec_unit": "mm"
+    },
+    {
+        "id": "01macmk5tgxkwv1vd3y0gpbwvv",
+        "product_id": "01macmk5hdspm6zb3190npybgz",
+        "spec_name": "aqa5d8027428700 Length",
+        "spec_value": "42",
+        "spec_unit": "mm"
+    }
+]

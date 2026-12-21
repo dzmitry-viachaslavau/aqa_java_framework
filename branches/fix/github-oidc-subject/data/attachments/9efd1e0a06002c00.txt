@@ -1,0 +1,31 @@
+GET http://localhost:8091/brands
+HTTP/1.1 200 OK
+Time: 57 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 21 Dec 2026 15:48:02 GMT
+ETag: "3ab72ab2f66d6cc3b7f5a54dd6967dea"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01MACMHK5ZSGJXTDDYAZTE0CA3",
+        "name": "ForgeFlex Tools",
+        "slug": "forgeflex-tools"
+    },
+    {
+        "id": "01MACMHK5ZSGJXTDDYAZTE0CA4",
+        "name": "MightyCraft Hardware",
+        "slug": "mightycraft-hardware"
+    },
+    {
+        "id": "01macmkn5sqjcnw2xsmm1gdf61",
+        "name": "aqa8f9bcb946ead Tools",
+        "slug": "aqa8f9bcb946ead"
+    }
+]
