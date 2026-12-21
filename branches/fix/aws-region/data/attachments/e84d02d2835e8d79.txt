@@ -1,0 +1,175 @@
+GET http://localhost:8091/messages
+HTTP/1.1 200 OK
+Time: 90 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 15:39:30 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01macm40vydvfay9cp1qjmg9bq",
+            "user_id": null,
+            "name": "AQA Tester",
+            "email": "aqa-068130a2-7c92-49aa-b664-3ac599bf5210@example.com",
+            "subject": "AQA aqa5125a17b9bd1",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-21 15:39:30",
+            "user": null
+        },
+        {
+            "id": "01macm415xf9e1wx5rfj6qm87m",
+            "user_id": "01macm40tvnw2w049h4r3yy8pv",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqab74d17c5cd85",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-21 15:39:30",
+            "user": {
+                "id": "01macm40tvnw2w049h4r3yy8pv",
+                "provider": null,
+                "first_name": "Maria",
+                "last_name": "Smith",
+                "phone": "0987654321",
+                "dob": "1984-11-06",
+                "email": "user-fe2a292c-2f46-4e0f-803b-0cd2804f03cc@example.com",
+                "totp_enabled": false,
+                "created_at": "2026-12-21 15:39:30",
+                "address": {
+                    "street": "Main street",
+                    "house_number": "12",
+                    "city": "Vienna",
+                    "state": "Vienna",
+                    "country": "AT",
+                    "postal_code": "1010"
+                },
+                "enabled": true,
+                "role": "user",
+                "failed_login_attempts": 0
+            }
+        },
+        {
+            "id": "01macm40qr37m576g1k24kan48",
+            "user_id": "01macm40e3d9t79d1ceker381m",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa154f1dcbfaf6",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-21 15:39:29",
+            "user": {
+                "id": "01macm40e3d9t79d1ceker381m",
+                "provider": null,
+                "first_name": "Peter",
+                "last_name": "Brown",
+                "phone": "0987654321",
+                "dob": "1957-11-05",
+                "email": "user-46874b62-78db-46a6-b0a2-ed2a7ca59443@example.com",
+                "totp_enabled": false,
+                "created_at": "2026-12-21 15:39:29",
+                "address": {
+                    "street": "Main street",
+                    "house_number": "12",
+                    "city": "Vienna",
+                    "state": "Vienna",
+                    "country": "AT",
+                    "postal_code": "1010"
+                },
+                "enabled": true,
+                "role": "user",
+                "failed_login_attempts": 0
+            }
+        },
+        {
+            "id": "01macm3zfh8azena1zpftjj7yk",
+            "user_id": "01macm3z44kbehqvwf11zfevkn",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqaf9045abe9021",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-21 15:39:28",
+            "user": null
+        },
+        {
+            "id": "01macm3xc1gk728125zmfecgf8",
+            "user_id": "01macm3wja97s2wja9gk0kb3vz",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa0ad2c0ff403c",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-21 15:39:26",
+            "user": null
+        },
+        {
+            "id": "01macm3xfpnh3987xkwjrxvmkf",
+            "user_id": "01macm3wja97s2wja9gk0kb3vz",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa7410608ddc84",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-21 15:39:26",
+            "user": null
+        },
+        {
+            "id": "01macm3xjbr6jmd1kwt54k2xbx",
+            "user_id": "01macm3wvhjgf1vdcwpbgpt54a",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa41c7984e6ac9",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-21 15:39:26",
+            "user": null
+        },
+        {
+            "id": "01macm3w49mvyk2dke8m8rehmd",
+            "user_id": null,
+            "name": "AQA Tester",
+            "email": "aqa-a75e12c4-a707-411d-8649-ce63260493f3@example.com",
+            "subject": "AQA aqaa08ecd05ee7b",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-21 15:39:25",
+            "user": null
+        },
+        {
+            "id": "01macm3tzejkjwjstqfn1bf7vj",
+            "user_id": "01macm3tk4j2zcff02n1znpksx",
+            "name": null,
+            "email": null,
+            "subject": "AQA aqa5a26240d90f5",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-21 15:39:24",
+            "user": null
+        },
+        {
+            "id": "01macm3v2p93h77fht4zgmfcmh",
+            "user_id": null,
+            "name": "AQA Tester",
+            "email": "aqa-387dfbe7-60d4-4726-9fd6-29c2280e4911@example.com",
+            "subject": "AQA aqa3f23d9681f5e",
+            "message": "Message sent by an API test",
+            "status": "NEW",
+            "created_at": "2026-12-21 15:39:24",
+            "user": null
+        }
+    ],
+    "from": 1,
+    "last_page": 1,
+    "per_page": 15,
+    "to": 10,
+    "total": 10
+}

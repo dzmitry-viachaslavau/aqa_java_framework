@@ -1,0 +1,68 @@
+GET http://localhost:8091/messages/01macm47k9425eve1hwrwkv0xy
+HTTP/1.1 200 OK
+Time: 36 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 15:39:37 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01macm47k9425eve1hwrwkv0xy",
+    "user_id": "01macm47c890m8nmkg5cfsmzj0",
+    "name": null,
+    "email": null,
+    "subject": "AQA aqa829bca5d36ed",
+    "message": "Message sent by an API test",
+    "status": "IN_PROGRESS",
+    "created_at": "2026-12-21 15:39:36",
+    "user": {
+        "id": "01macm47c890m8nmkg5cfsmzj0",
+        "provider": null,
+        "first_name": "Michael",
+        "last_name": "Wagner",
+        "phone": "0987654321",
+        "dob": "1964-03-22",
+        "email": "user-adb32c38-1434-4d11-bc5b-206f530b41f4@example.com",
+        "totp_enabled": false,
+        "created_at": "2026-12-21 15:39:36",
+        "address": {
+            "street": "Main street",
+            "house_number": "12",
+            "city": "Vienna",
+            "state": "Vienna",
+            "country": "AT",
+            "postal_code": "1010"
+        }
+    },
+    "replies": [
+        {
+            "id": "01macm47redy96rzhj6z9tvss3",
+            "message": "Reply written by an API test",
+            "created_at": "2026-12-21 15:39:37",
+            "user": {
+                "id": "01MACM2J889RK5CVQ8CZZE3Y1M",
+                "provider": null,
+                "first_name": "John",
+                "last_name": "Doe",
+                "phone": null,
+                "dob": "1980-01-01",
+                "email": "admin@practicesoftwaretesting.com",
+                "totp_enabled": false,
+                "created_at": "2026-12-21 15:38:42",
+                "address": {
+                    "street": "Test street 123",
+                    "house_number": null,
+                    "city": "Utrecht",
+                    "state": null,
+                    "country": "The Netherlands",
+                    "postal_code": null
+                }
+            }
+        }
+    ]
+}
