@@ -31,9 +31,14 @@ runs:
         mkdir -p "$VIDEO_DIR"
         # the recorders run as a non-root user: let them write into the folder created by the job
         chmod 777 "$VIDEO_DIR"
-        curl -fsSLo /usr/local/bin/kind --retry 5 \
+        # a pinned kind in a folder of the job (the runner image has its own kind in /usr/local/bin, not writable)
+        mkdir -p "$RUNNER_TEMP/bin"
+        curl -fsSLo "$RUNNER_TEMP/bin/kind" --retry 5 \
           "https://github.com/kubernetes-sigs/kind/releases/download/$KIND_VERSION/kind-linux-amd64"
-        chmod +x /usr/local/bin/kind
+        chmod +x "$RUNNER_TEMP/bin/kind"
+        export PATH="$RUNNER_TEMP/bin:$PATH"
+        echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+        kind version
         sed "s#__VIDEO_DIR__#$VIDEO_DIR#" ci/kind-config.yaml > "$RUNNER_TEMP/kind-config.yaml"
         kind create cluster --name grid --config "$RUNNER_TEMP/kind-config.yaml" --wait 2m
 
