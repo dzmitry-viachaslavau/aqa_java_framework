@@ -1,0 +1,21 @@
+PUT http://localhost:8091/products/01macm5mnmc8ssd2c5cm1gec5c/specs/01macm5mw29adyk42f8qx5ba22
+HTTP/1.1 422 Unprocessable Content
+Time: 64 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 15:40:23 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The spec value field must be a string.",
+    "errors": {
+        "spec_value": [
+            "The spec value field must be a string."
+        ]
+    }
+}
