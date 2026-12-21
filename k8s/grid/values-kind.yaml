@@ -9,6 +9,10 @@ hub:
   nodePort: 31444
 
 chromeNode:
+  # A Job pod serves up to 5 sessions before it drains (values.yaml default: 1, a clean pod per test).
+  # Starting a pod takes ~20 s, more than most UI tests; on a short-lived CI cluster a warm browser
+  # pod is worth more than a fresh one. Every session still gets its own browser profile and video.
+  nodeDrainAfterSessionCount: 5
   # The stand runs on the runner (docker compose), outside the cluster. The UI opens localhost:4200 and
   # calls the API on localhost:8091, but localhost of a pod is the pod itself. A native sidecar (an init
   # container with restartPolicy Always) forwards both ports of the pod's localhost to the runner, so the
