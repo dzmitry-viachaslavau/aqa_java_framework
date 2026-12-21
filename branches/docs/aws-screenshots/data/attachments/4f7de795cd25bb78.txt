@@ -1,0 +1,18 @@
+POST http://localhost:8091/messages/01macvpfk1p7ysgf270hsbrs6m/reply
+HTTP/1.1 422 Unprocessable Content
+Time: 34 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 17:51:55 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": [
+        "The message field must not be greater than 250 characters."
+    ]
+}

@@ -1,0 +1,30 @@
+GET http://localhost:8091/products/01macvpzkc17edtaja531myr08/specs
+HTTP/1.1 200 OK
+Time: 40 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 21 Dec 2026 17:52:11 GMT
+ETag: "9f9aa465ab8e7091317b55a78b353cc8"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01macvpzwegms86kt5ebz0sg4q",
+        "product_id": "01macvpzkc17edtaja531myr08",
+        "spec_name": "aqa26b885e7a75f Length",
+        "spec_value": "42",
+        "spec_unit": "mm"
+    },
+    {
+        "id": "01macvq04q98znj17d2d1gjwxy",
+        "product_id": "01macvpzkc17edtaja531myr08",
+        "spec_name": "aqaa6570bedfc6b Length",
+        "spec_value": "42",
+        "spec_unit": null
+    }
+]

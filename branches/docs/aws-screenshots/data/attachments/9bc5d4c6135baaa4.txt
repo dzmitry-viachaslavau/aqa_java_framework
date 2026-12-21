@@ -1,0 +1,33 @@
+GET http://localhost:8091/categories/search?q=aqa8be2f107775b
+HTTP/1.1 200 OK
+Time: 53 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 21 Dec 2026 17:51:21 GMT
+ETag: "8a34c7e36688df9d284388c545c75bdf"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01macvne4k8cy6xbnysvhggvwz",
+        "name": "aqa8be2f107775b Tools",
+        "slug": "aqa8be2f107775b",
+        "parent_id": null,
+        "sub_categories": [
+            {
+                "id": "01macvnedqk1ggy59xd957jxjb",
+                "name": "aqa8040509aa12e Tools",
+                "slug": "aqa8040509aa12e",
+                "parent_id": "01macvne4k8cy6xbnysvhggvwz",
+                "sub_categories": [
+                    
+                ]
+            }
+        ]
+    }
+]

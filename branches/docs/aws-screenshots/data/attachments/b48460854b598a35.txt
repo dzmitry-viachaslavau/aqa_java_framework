@@ -1,0 +1,16 @@
+PUT http://localhost:8091/carts/01macvps0x2an92sj8kav1m174/product/quantity
+HTTP/1.1 404 Not Found
+Time: 71 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 17:52:05 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Cart doesn't exist"
+}

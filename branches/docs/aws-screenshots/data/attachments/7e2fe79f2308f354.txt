@@ -1,0 +1,16 @@
+PUT http://localhost:8091/categories/01macvp6t9dgkbg8dfx28ewgdc
+HTTP/1.1 409 Conflict
+Time: 70 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 17:51:46 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "Duplicate Entry"
+}

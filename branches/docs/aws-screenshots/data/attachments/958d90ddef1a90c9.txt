@@ -1,0 +1,43 @@
+POST http://localhost:8091/products
+HTTP/1.1 201 Created
+Time: 91 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 17:52:08 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "name": "aqac4e6e8bdbad6 Hammer",
+    "description": "Product created by an API test",
+    "price": 29.88,
+    "is_location_offer": false,
+    "is_rental": false,
+    "id": "01macvpx6q0kbb2srwrv0htwe3",
+    "in_stock": null,
+    "is_eco_friendly": false,
+    "product_image": {
+        "id": "01MACVM0WWEXZ046MVJTP3ZJSV",
+        "by_name": "Helinton Fantin",
+        "by_url": "https://unsplash.com/@fantin",
+        "source_name": "Unsplash",
+        "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+        "file_name": "pliers01.avif",
+        "title": "Combination pliers"
+    },
+    "category": {
+        "id": "01MACVM0WRGMD6WT5NV1ARQCD3",
+        "name": "Pliers",
+        "slug": "pliers",
+        "parent_id": "01MACVM0WM9ZNRGYB5PDBYYR95"
+    },
+    "brand": {
+        "id": "01macvpwkmf2fdvr2krnx93zf2",
+        "name": "aqaabcb19e509e6 Tools",
+        "slug": "aqaabcb19e509e6"
+    }
+}
