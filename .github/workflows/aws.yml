@@ -21,7 +21,7 @@ jobs:
     env:
       AWS_ACCESS_KEY_ID: test # LocalStack accepts any keys
       AWS_SECRET_ACCESS_KEY: test
-      AWS_DEFAULT_REGION: eu-central-1
+      AWS_DEFAULT_REGION: eu-north-1
       AWS_ENDPOINT_URL: http://localhost:4566 # aws CLI and tflocal send requests here
       RUN_ID: ci-${{ github.run_id }}-${{ github.run_attempt }}
       SPRINT: sprint5 # images of the Toolshop stand
