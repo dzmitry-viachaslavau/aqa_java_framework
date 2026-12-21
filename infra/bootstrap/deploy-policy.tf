@@ -45,6 +45,11 @@ data "aws_iam_policy_document" "github_deploy" {
     resources = ["*"]
   }
   statement {
+    sid       = "EventSourceMappingTags" # default_tags; the mapping gets a random UUID, not the "<prefix>-" name
+    actions   = ["lambda:TagResource", "lambda:UntagResource", "lambda:ListTags"]
+    resources = ["arn:aws:lambda:${local.arn_tail}:event-source-mapping:*"]
+  }
+  statement {
     sid       = "LogGroups"
     actions   = ["logs:*"]
     resources = ["arn:aws:logs:${local.arn_tail}:log-group:/aws/lambda/${local.prefix}-*"]
@@ -61,6 +66,11 @@ data "aws_iam_policy_document" "github_deploy" {
       "arn:aws:states:${local.arn_tail}:stateMachine:${local.prefix}-*",
       "arn:aws:states:${local.arn_tail}:execution:${local.prefix}-*:*",
     ]
+  }
+  statement {
+    sid       = "ValidateStateMachine" # terraform plan checks the definition before the state machine exists
+    actions   = ["states:ValidateStateMachineDefinition"]
+    resources = ["*"]
   }
   statement {
     sid     = "AlarmsAndDashboard"
