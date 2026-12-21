@@ -532,6 +532,19 @@ flowchart LR
 6. A `Choice` state fails the execution if any test failed or was aborted, so the run is red in the console
    and in GitHub Actions.
 
+A green run of the state machine in the AWS console:
+
+<p align="center">
+  <img src="media/screenshots/aws-step-functions.png" width="600" alt="Step Functions graph of a green test run">
+</p>
+
+The CloudWatch dashboard after the run: pass rate, failed and broken tests, run duration, parser errors and
+DLQ depth. Metrics are grouped by hour, and only the API suite runs in AWS, so the `ui` series is empty:
+
+<p align="center">
+  <img src="media/screenshots/aws-cloudwatch-dashboard.png" width="900" alt="CloudWatch dashboard aqa-test-runs">
+</p>
+
 ### Two workflows
 
 | Workflow | When | Where | What it checks |
