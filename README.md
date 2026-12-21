@@ -66,7 +66,8 @@ the application in every job and runs on every pull request.
 - **Tests own their data.** A test creates what it needs through the API and cleans up after itself; UI
   tests get their preconditions (a customer, a placed order) through the API instead of clicking through the UI.
 - **Parallel by class.** JUnit 5 runs classes concurrently and methods of one class in order, with a fixed
-  thread count tuned per job (4 for API; UI runs in one recorded Chrome container).
+  thread count tuned per job (4 for API; UI runs in one recorded Chrome container, or 4 at a time in
+  Selenium Grid on Kubernetes, a Chrome pod with its own video per session).
 - **Flaky tests are visible, not hidden.** Surefire reruns a failed test once and reports a pass on rerun
   as *flaky*; a test that still fails turns the job and the pull request check red, with the names of the
   failed tests in the job summary. CI never retries a whole job.
@@ -163,11 +164,12 @@ src/lambda                         TestRunnerHandler: the API tests as a Lambda 
 aws-lambda/                        results-parser Lambda (own Maven project): Allure results → summary.json + CloudWatch
 infra/terraform/                   the AWS stack: S3, SQS, Lambdas, Step Functions (statemachine/), CloudWatch, SNS
 infra/bootstrap/                   one-time account setup: state bucket, GitHub OIDC, deploy role, permissions boundary
-ci/                                compose overrides of the CI stand (amd64 web image, performance build)
+ci/                                compose overrides of the CI stand (amd64 web image, performance build), kind cluster config
+k8s/grid/                          Helm values of Selenium Grid: shared values.yaml + values-kind.yaml (CI)
 .github/workflows/ci.yml           pipeline: compile → test → report → publish
 .github/workflows/aws.yml          AWS stack in LocalStack on pull requests
 .github/workflows/aws-deploy.yml   AWS stack in a real account, by hand (run / deploy / destroy)
-.github/actions/                   composite actions: toolshop-stand, video-browser, run-tests
+.github/actions/                   composite actions: toolshop-stand, video-browser, kind-grid, run-tests
 monitoring/                        Grafana data source and the "Test metrics" dashboard
 docker-compose.monitoring.yml      InfluxDB 2 + Grafana for test metrics
 docker-compose.video.yml           Chrome in Docker with per-session video recording
@@ -451,8 +453,9 @@ The workflow [`ci.yml`](.github/workflows/ci.yml) runs on every pull request to 
 | `scope` | `api + ui`, `api`, `ui`, `perf` | which test jobs run; `perf` runs only the Gatling smoke |
 | `suite` | `all`, `smoke`, `regression` | JUnit tag filter |
 | `env` | `local`, `public` | own stand in every job, or smoke tests against the public demo site |
+| `browser` | `docker`, `kind-grid` | where `test-ui` opens Chrome: one container on the runner, or [Selenium Grid in Kubernetes](#️-selenium-grid-in-kubernetes-kind) |
 
-A pull request or a push has no inputs and runs `api + ui`, `all`, `local`.
+A pull request or a push has no inputs and runs `api + ui`, `all`, `local`, `docker`.
 
 ### Pipeline
 
@@ -464,7 +467,8 @@ flowchart LR
 
 - `test-api` and `test-ui` each start their own Toolshop stand with Docker Compose on the runner, run with
   their own parallelism and publish JUnit XML (a check run on the pull request) and Allure results.
-  `test-ui` runs Chrome in a container and records a video of every session.
+  `test-ui` runs Chrome in a container and records a video of every session, or, with `browser: kind-grid`,
+  in Selenium Grid in a kind cluster (see below).
 - `test-db` runs the `@Db` checks on a throwaway stand from Testcontainers (MariaDB + Toolshop API), the
   same way as on a laptop with `-Dtestcontainers=true`; it needs no DB credentials in the secrets.
 - `allure-report` merges the results of all jobs and keeps the history of each branch between runs in the
@@ -488,6 +492,38 @@ flowchart LR
 | Allure report of any run | run summary → artifact `allure-report` → `index.html` |
 | Failed tests | check runs **Test report (test-…)** and the job summary on the run or the pull request |
 | Gatling report | run summary → artifact `gatling-report` |
+
+## ☸️ Selenium Grid in Kubernetes (kind)
+
+With `browser: kind-grid` the `test-ui` job runs the UI tests in Selenium Grid inside a
+[kind](https://kind.sigs.k8s.io/) cluster on the runner. Nothing runs on a laptop: the cluster lives only
+as long as the job.
+
+```mermaid
+flowchart LR
+  tests["JUnit (4 threads)"] -- "localhost:4444" --> hub["Selenium Hub<br/>(NodePort)"]
+  hub --> keda["KEDA ScaledJob"]
+  keda --> pod1["Chrome pod<br/>+ video + stand-proxy"] & pod2["Chrome pod<br/>+ video + stand-proxy"]
+  pod1 & pod2 -- "localhost:4200 / 8091 → runner" --> stand["Toolshop stand<br/>(Docker Compose)"]
+  pod1 & pod2 -- "/videos" --> videos["VIDEO_DIR → Allure"]
+```
+
+- The Grid is the official Helm chart `docker-selenium/selenium-grid`, pinned to a chart version, with
+  [`k8s/grid/values.yaml`](k8s/grid/values.yaml) (shared by every cluster) and
+  [`values-kind.yaml`](k8s/grid/values-kind.yaml) (what is specific to kind in CI). An EKS run will add its
+  own `values-eks.yaml` on top of the same chart.
+- **KEDA** starts Chrome pods while sessions wait in the queue (up to 4) and removes them afterwards. In kind a
+  pod serves up to 5 sessions before it drains, because starting a pod (~20 s) costs more than most UI tests.
+  Every session still gets a fresh browser profile and its own video.
+- **The stand stays on the runner.** The UI opens `localhost:4200` and calls the API on `localhost:8091`,
+  but `localhost` in a pod is the pod itself. A native sidecar (`stand-proxy`, socat) forwards both ports of
+  the pod to the runner, so tests, URLs and the stand are the same as with the Docker browser.
+- **Videos:** each pod has its own recorder; its folder is a `hostPath` that kind mounts from the runner's
+  `VIDEO_DIR`, where the Allure extension finds the video of a failed test by session id.
+- The composite action [`kind-grid`](.github/actions/kind-grid/action.yml) creates the cluster
+  ([`ci/kind-config.yaml`](ci/kind-config.yaml) maps the Hub to `localhost:4444`), pre-pulls the node images,
+  installs the chart and waits for the Hub. `DriverFactory` needs no change: it already speaks to a remote
+  Selenium through `REMOTE_URL`.
 
 ## ☁️ Serverless test infrastructure in AWS
 
@@ -591,6 +627,8 @@ Why the framework is built the way it is, and what each choice costs.
 | **`run.json` marker** as the trigger | the parser starts once, when all suites are done, not on each of hundreds of result files | the marker must be written last; Step Functions does that |
 | **Tests inside a Lambda** instead of a container on ECS | no cluster to run, pay per run; the same JUnit tests, no rewrite | 15-minute limit and a 53 MB package deployed through S3; long or UI suites do not fit |
 | **LocalStack on every pull request**, real AWS by hand | infra changes are tested for free and without credentials; the real account sees only reviewed code | LocalStack differs in details (e.g. how `s3:putObject` stores a body), so the parser handles both; ECR is not in the LocalStack Hobby plan, so the Lambdas are zip packages |
+| **Selenium Grid in kind** for CI, the default browser still a Docker container | the Helm chart and values are tested for free on every run and move to EKS unchanged; parallel UI tests with a browser pod and a video per session | the cluster adds ~2 minutes to the job, so for 13 UI tests it is not faster than one container yet; it pays off as the UI suite grows |
+| **Stand outside the cluster, socat sidecar in the browser pod** | the same stand action as every other job, and no change to tests or to the Angular build, which calls the API on `localhost:8091` | one extra container per browser pod; the runner's IP on the kind network is looked up at install time |
 | **Terraform state in S3 with a lock file** | no DynamoDB table to pay for and manage (`use_lockfile`, Terraform 1.10+) | the bootstrap stack keeps local state, since it creates the bucket |
 
 ## 🐞 Bugs found in Toolshop

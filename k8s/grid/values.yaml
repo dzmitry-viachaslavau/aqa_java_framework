@@ -1,0 +1,43 @@
+# Selenium Grid (chart docker-selenium/selenium-grid) shared by every cluster: kind in CI and, later, EKS.
+# Cluster-specific settings (how the Grid is exposed, where videos go, how Chrome reaches the stand) live in
+# values-<cluster>.yaml, passed after this file.
+
+# Hub mode: one pod with router, distributor and session queue. Enough for a few parallel sessions;
+# isolated components only pay off on a large Grid.
+isolateComponents: false
+
+# the stand is reached through the Hub service directly, no ingress controller in the cluster
+ingress:
+  enabled: false
+
+# KEDA is installed with the chart and starts a Chrome pod per queued session (ScaledJob):
+# every test gets a clean browser, and no pod is running while the queue is empty
+autoscaling:
+  enabled: true
+  scalingType: job
+  scaledOptions:
+    minReplicaCount: 0
+    maxReplicaCount: 4
+    pollingInterval: 5
+
+chromeNode:
+  enabled: true
+  # sized so that 4 Chrome pods, the stand and the cluster fit on one runner (4 vCPU, 16 GB)
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+  # /dev/shm of a pod is 64 MB by default, Chrome crashes on heavy pages without more
+  dshmVolumeSizeLimit: 2Gi
+
+firefoxNode:
+  enabled: false
+edgeNode:
+  enabled: false
+
+# one recorder per Chrome pod; the file is named after the session id, which AllureFailureExtension looks for
+videoRecorder:
+  enabled: true

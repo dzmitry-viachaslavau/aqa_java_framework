@@ -46,7 +46,14 @@ public class BasePage {
   }
 
   /**
-   * Waits until the field is visible, clears it and types the text.
+   * Waits until the field is visible, clears it and types the text, until the field holds exactly
+   * that text.
+   *
+   * <p>A form may rewrite a field right after it was typed: an autofill or a lookup that answers
+   * late (the billing address fills in the street from the postal code). The text then ends up
+   * doubled or replaced. So the value is read back after typing and the field is typed again until
+   * it matches; a field that already holds the text is left alone. A field that never keeps the
+   * text fails the wait with a timeout.
    *
    * <p>Not for {@code input[type=file]}: clearing a file input can fail, send the path directly.
    *
@@ -57,8 +64,14 @@ public class BasePage {
   protected void fill(By locator, String text) {
     WebElement field =
         wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-    field.clear();
-    field.sendKeys(text);
+    wait.until(d -> {
+      if (text.equals(field.getDomProperty("value"))) {
+        return true;
+      }
+      field.clear();
+      field.sendKeys(text);
+      return text.equals(field.getDomProperty("value"));
+    });
   }
 
   /**

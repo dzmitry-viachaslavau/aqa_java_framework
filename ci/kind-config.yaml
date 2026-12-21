@@ -1,0 +1,15 @@
+# kind cluster for the UI tests in Selenium Grid (GitHub Actions only).
+# The workflow replaces __VIDEO_DIR__ with the absolute path of the job's VIDEO_DIR before kind create.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # Hub NodePort (k8s/grid/values-kind.yaml) -> localhost:4444 of the runner
+      - containerPort: 31444
+        hostPort: 4444
+        listenAddress: 127.0.0.1
+    extraMounts:
+      # videos of the recorders -> VIDEO_DIR of the runner, read by AllureFailureExtension
+      - hostPath: __VIDEO_DIR__
+        containerPath: /videos
