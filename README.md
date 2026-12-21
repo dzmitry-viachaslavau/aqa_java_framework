@@ -537,7 +537,7 @@ flowchart LR
 | Workflow | When | Where | What it checks |
 | --- | --- | --- | --- |
 | [`aws.yml`](.github/workflows/aws.yml) | every pull request that touches `infra/`, `aws-lambda/`, `src/lambda/` | LocalStack in the GitHub runner, `tflocal` | `terraform fmt` and `validate`, apply, the S3 → SQS → parser chain on fixed fixtures (exact counts), a full Step Functions run against a Toolshop stand on the same runner |
-| [`aws-deploy.yml`](.github/workflows/aws-deploy.yml) | by hand: `run`, `deploy` or `destroy` | a real AWS account, `eu-central-1` | the same Terraform with remote state in S3; the smoke suite runs against the public Toolshop; `run` destroys the stack at the end, even after a failure |
+| [`aws-deploy.yml`](.github/workflows/aws-deploy.yml) | by hand: `run`, `deploy` or `destroy` | a real AWS account, `eu-north-1` | the same Terraform with remote state in S3; the smoke suite runs against the public Toolshop; `run` destroys the stack at the end, even after a failure |
 
 The Terraform code is the same in both: LocalStack differs only by `tflocal` endpoints, `x86_64` Lambdas
 (the runner is x86; AWS uses `arm64` Graviton, about 20% cheaper) and local state.

@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 40
     environment: aws # the deploy role trusts only jobs of this environment
     env:
-      AWS_REGION: eu-central-1
+      AWS_REGION: eu-north-1
       RUN_ID: gh-${{ github.run_id }}-${{ github.run_attempt }}
       TAGS: ${{ inputs.tags }} # through env, not ${{ }} in scripts: it is user input
     defaults:
