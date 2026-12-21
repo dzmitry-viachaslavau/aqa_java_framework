@@ -10,9 +10,11 @@ variable "name_prefix" {
 }
 
 variable "github_repo" {
-  description = "owner/name of the repository whose workflow may assume the deploy role"
+  # GitHub puts the numeric ids into the "sub" claim of repositories created after 2026-07-15:
+  # a new owner of a recycled name can't get the role. Ids: https://api.github.com/repos/<owner>/<name>
+  description = "owner@owner-id/name@repo-id of the repository whose workflow may assume the deploy role"
   type        = string
-  default     = "dzmitry-viachaslavau/aqa_java_framework"
+  default     = "dzmitry-viachaslavau@45482457/aqa_java_framework@1482442897"
 }
 
 variable "github_environment" {
