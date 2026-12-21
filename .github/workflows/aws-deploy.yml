@@ -118,6 +118,7 @@ jobs:
         id: run
         if: inputs.action != 'destroy'
         run: |
+          echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           bucket=$(terraform output -raw results_bucket)
           input=$(jq -nc --arg run "$RUN_ID" --arg tags "$TAGS" '{runId: $run, suites: [{suite: "smoke", tags: $tags}]}')
           arn=$(aws stepfunctions start-execution --state-machine-arn "$(terraform output -raw test_run_state_machine)" \
@@ -139,11 +140,21 @@ jobs:
           test "$status" = SUCCEEDED
           jq -e '.total > 0 and .failed == 0 and .broken == 0' /tmp/summary.json
 
+      # data points of this run, not list-metrics: a new metric appears in that list up to 15 minutes later
       - name: Metrics in CloudWatch
         if: inputs.action != 'destroy'
+        env:
+          STARTED: ${{ steps.run.outputs.started }}
         run: |
-          aws cloudwatch list-metrics --namespace AQA/TestRuns --metric-name PassRate \
-            --query 'Metrics[].Dimensions[].Value' --output text | grep -qw api
+          for i in $(seq 1 30); do
+            rate=$(aws cloudwatch get-metric-statistics --namespace AQA/TestRuns --metric-name PassRate \
+              --dimensions Name=Suite,Value=api --start-time "$STARTED" --end-time "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+              --period 60 --statistics Minimum --query 'Datapoints[0].Minimum' --output text)
+            [ "$rate" != None ] && break
+            sleep 6
+          done
+          echo "PassRate: $rate"
+          test "$rate" != None
 
       # Allure results of the run, before destroy removes the bucket
       - name: Download results
