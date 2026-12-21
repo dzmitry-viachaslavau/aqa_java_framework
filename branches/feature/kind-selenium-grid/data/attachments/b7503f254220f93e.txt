@@ -1,0 +1,18 @@
+POST http://localhost:8091/messages/01madc3jak4h1e5cp0a3h5hw2p/reply
+HTTP/1.1 422 Unprocessable Content
+Time: 27 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 22:38:41 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": [
+        "The message field is required."
+    ]
+}

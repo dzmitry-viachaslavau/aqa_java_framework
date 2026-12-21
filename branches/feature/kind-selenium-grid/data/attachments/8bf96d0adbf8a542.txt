@@ -1,0 +1,87 @@
+GET http://localhost:8091/categories/tree?by_category_slug=hand-tools
+HTTP/1.1 200 OK
+Time: 35 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 21 Dec 2026 22:37:49 GMT
+ETag: "68aaf3a418016e51c7b2de5ecc90f76f"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01MADC0WVHJ6E8BEB1DNQ272SR",
+        "name": "Hand Tools",
+        "slug": "hand-tools",
+        "parent_id": null,
+        "sub_categories": [
+            {
+                "id": "01MADC0WVK7Y23HKVDAZRF7DH6",
+                "name": "Hammer",
+                "slug": "hammer",
+                "parent_id": "01MADC0WVHJ6E8BEB1DNQ272SR",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MADC0WVK7Y23HKVDAZRF7DH7",
+                "name": "Hand Saw",
+                "slug": "hand-saw",
+                "parent_id": "01MADC0WVHJ6E8BEB1DNQ272SR",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MADC0WVK7Y23HKVDAZRF7DH8",
+                "name": "Wrench",
+                "slug": "wrench",
+                "parent_id": "01MADC0WVHJ6E8BEB1DNQ272SR",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MADC0WVK7Y23HKVDAZRF7DH9",
+                "name": "Screwdriver",
+                "slug": "screwdriver",
+                "parent_id": "01MADC0WVHJ6E8BEB1DNQ272SR",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MADC0WVK7Y23HKVDAZRF7DHA",
+                "name": "Pliers",
+                "slug": "pliers",
+                "parent_id": "01MADC0WVHJ6E8BEB1DNQ272SR",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MADC0WVK7Y23HKVDAZRF7DHB",
+                "name": "Chisels",
+                "slug": "chisels",
+                "parent_id": "01MADC0WVHJ6E8BEB1DNQ272SR",
+                "sub_categories": [
+                    
+                ]
+            },
+            {
+                "id": "01MADC0WVK7Y23HKVDAZRF7DHC",
+                "name": "Measures",
+                "slug": "measures",
+                "parent_id": "01MADC0WVHJ6E8BEB1DNQ272SR",
+                "sub_categories": [
+                    
+                ]
+            }
+        ]
+    }
+]
