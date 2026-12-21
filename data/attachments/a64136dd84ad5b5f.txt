@@ -1,0 +1,31 @@
+GET http://localhost:8091/categories/tree/01madc2pwfj8a0eh40zwfmh2hz
+HTTP/1.1 200 OK
+Time: 82 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Mon, 21 Dec 2026 22:38:13 GMT
+ETag: "1fa7b6cb490e3a163aac9f1561f69456"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01madc2pwfj8a0eh40zwfmh2hz",
+    "name": "aqabc1d1b1a4521 Tools",
+    "slug": "aqabc1d1b1a4521",
+    "parent_id": null,
+    "sub_categories": [
+        {
+            "id": "01madc2q4n8vsxr26t8wph34ps",
+            "name": "aqae7f9b204bbb7 Tools",
+            "slug": "aqae7f9b204bbb7",
+            "parent_id": "01madc2pwfj8a0eh40zwfmh2hz",
+            "sub_categories": [
+                
+            ]
+        }
+    ]
+}

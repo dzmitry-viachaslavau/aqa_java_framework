@@ -1,0 +1,17 @@
+DELETE http://localhost:8091/products/01madc3prg4nfq9f7a709s2y05
+HTTP/1.1 409 Conflict
+Time: 18 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 22:38:58 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "success": false,
+    "message": "Seems like this product is used elsewhere."
+}

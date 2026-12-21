@@ -1,0 +1,18 @@
+PATCH http://localhost:8091/products/01madc3aynvdksdpg95sftvc91
+HTTP/1.1 422 Unprocessable Content
+Time: 28 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 22:38:33 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "name": [
+        "The name must not contain subscript/superscript characters."
+    ]
+}

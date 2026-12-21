@@ -1,0 +1,155 @@
+GET http://localhost:8091/users?page=1
+HTTP/1.1 200 OK
+Time: 146 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 22:38:01 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01MADC0WGARTTNN6MRPEN8AB5M",
+            "provider": null,
+            "first_name": "Jane",
+            "last_name": "Doe",
+            "phone": null,
+            "dob": "1980-02-02",
+            "email": "customer@practicesoftwaretesting.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-21 22:37:13",
+            "address": {
+                "street": "Test street 98",
+                "house_number": null,
+                "city": "Vienna",
+                "state": null,
+                "country": "Austria",
+                "postal_code": null
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        },
+        {
+            "id": "01MADC0WHQK0R0Z5D7K4XGRHE5",
+            "provider": null,
+            "first_name": "Jack",
+            "last_name": "Howe",
+            "phone": null,
+            "dob": "1980-03-03",
+            "email": "customer2@practicesoftwaretesting.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-21 22:37:13",
+            "address": {
+                "street": "Test street 654",
+                "house_number": null,
+                "city": "Frankfurt",
+                "state": null,
+                "country": "Germany",
+                "postal_code": null
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        },
+        {
+            "id": "01MADC0WK4B3MY4B7DB0HF4B0J",
+            "provider": null,
+            "first_name": "Bob",
+            "last_name": "Smith",
+            "phone": null,
+            "dob": "1985-05-05",
+            "email": "customer3@practicesoftwaretesting.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-21 22:37:13",
+            "address": {
+                "street": "Test street 200",
+                "house_number": null,
+                "city": "London",
+                "state": null,
+                "country": "United Kingdom",
+                "postal_code": null
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        },
+        {
+            "id": "01madc25p215k3xwfjhqqxmtkj",
+            "provider": null,
+            "first_name": "David",
+            "last_name": "Miller",
+            "phone": "0987654321",
+            "dob": "1998-06-05",
+            "email": "user-a7003e4c-5dea-4089-a676-88e4cbf1a001@example.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-21 22:37:55",
+            "address": {
+                "street": "Main street",
+                "house_number": "12",
+                "city": "Vienna",
+                "state": "Vienna",
+                "country": "AT",
+                "postal_code": "1010"
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        },
+        {
+            "id": "01madc2b6gev5q4z0bg64vf82t",
+            "provider": null,
+            "first_name": "David",
+            "last_name": "Miller",
+            "phone": "0987654321",
+            "dob": "2005-10-29",
+            "email": "user-2f52d406-d932-41dd-9034-d3a9e6234e7b@example.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-21 22:38:00",
+            "address": {
+                "street": "Main street",
+                "house_number": "12",
+                "city": "Vienna",
+                "state": "Vienna",
+                "country": "AT",
+                "postal_code": "1010"
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        },
+        {
+            "id": "01madc2bx8h3wwc1q6w2bsp6np",
+            "provider": null,
+            "first_name": "Michael",
+            "last_name": "Wagner",
+            "phone": "0987654321",
+            "dob": "1956-07-08",
+            "email": "user-9798f5cf-b102-4d2d-8421-ae3f63946115@example.com",
+            "totp_enabled": false,
+            "created_at": "2026-12-21 22:38:01",
+            "address": {
+                "street": "Main street",
+                "house_number": "12",
+                "city": "Vienna",
+                "state": "Vienna",
+                "country": "AT",
+                "postal_code": "1010"
+            },
+            "enabled": true,
+            "role": "user",
+            "failed_login_attempts": 0
+        }
+    ],
+    "from": 1,
+    "last_page": 1,
+    "per_page": 15,
+    "to": 6,
+    "total": 6
+}
