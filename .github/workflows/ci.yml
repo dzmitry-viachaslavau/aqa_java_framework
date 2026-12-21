@@ -24,6 +24,13 @@ on:
         type: choice
         default: local
         options: [local, public]
+      browser:
+        description: >-
+          Where the UI tests open Chrome (docker = one Chrome container on the runner, tests one at a time;
+          kind-grid = Selenium Grid in a kind cluster, a Chrome pod per test, 4 at a time)
+        type: choice
+        default: docker
+        options: [docker, kind-grid]
   push:
     branches: [main]
   pull_request:
@@ -49,6 +56,7 @@ jobs:
       scope: ${{ steps.inputs.outputs.scope }}
       suite: ${{ steps.inputs.outputs.suite }}
       env: ${{ steps.inputs.outputs.env }}
+      browser: ${{ steps.inputs.outputs.browser }}
     steps:
       - id: inputs
         name: Resolve inputs
@@ -56,13 +64,15 @@ jobs:
           SCOPE: ${{ inputs.scope || 'api + ui' }}
           SUITE: ${{ inputs.suite || 'all' }}
           TARGET_ENV: ${{ inputs.env || 'local' }}
+          BROWSER: ${{ inputs.browser || 'docker' }}
         run: |
           {
             echo "scope=$SCOPE"
             echo "suite=$SUITE"
             echo "env=$TARGET_ENV"
+            echo "browser=$BROWSER"
           } >> "$GITHUB_OUTPUT"
-          echo "scope=$SCOPE, suite=$SUITE, env=$TARGET_ENV" >> "$GITHUB_STEP_SUMMARY"
+          echo "scope=$SCOPE, suite=$SUITE, env=$TARGET_ENV, browser=$BROWSER" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
         with:
@@ -239,19 +249,29 @@ jobs:
           fi
           printf '%s\n' "$DOTENV" > .env
       - uses: ./.github/actions/toolshop-stand
-      - uses: ./.github/actions/video-browser
+      - if: needs.compile.outputs.browser == 'docker'
+        uses: ./.github/actions/video-browser
+      - if: needs.compile.outputs.browser == 'kind-grid'
+        uses: ./.github/actions/kind-grid
       - uses: ./.github/actions/run-tests
         with:
           test-type: ui
           suite: ${{ needs.compile.outputs.suite }}
-          # one Chrome container with one recorded screen: two tests at a time would end up in one video
-          parallelism: "1"
+          # docker: one Chrome container with one recorded screen, two tests at a time would end up in one video;
+          # kind-grid: every session gets its own Chrome pod and recorder (maxReplicaCount of k8s/grid/values.yaml)
+          parallelism: ${{ needs.compile.outputs.browser == 'kind-grid' && '4' || '1' }}
       - name: Stand and browser logs
         if: failure()
         run: |
           (cd /tmp/toolshop && docker compose $STAND_FILES ps && docker compose $STAND_FILES logs --tail=50) || true
           docker logs --tail=50 chrome || true
           docker logs --tail=50 chrome_video || true
+      - name: Grid logs
+        if: failure() && needs.compile.outputs.browser == 'kind-grid'
+        run: |
+          kubectl -n selenium get pods,jobs,scaledjobs -o wide || true
+          kubectl -n selenium get events --sort-by=.lastTimestamp | tail -40 || true
+          kubectl -n selenium logs deploy/selenium-grid-selenium-hub --tail=100 || true
       - name: Test report
         if: always()
         uses: mikepenz/action-junit-report@v6

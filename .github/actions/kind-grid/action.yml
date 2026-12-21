@@ -1,0 +1,76 @@
+name: Selenium Grid in kind
+description: >-
+  Alternative to video-browser: creates a kind cluster on the runner and installs Selenium Grid with the
+  official Helm chart (k8s/grid/values.yaml + values-kind.yaml). KEDA starts one Chrome pod with its own video
+  recorder per session, so UI tests can run in parallel. The Hub is on localhost:4444 (REMOTE_URL of the job),
+  videos land in VIDEO_DIR, and Chrome reaches the stand of the runner through the stand-proxy sidecar.
+  Needs a running stand (toolshop-stand) only when the tests start, not for the cluster itself.
+inputs:
+  kind-version:
+    description: kind release
+    required: false
+    default: v0.33.0
+  chart-version:
+    description: Version of the docker-selenium/selenium-grid chart
+    required: false
+    default: 0.66.0
+  node-images:
+    description: >-
+      Images pulled into the cluster before the tests, so the first sessions do not wait for them
+      (the Chrome node and the recorder of the chart version above)
+    required: false
+    default: selenium/node-chrome:4.55.0-20261212 selenium/video:ffmpeg-9.0.3-20261212 alpine/socat:1.8.1.3
+runs:
+  using: composite
+  steps:
+    - name: Create the kind cluster
+      shell: bash
+      env:
+        KIND_VERSION: ${{ inputs.kind-version }}
+      run: |
+        mkdir -p "$VIDEO_DIR"
+        # the recorders run as a non-root user: let them write into the folder created by the job
+        chmod 777 "$VIDEO_DIR"
+        curl -fsSLo /usr/local/bin/kind --retry 5 \
+          "https://github.com/kubernetes-sigs/kind/releases/download/$KIND_VERSION/kind-linux-amd64"
+        chmod +x /usr/local/bin/kind
+        sed "s#__VIDEO_DIR__#$VIDEO_DIR#" ci/kind-config.yaml > "$RUNNER_TEMP/kind-config.yaml"
+        kind create cluster --name grid --config "$RUNNER_TEMP/kind-config.yaml" --wait 2m
+
+    - name: Pre-pull the node images into the cluster
+      shell: bash
+      env:
+        IMAGES: ${{ inputs.node-images }}
+      run: |
+        for image in $IMAGES; do
+          docker exec grid-control-plane crictl pull "docker.io/$image" > /dev/null &
+        done
+        wait
+
+    - name: Install Selenium Grid
+      shell: bash
+      env:
+        CHART_VERSION: ${{ inputs.chart-version }}
+      run: |
+        # the runner as seen from the pods: the IPv4 gateway of the docker network "kind"
+        stand_host=$(docker network inspect kind \
+          -f '{{range .IPAM.Config}}{{.Gateway}} {{end}}' | tr ' ' '\n' | grep -m1 -E '^[0-9.]+$')
+        echo "Stand host for the pods: $stand_host"
+        helm repo add docker-selenium https://www.selenium.dev/docker-selenium
+        helm upgrade --install selenium-grid docker-selenium/selenium-grid \
+          --version "$CHART_VERSION" \
+          --namespace selenium --create-namespace \
+          -f k8s/grid/values.yaml -f k8s/grid/values-kind.yaml \
+          --set-string "chromeNode.initContainers[0].env[0].value=$stand_host" \
+          --wait --timeout 10m
+
+    - name: Wait until the Hub is ready
+      shell: bash
+      run: |
+        # /status says "not ready" while KEDA keeps 0 Chrome pods, so the Hub's own readiness is checked
+        n=0
+        until curl -sf http://localhost:4444/readyz > /dev/null; do
+          n=$((n+1)); [ "$n" -ge 60 ] && exit 1
+          sleep 2
+        done
+        kubectl -n selenium get pods,scaledjobs

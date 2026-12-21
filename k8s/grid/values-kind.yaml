@@ -1,0 +1,45 @@
+# Selenium Grid in kind on a GitHub Actions runner. Used with values.yaml:
+#   helm upgrade --install selenium-grid docker-selenium/selenium-grid \
+#     -f k8s/grid/values.yaml -f k8s/grid/values-kind.yaml --set-string chromeNode.initContainers[0].env[0].value=<runner IP>
+
+# The Hub on a fixed NodePort; ci/kind-config.yaml maps it to localhost:4444 of the runner,
+# so REMOTE_URL is the same as with the Chrome container of the docker variant.
+hub:
+  serviceType: NodePort
+  nodePort: 31444
+
+chromeNode:
+  # The stand runs on the runner (docker compose), outside the cluster. The UI opens localhost:4200 and
+  # calls the API on localhost:8091, but localhost of a pod is the pod itself. A native sidecar (an init
+  # container with restartPolicy Always) forwards both ports of the pod's localhost to the runner, so the
+  # tests and the stand need no change. Being a native sidecar, it stops with Chrome and lets the Job finish.
+  initContainers:
+    - name: stand-proxy
+      image: alpine/socat:1.8.1.3
+      restartPolicy: Always
+      env:
+        # IP of the runner as seen from the kind network (its gateway), set by the workflow
+        - name: STAND_HOST
+          value: ""
+      command: ["sh", "-c"]
+      args:
+        - >-
+          socat TCP-LISTEN:4200,bind=127.0.0.1,fork,reuseaddr TCP:$STAND_HOST:4200 &
+          socat TCP-LISTEN:8091,bind=127.0.0.1,fork,reuseaddr TCP:$STAND_HOST:8091 &
+          wait
+      resources:
+        requests:
+          cpu: 50m
+          memory: 16Mi
+        limits:
+          cpu: 200m
+          memory: 64Mi
+
+videoRecorder:
+  # /videos of the kind node is the runner's VIDEO_DIR (extraMounts of ci/kind-config.yaml),
+  # so the videos land where the tests look for them
+  extraVolumes:
+    - name: videos
+      hostPath:
+        path: /videos
+        type: DirectoryOrCreate
