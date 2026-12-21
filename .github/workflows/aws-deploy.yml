@@ -132,8 +132,15 @@ jobs:
           done
           aws stepfunctions describe-execution --execution-arn "$arn" --query '{status: status, output: output, error: error, cause: cause}'
 
-          for i in $(seq 1 40); do
+          # S3 may drop events for a few minutes after a notification is created, and the bucket is new in every
+          # run. No summary in 30 s: write the marker again, that sends a new event (the parser can repeat a run)
+          marker="s3://$bucket/runs/$RUN_ID/run.json"
+          for i in $(seq 1 100); do
             aws s3 cp "s3://$bucket/runs/$RUN_ID/summary.json" /tmp/summary.json 2>/dev/null && break
+            if [ $((i % 10)) = 0 ]; then
+              echo "No summary.json yet, sending run.json again"
+              aws s3 cp "$marker" /tmp/run.json && aws s3 cp /tmp/run.json "$marker" || true
+            fi
             sleep 3
           done
           cat /tmp/summary.json
