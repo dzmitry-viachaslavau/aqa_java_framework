@@ -1,0 +1,70 @@
+GET http://localhost:8091/invoices/search?q=INV-2026000006
+HTTP/1.1 200 OK
+Time: 40 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 16:58:12 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01macrm40kpp87s4hqz1g90ngn",
+            "user_id": "01macrkphxw4n8ndchrs75sdxf",
+            "invoice_number": "INV-2026000006",
+            "invoice_date": "2026-12-21 16:58:11",
+            "status": "AWAITING_FULFILLMENT",
+            "total": 498.85,
+            "subtotal": 498.85,
+            "billing_street": "Studzienna",
+            "billing_city": "Mokrzyska",
+            "billing_state": "lubuskie",
+            "billing_country": "PL",
+            "billing_postal_code": "54-610",
+            "additional_discount_percentage": null,
+            "additional_discount_amount": 0,
+            "invoicelines": [
+                {
+                    "id": "01macrm40r3h4zcf9mgjmtmdx7",
+                    "invoice_id": "01macrm40kpp87s4hqz1g90ngn",
+                    "product_id": "01macrkpy4bkzyf7c1hsf87w97",
+                    "unit_price": 99.77,
+                    "quantity": 5,
+                    "discount_percentage": null,
+                    "discounted_price": null,
+                    "product": {
+                        "id": "01macrkpy4bkzyf7c1hsf87w97",
+                        "name": "aqa55d14710344e Hammer",
+                        "price": 99.77,
+                        "co2_rating": null,
+                        "in_stock": false,
+                        "is_eco_friendly": false,
+                        "product_image": {
+                            "id": "01MACRG62KVGJ170NMCPFCPS73",
+                            "by_name": "Helinton Fantin",
+                            "by_url": "https://unsplash.com/@fantin",
+                            "source_name": "Unsplash",
+                            "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                            "file_name": "pliers01.avif",
+                            "title": "Combination pliers"
+                        }
+                    }
+                }
+            ],
+            "payment": {
+                "payment_method": "cash-on-delivery"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 1,
+    "per_page": 15,
+    "to": 1,
+    "total": 1
+}

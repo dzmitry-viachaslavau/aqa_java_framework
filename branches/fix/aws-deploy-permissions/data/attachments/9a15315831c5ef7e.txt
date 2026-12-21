@@ -1,0 +1,21 @@
+POST http://localhost:8091/carts/01macrjzv8f2f9v4xfyt5c42fe
+HTTP/1.1 422 Unprocessable Content
+Time: 21 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 16:57:35 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The quantity field must be at least 1.",
+    "errors": {
+        "quantity": [
+            "The quantity field must be at least 1."
+        ]
+    }
+}

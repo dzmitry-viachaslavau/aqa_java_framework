@@ -1,0 +1,39 @@
+GET http://localhost:8091/carts/01macrjy5rgrpjq9g83r3r0tp4
+HTTP/1.1 200 OK
+Time: 43 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Mon, 21 Dec 2026 16:57:33 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01macrjy5rgrpjq9g83r3r0tp4",
+    "additional_discount_percentage": null,
+    "lat": 10,
+    "lng": 10,
+    "cart_items": [
+        {
+            "id": "01macrjyh9v4jehq6p66cthkga",
+            "quantity": 1,
+            "discount_percentage": 0,
+            "cart_id": "01macrjy5rgrpjq9g83r3r0tp4",
+            "product_id": "01macrjyf2gs3fnt7db4mbxpdv",
+            "product": {
+                "id": "01macrjyf2gs3fnt7db4mbxpdv",
+                "name": "aqaf240c9f69ecc Hammer",
+                "description": "Product created by an API test",
+                "price": 70.43,
+                "is_location_offer": false,
+                "is_rental": false,
+                "co2_rating": null,
+                "in_stock": false,
+                "is_eco_friendly": false
+            }
+        }
+    ]
+}
