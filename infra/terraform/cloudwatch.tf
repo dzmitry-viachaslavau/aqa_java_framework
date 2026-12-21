@@ -61,12 +61,13 @@ resource "aws_cloudwatch_dashboard" "runs" {
       {
         type = "metric", x = 12, y = 0, width = 12, height = 6
         properties = {
+          # metrics: not flatten(): it is recursive and would turn the list of metrics into a list of strings
           title   = "Failed + broken tests"
           region  = var.region
           stat    = "Sum"
           period  = 3600
           view    = "bar"
-          metrics = flatten([for s in local.suites : [[local.metrics_namespace, "Failed", "Suite", s], [local.metrics_namespace, "Broken", "Suite", s]]])
+          metrics = concat([for s in local.suites : [local.metrics_namespace, "Failed", "Suite", s]], [for s in local.suites : [local.metrics_namespace, "Broken", "Suite", s]])
         }
       },
       {
