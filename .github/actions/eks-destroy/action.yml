@@ -1,0 +1,87 @@
+name: Destroy the EKS stack
+description: >-
+  Removes everything infra/eks created and proves that no cluster is left. Also cleans up after a run that was
+  cancelled in the middle of terraform apply. Needs AWS credentials and Terraform. Only one job may work with the
+  stack at a time (concurrency group of the workflow).
+inputs:
+  state-bucket:
+    description: S3 bucket of the Terraform state
+    required: true
+  min-age-hours:
+    description: Do nothing when the cluster is younger than this (for the scheduled check)
+    required: false
+    default: "0"
+runs:
+  using: composite
+  steps:
+    - name: Is there anything to destroy
+      id: check
+      shell: bash
+      env:
+        MIN_AGE_HOURS: ${{ inputs.min-age-hours }}
+      run: |
+        needed=true
+        if [ "$MIN_AGE_HOURS" -gt 0 ]; then
+          clusters=$(aws eks list-clusters --query "clusters[?@=='aqa-grid']" --output text)
+          if [ -z "$clusters" ]; then
+            echo "No cluster is running"
+            needed=false
+          else
+            created=$(aws eks describe-cluster --name aqa-grid --query cluster.createdAt --output text)
+            age=$(( ($(date +%s) - $(date -d "$created" +%s)) / 3600 ))
+            echo "Cluster aqa-grid is $age h old"
+            if [ "$age" -lt "$MIN_AGE_HOURS" ]; then
+              needed=false
+            else
+              echo "::warning::Cluster aqa-grid was left running for $age h, destroying it"
+            fi
+          fi
+        fi
+        echo "needed=$needed" >> "$GITHUB_OUTPUT"
+
+    - name: Terraform destroy
+      if: steps.check.outputs.needed == 'true'
+      shell: bash
+      working-directory: infra/eks
+      env:
+        BUCKET: ${{ inputs.state-bucket }}
+      run: |
+        # a cancelled apply can leave its lock; the concurrency group guarantees that nobody else holds it
+        aws s3 rm "s3://$BUCKET/aqa/eks.tfstate.tflock" || true
+        printf 'terraform {\n  backend "s3" {}\n}\n' > backend_override.tf
+        terraform init -input=false \
+          -backend-config="bucket=$BUCKET" -backend-config="key=aqa/eks.tfstate" \
+          -backend-config="region=$AWS_REGION" -backend-config="use_lockfile=true"
+        if ! timeout 25m terraform destroy -auto-approve -input=false; then
+          echo "::warning::First destroy failed, removing leftover network interfaces and trying again"
+          aws s3 rm "s3://$BUCKET/aqa/eks.tfstate.tflock" || true
+          for eni in $(aws ec2 describe-network-interfaces \
+            --filters Name=tag:cluster.k8s.amazonaws.com/name,Values=aqa-grid Name=status,Values=available \
+            --query 'NetworkInterfaces[].NetworkInterfaceId' --output text); do
+            aws ec2 delete-network-interface --network-interface-id "$eni" || true
+          done
+          terraform destroy -auto-approve -input=false || echo "failed=true" >> "$GITHUB_ENV"
+        fi
+
+    # The state can miss a cluster when apply was killed while creating it. The cluster costs money by the hour,
+    # so it is looked up by name in the account, not in the state.
+    - name: No cluster is left
+      if: always() && steps.check.outputs.needed == 'true'
+      shell: bash
+      run: |
+        if [ -n "$(aws eks list-clusters --query "clusters[?@=='aqa-grid']" --output text)" ]; then
+          echo "::warning::The cluster is still there, deleting it without Terraform"
+          aws eks wait cluster-active --name aqa-grid || true
+          for group in $(aws eks list-nodegroups --cluster-name aqa-grid --query 'nodegroups[]' --output text); do
+            aws eks delete-nodegroup --cluster-name aqa-grid --nodegroup-name "$group" > /dev/null || true
+            aws eks wait nodegroup-deleted --cluster-name aqa-grid --nodegroup-name "$group"
+          done
+          aws eks delete-cluster --name aqa-grid > /dev/null || true
+          aws eks wait cluster-deleted --name aqa-grid
+        fi
+        vpcs=$(aws ec2 describe-vpcs --filters Name=tag:Name,Values=aqa-grid --query 'Vpcs[].VpcId' --output text)
+        if [ -n "$vpcs" ] || [ "${failed:-}" = true ]; then
+          echo "::error::The cluster is gone, but something of the stack is left (free of charge): VPC ${vpcs:-none}. See the destroy log"
+          exit 1
+        fi
+        echo "Nothing is left of the EKS stack" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,229 @@
+name: EKS Grid
+
+# UI tests in Selenium Grid on a real EKS cluster that lives only for the run: Terraform (infra/eks) -> the Toolshop
+# stand and the Grid in the cluster -> tests from the runner -> destroy. About 0.30 USD per run; a forgotten cluster
+# would cost about 0.42 USD per hour, so destroy is a job of its own and a schedule checks for leftovers.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "run = create, test, destroy; deploy = create and test, keep the cluster (for 2 to 8 hours); destroy = remove it"
+        type: choice
+        options: [run, deploy, destroy]
+        default: run
+      suite:
+        description: Which UI tests to run
+        type: choice
+        options: [all, smoke, regression]
+        default: all
+  schedule:
+    - cron: "17 */6 * * *" # destroys a cluster older than 2 hours
+
+permissions:
+  contents: read
+  id-token: write # the OIDC token that AWS exchanges for temporary credentials
+
+# one state, one cluster: never two runs at once
+concurrency:
+  group: eks-grid
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-north-1
+  CLUSTER: aqa-grid
+
+jobs:
+  test:
+    name: UI tests in EKS
+    if: github.event_name != 'schedule' && inputs.action != 'destroy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55 # the AWS credentials of the job live for 1 hour
+    environment: aws # the deploy role trusts only jobs of this environment
+    permissions:
+      contents: read
+      id-token: write
+      checks: write
+    env:
+      MAVEN_CLI_OPTS: -B --no-transfer-progress
+      CONTAINER_MODE: "true"
+      REMOTE_URL: http://localhost:4444
+      VIDEO_DIR: ${{ github.workspace }}/target/videos
+      CHART_VERSION: 0.66.0 # the same as in the kind-grid action
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Write .env (accounts of the stand)
+        env:
+          DOTENV: ${{ secrets.DOTENV_FILE }}
+        run: |
+          if [ -z "$DOTENV" ]; then
+            echo "::error::Secret DOTENV_FILE is not set: it must hold the .env of the local stand"
+            exit 1
+          fi
+          printf '%s\n' "$DOTENV" > .env
+
+      # everything that can fail for free fails before the cluster exists
+      - name: Compile the tests
+        run: mvn $MAVEN_CLI_OPTS test-compile
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: aqa-eks-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Check the vCPU limit of the account
+        run: |
+          limit=$(aws service-quotas get-service-quota --service-code ec2 --quota-code L-1216C47A \
+            --query Quota.Value --output text)
+          echo "On-demand vCPU limit: $limit, needed: 6"
+          if [ "${limit%.*}" -lt 6 ]; then
+            echo "::error::The account may run only $limit vCPUs, the cluster needs 6: request an increase of the EC2 quota L-1216C47A"
+            exit 1
+          fi
+
+      # AWS keeps this role once per account, it is free and stays after destroy. EKS could create it itself, but it
+      # first asks for the missing role by its bare name, which the deploy role (limited to the full path) may not read.
+      - name: Service role of the node groups
+        run: |
+          role=AWSServiceRoleForAmazonEKSNodegroup
+          aws iam get-role --role-name "$role" --query Role.Arn --output text 2> /dev/null \
+            || aws iam create-service-linked-role --aws-service-name eks-nodegroup.amazonaws.com --query Role.Arn --output text
+          # a new role is not visible everywhere at once
+          n=0
+          until aws iam get-role --role-name "$role" > /dev/null; do
+            n=$((n+1)); [ "$n" -ge 12 ] && exit 1
+            sleep 5
+          done
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Create the cluster
+        working-directory: infra/eks
+        env:
+          BUCKET: ${{ vars.TF_STATE_BUCKET }}
+        run: |
+          printf 'terraform {\n  backend "s3" {}\n}\n' > backend_override.tf
+          terraform init -input=false \
+            -backend-config="bucket=$BUCKET" -backend-config="key=aqa/eks.tfstate" \
+            -backend-config="region=$AWS_REGION" -backend-config="use_lockfile=true"
+          terraform apply -auto-approve -input=false
+          echo "VIDEOS_BUCKET=$(terraform output -raw videos_bucket)" >> "$GITHUB_ENV"
+
+      - name: Connect kubectl
+        run: |
+          aws eks update-kubeconfig --name "$CLUSTER"
+          kubectl get nodes -o wide
+
+      # before the stand: the Chrome image (1.5 GB) is pulled by the first pods while the stand starts
+      - name: Install Selenium Grid
+        run: |
+          helm repo add docker-selenium https://www.selenium.dev/docker-selenium
+          helm upgrade --install selenium-grid docker-selenium/selenium-grid \
+            --version "$CHART_VERSION" --namespace selenium --create-namespace \
+            -f k8s/grid/values.yaml -f k8s/grid/values-eks.yaml \
+            --set-string "videoRecorder.uploader.destinationPrefix=s3://$VIDEOS_BUCKET/videos" \
+            --wait --timeout 10m
+
+      - uses: ./.github/actions/k8s-stand
+
+      # The Hub and the API stay private: the runner reaches them through the Kubernetes API. The loop reopens a
+      # tunnel that broke. The videos come the other way, from S3, within the 30 s the Allure extension waits.
+      - name: Open tunnels and follow the videos
+        run: |
+          mkdir -p "$VIDEO_DIR"
+          tunnel() {
+            nohup bash -c "while true; do kubectl -n $1 port-forward svc/$2 $3; sleep 1; done" \
+              > "$RUNNER_TEMP/tunnel-$2.log" 2>&1 &
+          }
+          tunnel selenium selenium-grid-selenium-hub 4444:4444
+          tunnel toolshop web 8091:8091
+          nohup bash -c "while true; do aws s3 sync --only-show-errors s3://$VIDEOS_BUCKET/videos '$VIDEO_DIR'; sleep 3; done" \
+            > "$RUNNER_TEMP/videos.log" 2>&1 &
+          for url in http://localhost:4444/readyz http://localhost:8091/status; do
+            n=0
+            until curl -sf "$url" > /dev/null; do
+              n=$((n+1)); [ "$n" -ge 60 ] && { echo "::error::$url does not answer"; exit 1; }
+              sleep 2
+            done
+            echo "$url answers"
+          done
+
+      - uses: ./.github/actions/run-tests
+        with:
+          test-type: ui
+          suite: ${{ inputs.suite || 'all' }}
+          parallelism: "4" # maxReplicaCount of k8s/grid/values.yaml
+
+      # the last recorders finish after the last test; without the loop no half-copied file gets into the artifact
+      - name: Collect the remaining videos
+        if: always() && env.VIDEOS_BUCKET != ''
+        run: |
+          sleep 10
+          pkill -f "s3 sync" || true
+          rm -f "$VIDEO_DIR"/*.mp4.*
+          aws s3 sync --only-show-errors "s3://$VIDEOS_BUCKET/videos" "$VIDEO_DIR"
+          echo "Videos: $(find "$VIDEO_DIR" -name '*.mp4' | wc -l)"
+
+      - name: Cluster and tunnel logs
+        if: failure()
+        run: |
+          kubectl get pods -A -o wide || true
+          kubectl get events -A --sort-by=.lastTimestamp | tail -60 || true
+          kubectl -n selenium logs deployment/selenium-grid-selenium-hub --tail=100 || true
+          kubectl -n toolshop logs deployment/laravel-api -c laravel-api --tail=50 || true
+          kubectl -n toolshop logs deployment/angular-ui --tail=30 || true
+          for log in "$RUNNER_TEMP"/tunnel-*.log "$RUNNER_TEMP/videos.log"; do echo "== $log"; tail -n 30 "$log" || true; done
+
+      - name: Test report
+        if: always()
+        uses: mikepenz/action-junit-report@v6
+        with:
+          report_paths: target/surefire-reports/TEST-*.xml
+          check_name: Test report (EKS)
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-eks-ui
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            target/surefire-reports/
+            target/allure-results/
+            target/videos/
+
+  # A separate job: it also runs when the tests failed, timed out or were cancelled
+  destroy:
+    name: Destroy the cluster
+    needs: test
+    if: always() && inputs.action != 'deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    environment: aws
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: aqa-eks-destroy-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - uses: ./.github/actions/eks-destroy
+        with:
+          state-bucket: ${{ vars.TF_STATE_BUCKET }}
+          min-age-hours: ${{ github.event_name == 'schedule' && '2' || '0' }}
