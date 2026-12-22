@@ -1,0 +1,20 @@
+# The stand for one test run (EKS): the database lives as long as its pod, so the cluster needs no storage class
+# and no CSI driver, and there is no volume to leave behind.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+patches:
+  - target:
+      kind: StatefulSet
+      name: mariadb
+    patch: |-
+      - op: remove
+        path: /spec/volumeClaimTemplates
+      - op: add
+        path: /spec/template/spec/volumes
+        value:
+          - name: data
+            emptyDir: {}

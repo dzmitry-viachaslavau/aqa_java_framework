@@ -31,16 +31,30 @@ spec:
         app.kubernetes.io/name: laravel-api
         app.kubernetes.io/part-of: toolshop
     spec:
+      # without it Kubernetes sets REDIS_PORT=tcp://... (service "redis") and Laravel reads it as its own variable
+      enableServiceLinks: false
+      # The API and the cron container work on one copy of the application, as with the laravel-app-code volume of
+      # docker compose: the PDF of an invoice is written by cron and read by the API, and config:clear is for both
+      initContainers:
+        - name: copy-code
+          image: testsmith/practice-software-testing-sprint5-api
+          command: ["sh", "-c", "cp -a /var/www/. /code/"]
+          volumeMounts:
+            - name: code
+              mountPath: /code
       containers:
         - name: laravel-api
           image: testsmith/practice-software-testing-sprint5-api
           ports:
             - name: fastcgi
               containerPort: 9000
+          volumeMounts:
+            - name: code
+              mountPath: /var/www
           envFrom:
             - configMapRef:
                 name: api-config
-          env:
+          env: &db-env
             - name: DB_DATABASE
               valueFrom:
                 secretKeyRef:
@@ -73,3 +87,30 @@ spec:
               memory: 128Mi
             limits:
               memory: 512Mi
+        # PDFs of the invoices: the same loop as the cron service of ci/stand-amd64.compose.yml (see there why it is
+        # not the Laravel scheduler). It fails and repeats until the database is seeded.
+        - name: cron
+          image: testsmith/practice-software-testing-sprint5-api
+          workingDir: /var/www
+          command: ["sh", "-c"]
+          args:
+            - >-
+              while true; do php artisan queue:clear --force; php artisan invoice:generate;
+              for i in 1 2 3 4; do php artisan queue:work --stop-when-empty --max-time=15 --tries=1 & done; wait;
+              sleep 2; done
+          volumeMounts:
+            - name: code
+              mountPath: /var/www
+          envFrom:
+            - configMapRef:
+                name: api-config
+          env: *db-env
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+      volumes:
+        - name: code
+          emptyDir: {}

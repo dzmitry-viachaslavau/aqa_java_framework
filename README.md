@@ -163,13 +163,16 @@ src/perf
 src/lambda                         TestRunnerHandler: the API tests as a Lambda (-Plambda), assembly of the zip
 aws-lambda/                        results-parser Lambda (own Maven project): Allure results → summary.json + CloudWatch
 infra/terraform/                   the AWS stack: S3, SQS, Lambdas, Step Functions (statemachine/), CloudWatch, SNS
+infra/eks/                         short-lived EKS cluster for Selenium Grid: VPC, nodes, IAM roles, video bucket
 infra/bootstrap/                   one-time account setup: state bucket, GitHub OIDC, deploy role, permissions boundary
 ci/                                compose overrides of the CI stand (amd64 web image, performance build), kind cluster config
-k8s/grid/                          Helm values of Selenium Grid: shared values.yaml + values-kind.yaml (CI)
+k8s/grid/                          Helm values of Selenium Grid: shared values.yaml + values-kind.yaml (CI) + values-eks.yaml
+k8s/base, k8s/overlays/ci          the Toolshop stand in Kubernetes (Kustomize)
 .github/workflows/ci.yml           pipeline: compile → test → report → publish
 .github/workflows/aws.yml          AWS stack in LocalStack on pull requests
 .github/workflows/aws-deploy.yml   AWS stack in a real account, by hand (run / deploy / destroy)
-.github/actions/                   composite actions: toolshop-stand, video-browser, kind-grid, run-tests
+.github/workflows/eks-grid.yml     UI tests in Selenium Grid on EKS, by hand (run / deploy / destroy) + scheduled cleanup
+.github/actions/                   composite actions: toolshop-stand, k8s-stand, video-browser, kind-grid, eks-destroy, run-tests
 monitoring/                        Grafana data source and the "Test metrics" dashboard
 docker-compose.monitoring.yml      InfluxDB 2 + Grafana for test metrics
 docker-compose.video.yml           Chrome in Docker with per-session video recording
@@ -510,8 +513,8 @@ flowchart LR
 
 - The Grid is the official Helm chart `docker-selenium/selenium-grid`, pinned to a chart version, with
   [`k8s/grid/values.yaml`](k8s/grid/values.yaml) (shared by every cluster) and
-  [`values-kind.yaml`](k8s/grid/values-kind.yaml) (what is specific to kind in CI). An EKS run will add its
-  own `values-eks.yaml` on top of the same chart.
+  [`values-kind.yaml`](k8s/grid/values-kind.yaml) (what is specific to kind in CI). EKS adds its own
+  `values-eks.yaml` on top of the same chart (see below).
 - **KEDA** starts Chrome pods while sessions wait in the queue (up to 4) and removes them afterwards. In kind a
   pod serves up to 5 sessions before it drains, because starting a pod (~20 s) costs more than most UI tests.
   Every session still gets a fresh browser profile and its own video.
@@ -524,6 +527,41 @@ flowchart LR
   ([`ci/kind-config.yaml`](ci/kind-config.yaml) maps the Hub to `localhost:4444`), pre-pulls the node images,
   installs the chart and waits for the Hub. `DriverFactory` needs no change: it already speaks to a remote
   Selenium through `REMOTE_URL`.
+
+## 🚢 Selenium Grid on EKS
+
+[`eks-grid.yml`](.github/workflows/eks-grid.yml) runs the same UI tests in the same Helm chart, but on a real
+Amazon EKS cluster that exists only for the run: create, test, destroy. It is started by hand.
+
+```mermaid
+flowchart LR
+  subgraph runner["GitHub runner"]
+    tests["JUnit (4 threads)"]
+    videodir["VIDEO_DIR → Allure"]
+  end
+  subgraph eks["EKS cluster (Terraform, infra/eks)"]
+    hub["Selenium Hub"] --> pods["Chrome pods (KEDA)<br/>+ recorder + stand-proxy"]
+    pods --> stand["Toolshop stand:<br/>UI, nginx, API, MariaDB, Redis"]
+  end
+  tests -- "kubectl port-forward" --> hub
+  tests -- "kubectl port-forward" --> stand
+  pods -- "Pod Identity" --> s3["S3: videos"] --> videodir
+```
+
+- **Terraform** ([`infra/eks`](infra/eks)): a VPC with public subnets, the cluster, 3 nodes `m7i-flex.large`,
+  a bucket for videos. It has its own state, apart from the serverless stack.
+- **The stand runs in the cluster** ([`k8s/base`](k8s/base) with the overlay [`k8s/overlays/ci`](k8s/overlays/ci)):
+  pods cannot reach the runner, and the public Toolshop must not get the data the full UI suite creates.
+- **Nothing is exposed.** There is no load balancer: the runner reaches the Hub and the API through
+  `kubectl port-forward`, authenticated by IAM.
+- **No keys in the cluster.** The recorders upload videos to S3 with the role of their service account (EKS Pod
+  Identity); the nodes have no access to the bucket.
+- **Time:** about 30 minutes, of which the tests take 2: AWS needs 11-13 minutes to create the cluster and as
+  much to delete it.
+- **Cost:** about 0.30 USD per run (control plane 0.10 USD/h, nodes about 0.10 USD/h each). A forgotten cluster
+  would cost about 10 USD a day, so `destroy` is a separate job that also runs after a failure, a timeout or a
+  cancel, looks for the cluster by name even if the state lost it, and every 6 hours a scheduled run removes a
+  cluster older than 2 hours.
 
 ## ☁️ Serverless test infrastructure in AWS
 
@@ -629,6 +667,8 @@ Why the framework is built the way it is, and what each choice costs.
 | **LocalStack on every pull request**, real AWS by hand | infra changes are tested for free and without credentials; the real account sees only reviewed code | LocalStack differs in details (e.g. how `s3:putObject` stores a body), so the parser handles both; ECR is not in the LocalStack Hobby plan, so the Lambdas are zip packages |
 | **Selenium Grid in kind** for CI, the default browser still a Docker container | the Helm chart and values are tested for free on every run and move to EKS unchanged; parallel UI tests with a browser pod and a video per session | the cluster adds ~2 minutes to the job, so for 13 UI tests it is not faster than one container yet; it pays off as the UI suite grows |
 | **Stand outside the cluster, socat sidecar in the browser pod** | the same stand action as every other job, and no change to tests or to the Angular build, which calls the API on `localhost:8091` | one extra container per browser pod; the runner's IP on the kind network is looked up at install time |
+| **EKS cluster per run**, the stand inside it | the production-like way to run a Grid, for the price of a coffee per ten runs; no idle cost | creating and deleting the cluster takes longer than the tests, so it is started by hand and kind stays the everyday Grid |
+| **Public subnets and `port-forward`** in EKS instead of NAT and a load balancer | cheaper, faster to create, and the Hub is never on the internet | tests go through the Kubernetes API, which is fine for a few sessions, not for hundreds |
 | **Terraform state in S3 with a lock file** | no DynamoDB table to pay for and manage (`use_lockfile`, Terraform 1.10+) | the bootstrap stack keeps local state, since it creates the bucket |
 
 ## 🐞 Bugs found in Toolshop
