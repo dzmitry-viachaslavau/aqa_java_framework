@@ -1,0 +1,30 @@
+POST http://localhost:8091/users/register
+HTTP/1.1 201 Created
+Time: 297 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Tue, 22 Dec 2026 00:34:52 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "first_name": "Anna",
+    "last_name": "Miller",
+    "phone": "0987654321",
+    "dob": "1979-12-26",
+    "email": "user-2e554cf4-a7a7-47c7-b251-ea0d73952419@example.com",
+    "id": "01madjram47chpks3kzznxe89g",
+    "created_at": "2026-12-22 00:34:52",
+    "address": {
+        "street": "Main street",
+        "house_number": "12",
+        "city": "Vienna",
+        "state": "Vienna",
+        "country": "AT",
+        "postal_code": "1010"
+    }
+}

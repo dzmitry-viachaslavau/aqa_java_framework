@@ -1,0 +1,18 @@
+PATCH http://localhost:8091/invoices/01madjs4x8n4x3ew4nmm811mk3
+HTTP/1.1 422 Unprocessable Content
+Time: 14 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Tue, 22 Dec 2026 00:35:19 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "billing_city": [
+        "The billing city field must not be greater than 40 characters."
+    ]
+}

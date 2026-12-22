@@ -1,0 +1,18 @@
+PUT http://localhost:8091/brands/01madjr6gyjqw0j10e0f04pz3f
+HTTP/1.1 422 Unprocessable Content
+Time: 41 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Tue, 22 Dec 2026 00:34:48 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "name": [
+        "The name field must be a string."
+    ]
+}
