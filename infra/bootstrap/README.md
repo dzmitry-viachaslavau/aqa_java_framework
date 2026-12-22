@@ -8,7 +8,9 @@ with a short-lived IAM Identity Center session: nobody (GitHub included) holds l
 | S3 bucket `aqa-tf-state-<account>` | Remote state of `infra/terraform` (versioned, lock file in the bucket, no DynamoDB) |
 | OIDC provider `token.actions.githubusercontent.com` | GitHub Actions jobs exchange their OIDC token for 1-hour AWS credentials |
 | Role `aqa-github-deploy` | Assumed only by jobs of this repository in the GitHub environment `aws` |
-| Policy `aqa-service-boundary` | Permissions boundary of every role the workflow creates |
+| Policy `aqa-service-boundary` | Permissions boundary of every role of `infra/terraform` |
+| Policy `aqa-github-deploy-eks` | Extra rights of the deploy role for `infra/eks`: the cluster `aqa-grid`, its network, roles and video bucket |
+| Policy `aqa-eks-boundary` | Permissions boundary of every role of `infra/eks`: no `RunInstances`, no IAM |
 
 ## Least privilege
 
@@ -18,6 +20,9 @@ the state machine need them), which is the usual way to escalate privileges, so:
 - a role can be created or get an inline policy only with the `aqa-service-boundary` boundary: whatever
   policy the workflow writes, the role can't do more than read/write test results, consume the queue,
   publish metrics, write logs and invoke `aqa-*` functions;
+- roles of the EKS cluster need other rights, so they have a boundary of their own, `aqa-eks-boundary`, and only
+  four AWS managed policies can be attached to them;
+- network resources are changed and deleted only if they carry the `Project` tag that Terraform sets on creation;
 - the deploy role can't change itself (explicit deny).
 
 ## Apply
