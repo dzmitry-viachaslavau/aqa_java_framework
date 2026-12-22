@@ -42,6 +42,8 @@ public class LoginPage extends BasePage {
    */
   private static final By SIGN_IN_LINK = By.cssSelector("[data-test='nav-sign-in']");
 
+  private static final By REGISTER_LINK = By.cssSelector("[data-test='register-link']");
+
   /**
    * Opens the login page and waits until the email field is visible.
    *
@@ -153,5 +155,11 @@ public class LoginPage extends BasePage {
   @Step("Check that the 'Sign in' link is displayed")
   public boolean isSignInLinkDisplayed() {
     return wait.until(ExpectedConditions.visibilityOfElementLocated(SIGN_IN_LINK)).isDisplayed();
+  }
+
+  @Step("")
+  public RegisterPage proceedToRegister() {
+    wait.until(ExpectedConditions.visibilityOfElementLocated(REGISTER_LINK)).click();
+    return new RegisterPage();
   }
 }
