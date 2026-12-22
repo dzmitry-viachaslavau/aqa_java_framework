@@ -1,0 +1,33 @@
+GET http://localhost:8091/categories/search?q=aqad82333b363c6
+HTTP/1.1 200 OK
+Time: 91 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Tue, 22 Dec 2026 00:32:41 GMT
+ETag: "762b6b70f354c58f996b943473d3eaba"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01madjm9m55cccrpchsn0mvd1k",
+        "name": "aqad82333b363c6 Tools",
+        "slug": "aqad82333b363c6",
+        "parent_id": null,
+        "sub_categories": [
+            {
+                "id": "01madjm9yxm7h8aj5ezrbaavn3",
+                "name": "aqac66f3c654ee6 Tools",
+                "slug": "aqac66f3c654ee6",
+                "parent_id": "01madjm9m55cccrpchsn0mvd1k",
+                "sub_categories": [
+                    
+                ]
+            }
+        ]
+    }
+]

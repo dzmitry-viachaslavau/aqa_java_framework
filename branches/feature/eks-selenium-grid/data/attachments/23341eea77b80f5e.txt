@@ -1,0 +1,18 @@
+PUT http://localhost:8091/categories/01madjmy3fptc9k2ht3aevw8xk
+HTTP/1.1 422 Unprocessable Content
+Time: 38 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Tue, 22 Dec 2026 00:33:01 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "name": [
+        "The name field must not be greater than 120 characters."
+    ]
+}

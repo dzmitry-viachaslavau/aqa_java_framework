@@ -1,0 +1,30 @@
+GET http://localhost:8091/products/01madjp1pz0538azdmq187xqpg/specs
+HTTP/1.1 200 OK
+Time: 50 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Tue, 22 Dec 2026 00:33:38 GMT
+ETag: "045cdade87bc29fa74f507804a084609"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01madjp2dca4s66n2ne4afrcr4",
+        "product_id": "01madjp1pz0538azdmq187xqpg",
+        "spec_name": "aqa4f7806f58706 Length",
+        "spec_value": "42",
+        "spec_unit": null
+    },
+    {
+        "id": "01madjp24c1vg3sjmsca0hw953",
+        "product_id": "01madjp1pz0538azdmq187xqpg",
+        "spec_name": "aqac6a9b46074b8 Length",
+        "spec_value": "42",
+        "spec_unit": "mm"
+    }
+]

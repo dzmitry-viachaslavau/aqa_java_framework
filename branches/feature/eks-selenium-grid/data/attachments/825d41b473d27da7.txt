@@ -1,0 +1,18 @@
+PATCH http://localhost:8091/brands/01madjmzf1qyxp5k5tz0rajf9s
+HTTP/1.1 409 Conflict
+Time: 72 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Tue, 22 Dec 2026 00:33:03 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "slug": [
+        "A brand already exists with this slug."
+    ]
+}

@@ -1,0 +1,18 @@
+POST http://localhost:8091/messages/01madjna9rn41tw5qtyks1c43s/attach-file
+HTTP/1.1 400 Bad Request
+Time: 40 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Tue, 22 Dec 2026 00:33:14 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "errors": [
+        "The file extension is incorrect, we only accept txt files."
+    ]
+}
