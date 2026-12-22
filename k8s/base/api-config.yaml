@@ -10,3 +10,7 @@ data:
   DISABLE_LOGGING: "false"
   PHP_OPCACHE_VALIDATE_TIMESTAMPS: "1"
   host: localhost
+  CACHE_DRIVER: redis
+  REDIS_CLIENT: predis
+  REDIS_HOST: redis
+  MAIL_MAILER: log

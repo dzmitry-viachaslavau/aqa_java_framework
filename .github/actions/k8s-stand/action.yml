@@ -1,0 +1,39 @@
+name: Toolshop stand in Kubernetes
+description: >-
+  The same stand as toolshop-stand, but in the cluster of the current kubectl context (k8s/overlays/ci, namespace
+  toolshop): starts it, seeds the database and waits until the API and the UI are ready.
+runs:
+  using: composite
+  steps:
+    - name: Deploy the stand
+      shell: bash
+      run: |
+        # the database lives as long as the cluster, so its password is random and stored nowhere else
+        password=$(openssl rand -hex 16)
+        echo "::add-mask::$password"
+        kubectl apply -f k8s/base/namespace.yaml
+        kubectl -n toolshop create secret generic db \
+          --from-literal=MYSQL_ROOT_PASSWORD="$password" --from-literal=MYSQL_USER=toolshop \
+          --from-literal=MYSQL_PASSWORD="$password" --from-literal=MYSQL_DATABASE=toolshop \
+          --dry-run=client -o yaml | kubectl apply -f -
+        kubectl apply -k k8s/overlays/ci
+
+    - name: Create and seed the database
+      shell: bash
+      run: |
+        kubectl -n toolshop rollout status statefulset/mariadb --timeout=5m
+        kubectl -n toolshop rollout status deployment/laravel-api --timeout=5m
+        # retried: MariaDB answers pings a little before it has created the user
+        n=0
+        until kubectl -n toolshop exec deployment/laravel-api -c laravel-api -- \
+          sh -c 'php artisan config:clear && php artisan migrate:fresh --seed --force'; do
+          n=$((n+1)); [ "$n" -ge 20 ] && exit 1
+          sleep 5
+        done
+
+    - name: Wait for the API and the UI
+      shell: bash
+      run: |
+        kubectl -n toolshop rollout status deployment/web --timeout=3m
+        kubectl -n toolshop rollout status deployment/angular-ui --timeout=6m
+        kubectl -n toolshop get pods -o wide

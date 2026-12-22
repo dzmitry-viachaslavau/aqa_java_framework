@@ -1,0 +1,59 @@
+# The UI is an Angular dev server: it compiles the application at start (about a minute, up to 2 GB of memory).
+# The build calls the API on http://localhost:8091, so a browser needs both ports on its own localhost
+# (stand-proxy of the Chrome pods, k8s/grid/values-*.yaml).
+apiVersion: v1
+kind: Service
+metadata:
+  name: angular-ui
+  labels:
+    app.kubernetes.io/name: angular-ui
+    app.kubernetes.io/part-of: toolshop
+spec:
+  selector:
+    app.kubernetes.io/name: angular-ui
+  ports:
+    - name: http
+      port: 4200
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: angular-ui
+  labels:
+    app.kubernetes.io/name: angular-ui
+    app.kubernetes.io/part-of: toolshop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: angular-ui
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: angular-ui
+        app.kubernetes.io/part-of: toolshop
+    spec:
+      containers:
+        - name: angular-ui
+          image: testsmith/practice-software-testing-sprint5-ui
+          command: ["bash", "-c", "ng serve --host 0.0.0.0 --port 4200"]
+          ports:
+            - name: http
+              containerPort: 4200
+          # the port opens only after the first compilation
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            failureThreshold: 72
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              memory: 3Gi

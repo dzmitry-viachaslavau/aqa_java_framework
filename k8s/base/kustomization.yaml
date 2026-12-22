@@ -8,3 +8,11 @@ resources:
   - api-config.yaml
   - mariadb.yaml
   - laravel-api.yaml
+  - redis.yaml
+  - web.yaml
+  - angular-ui.yaml
+
+configMapGenerator:
+  - name: web-nginx
+    files:
+      - default.conf=nginx.conf

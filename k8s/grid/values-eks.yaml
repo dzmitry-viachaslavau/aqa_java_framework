@@ -1,0 +1,44 @@
+# Selenium Grid in EKS (.github/workflows/eks-grid.yml). Used with values.yaml:
+#   helm upgrade --install selenium-grid docker-selenium/selenium-grid \
+#     -f k8s/grid/values.yaml -f k8s/grid/values-eks.yaml \
+#     --set-string videoRecorder.uploader.destinationPrefix=s3://<videos bucket>/videos
+
+# No load balancer and no NodePort: the tests reach the Hub through kubectl port-forward
+hub:
+  serviceType: ClusterIP
+
+chromeNode:
+  # as in kind: a warm pod is worth more than a fresh one on a cluster that lives half an hour
+  nodeDrainAfterSessionCount: 5
+  # The stand runs in the same cluster (k8s/overlays/ci), but the UI still opens localhost:4200 and calls the API
+  # on localhost:8091: the sidecar forwards both ports of the pod's localhost to the services of the stand.
+  initContainers:
+    - name: stand-proxy
+      image: alpine/socat:1.8.1.3
+      restartPolicy: Always
+      command: ["sh", "-c"]
+      args:
+        - >-
+          socat TCP-LISTEN:4200,bind=127.0.0.1,fork,reuseaddr TCP:angular-ui.toolshop.svc.cluster.local:4200 &
+          socat TCP-LISTEN:8091,bind=127.0.0.1,fork,reuseaddr TCP:web.toolshop.svc.cluster.local:8091 &
+          wait
+      resources:
+        requests:
+          cpu: 50m
+          memory: 16Mi
+        limits:
+          cpu: 200m
+          memory: 64Mi
+
+videoRecorder:
+  # A finished video goes to S3; the workflow copies it to VIDEO_DIR of the runner. No keys here: rclone takes
+  # the credentials of the pod's service account (EKS Pod Identity, infra/eks/iam.tf).
+  uploader:
+    enabled: true
+    destinationPrefix: "" # set by the workflow, the bucket name has the account id
+    secrets:
+      RCLONE_CONFIG_S3_TYPE: s3
+      RCLONE_CONFIG_S3_PROVIDER: AWS
+      RCLONE_CONFIG_S3_ENV_AUTH: "true"
+      RCLONE_CONFIG_S3_REGION: eu-north-1
+      RCLONE_CONFIG_S3_NO_CHECK_BUCKET: "true"
