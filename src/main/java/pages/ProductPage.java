@@ -1,5 +1,7 @@
 package pages;
 
+import config.Config;
+import config.DriverFactory;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -15,6 +17,11 @@ public class ProductPage extends BasePage {
   private static final By INCREASE_QUANTITY = By.cssSelector("[data-test='increase-quantity']");
   private static final By CART_QUANTITY = By.cssSelector("[data-test='cart-quantity']");
   private static final By TOAST_MESSAGE = By.cssSelector("#toast-container .toast-success .toast-message");
+  private static final By ERROR_MESSAGE =
+      By.cssSelector("#toast-container .toast-error .toast-message");
+  private static final By QUANTITY = By.cssSelector("[data-test='quantity']");
+  private static final By OUT_OF_STOCK = By.cssSelector("[data-test='out-of-stock']");
+  private static final By ADD_TO_FAVORITES = By.cssSelector("[data-test='add-to-favorites']");
   private static final By CART = By.cssSelector("[data-test='nav-cart']");
   private static final By PRICE = By.cssSelector("[data-test='unit-price']");
 
@@ -27,6 +34,19 @@ public class ProductPage extends BasePage {
    */
   public ProductPage(String expectedTitle) {
     wait.until(ExpectedConditions.textToBe(PRODUCT_NAME, expectedTitle));
+  }
+
+  /**
+   * Opens the page of a product by its URL, for tests that are not about finding the product.
+   *
+   * @param productId     id of the product
+   * @param expectedTitle product name expected in the page heading
+   * @return the product page
+   */
+  @Step("Open the page of the product '{expectedTitle}'")
+  public static ProductPage open(String productId, String expectedTitle) {
+    DriverFactory.get().get(Config.baseUrl() + "/product/" + productId);
+    return new ProductPage(expectedTitle);
   }
 
   /**
@@ -76,4 +96,55 @@ public class ProductPage extends BasePage {
   public double getProductPrice() {
     return Double.parseDouble(wait.until(ExpectedConditions.visibilityOfElementLocated(PRICE)).getText());
   }
+
+  /**
+   * Reads the message that the product is not available, waiting until it is visible.
+   *
+   * @return message text, e.g. {@code Out of stock}
+   */
+  @Step("Read the out-of-stock message")
+  public String getOutOfStockMessage() {
+    return wait.until(ExpectedConditions.visibilityOfElementLocated(OUT_OF_STOCK)).getText().trim();
   }
+
+  @Step("Check whether the 'Add to cart' button is enabled")
+  public boolean isAddToCartEnabled() {
+    return wait.until(ExpectedConditions.visibilityOfElementLocated(ADD_TO_CART)).isEnabled();
+  }
+
+  @Step("Check whether the quantity field is enabled")
+  public boolean isQuantityEnabled() {
+    return wait.until(ExpectedConditions.visibilityOfElementLocated(QUANTITY)).isEnabled();
+  }
+
+  /**
+   * Clicks "Add to favourites", without assuming the outcome: the page answers with a success or
+   * an error message.
+   *
+   * @return this page, to allow chaining
+   */
+  @Step("Click 'Add to favourites'")
+  public ProductPage addToFavorites() {
+    wait.until(ExpectedConditions.elementToBeClickable(ADD_TO_FAVORITES)).click();
+    return this;
+  }
+
+  /**
+   * Reads the success message and waits until it disappears, because it covers the header.
+   *
+   * @return message text
+   */
+  @Step("Read the success message")
+  public String getSuccessMessage() {
+    String message =
+        wait.until(ExpectedConditions.visibilityOfElementLocated(TOAST_MESSAGE)).getText().trim();
+    wait.until(ExpectedConditions.invisibilityOfElementLocated(TOAST_MESSAGE));
+    return message;
+  }
+
+  @Step("Read the error message")
+  public String getErrorMessage() {
+    return wait.until(ExpectedConditions.visibilityOfElementLocated(ERROR_MESSAGE))
+        .getText().trim();
+  }
+}
