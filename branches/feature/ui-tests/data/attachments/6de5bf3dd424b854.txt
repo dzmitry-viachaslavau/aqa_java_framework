@@ -1,0 +1,16 @@
+POST http://localhost:8091/carts/01majjxg7bw658egf8xs1vzwsb
+HTTP/1.1 400 Bad Request
+Time: 32 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 23 Dec 2026 23:13:54 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "You can only have one Thor Hammer in the cart."
+}

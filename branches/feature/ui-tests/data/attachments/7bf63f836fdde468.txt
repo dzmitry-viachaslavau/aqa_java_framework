@@ -1,0 +1,45 @@
+GET http://localhost:8091/messages/01majjxe7w7a5ewhq5dj2m6c8y
+HTTP/1.1 200 OK
+Time: 26 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 23 Dec 2026 23:13:52 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01majjxe7w7a5ewhq5dj2m6c8y",
+    "user_id": "01majjxe061xvrhkyq9fyxa8yk",
+    "name": null,
+    "email": null,
+    "subject": "AQA aqa4f9a7cccd028",
+    "message": "Message sent by an API test",
+    "status": "NEW",
+    "created_at": "2026-12-23 23:13:52",
+    "user": {
+        "id": "01majjxe061xvrhkyq9fyxa8yk",
+        "provider": null,
+        "first_name": "John",
+        "last_name": "Smith",
+        "phone": "0987654321",
+        "dob": "1972-06-15",
+        "email": "user-c5c6f028-c4b7-442a-9bbd-e1035baef61e@example.com",
+        "totp_enabled": false,
+        "created_at": "2026-12-23 23:13:52",
+        "address": {
+            "street": "Main street",
+            "house_number": "12",
+            "city": "Vienna",
+            "state": "Vienna",
+            "country": "AT",
+            "postal_code": "1010"
+        }
+    },
+    "replies": [
+        
+    ]
+}

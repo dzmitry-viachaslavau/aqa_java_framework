@@ -1,0 +1,21 @@
+PUT http://localhost:8091/invoices/01majjy4r4faqnz7rwr3m9n8wf/status
+HTTP/1.1 422 Unprocessable Content
+Time: 31 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 23 Dec 2026 23:14:15 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The selected status is invalid.",
+    "errors": {
+        "status": [
+            "The selected status is invalid."
+        ]
+    }
+}
