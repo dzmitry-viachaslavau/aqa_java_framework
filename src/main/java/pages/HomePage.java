@@ -2,7 +2,12 @@ package pages;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import pages.model.ProductCard;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 public class HomePage extends BasePage {
 
@@ -10,6 +15,14 @@ public class HomePage extends BasePage {
   private static final By SEARCH_QUERY = By.cssSelector("[data-test='search-query']");
 
   private static final By SEARCH_SUBMIT = By.cssSelector("[data-test='search-submit']");
+
+  private static final By SEARCH_COMPLETED = By.cssSelector("[data-test='search_completed']");
+
+  private static final By PRODUCT_CARD = By.cssSelector("a.card");
+
+  private static final By CARD_NAME = By.cssSelector("[data-test='product-name']");
+
+  private static final By CARD_PRICE = By.cssSelector("[data-test='product-price']");
 
   /**
    * Searches the catalogue for a text and submits the search. The product list is replaced by the
@@ -35,5 +48,24 @@ public class HomePage extends BasePage {
     wait.until(ExpectedConditions.elementToBeClickable(productCard(productTitle))).click();
     wait.until(ExpectedConditions.urlContains("/product"));
     return new ProductPage(productTitle);
+  }
+
+  @Step("Wait for the search results")
+  public HomePage waitForSearchResults() {
+    wait.until(ExpectedConditions.visibilityOfElementLocated(SEARCH_COMPLETED));
+    return this;
+  }
+
+  @Step("Read the product cards")
+  public List<ProductCard> getProductCards() {
+    return driver.findElements(PRODUCT_CARD).stream()
+        .map(HomePage::toProductCard)
+        .toList();
+  }
+
+  private static ProductCard toProductCard(WebElement card) {
+    String name = card.findElement(CARD_NAME).getText().trim();
+    String price = card.findElement(CARD_PRICE).getText().replace("$", "").trim();
+    return new ProductCard(name, new BigDecimal(price));
   }
 }
