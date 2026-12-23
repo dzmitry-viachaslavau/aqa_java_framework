@@ -33,7 +33,6 @@ public class ProductSearchTest extends BaseUITest {
     ProductResponse product = ApiOrders.createProduct();
     createdProductId = product.id();
     String productTitle = product.name();
-    double price = product.price();
     BigDecimal expectedPrice = BigDecimal.valueOf(product.price());
 
     HomePage homePage = new LoginPage()
