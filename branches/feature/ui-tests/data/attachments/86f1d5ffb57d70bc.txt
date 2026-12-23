@@ -1,0 +1,74 @@
+GET http://localhost:8091/invoices/01majjc0ec7e2qrcvd75f150rf
+HTTP/1.1 200 OK
+Time: 69 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 23 Dec 2026 23:04:21 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01majjc0ec7e2qrcvd75f150rf",
+    "invoice_date": "2026-12-23 23:04:21",
+    "additional_discount_percentage": null,
+    "additional_discount_amount": 0,
+    "eco_discount_percentage": 0,
+    "eco_discount_amount": 0,
+    "invoice_number": "INV-2026000037",
+    "billing_street": "AQA aqabc67630e12dd street",
+    "billing_city": "Mittersill",
+    "billing_state": "Vorarlberg",
+    "billing_country": "AT",
+    "billing_postal_code": "1010",
+    "subtotal": 20,
+    "total": 20,
+    "status": "AWAITING_FULFILLMENT",
+    "status_message": null,
+    "created_at": "2026-12-23T23:04:21.000000Z",
+    "user_id": "01majjb7q44v2939c94n2fa4gk",
+    "invoicelines": [
+        {
+            "id": "01majjc0epdfrnxn0aqbcftt48",
+            "invoice_id": "01majjc0ec7e2qrcvd75f150rf",
+            "product_id": "01majjb861yywske894aaays5g",
+            "unit_price": 20,
+            "quantity": 1,
+            "discount_percentage": null,
+            "discounted_price": null,
+            "product": {
+                "id": "01majjb861yywske894aaays5g",
+                "name": "aqab8351ee2f570 Hammer",
+                "description": "Product created by an API test",
+                "price": 20,
+                "co2_rating": null,
+                "is_rental": false,
+                "in_stock": null,
+                "is_eco_friendly": false,
+                "product_image": {
+                    "id": "01MAJJ7MD4H3HGDTYP2PEG5AAV",
+                    "by_name": "Helinton Fantin",
+                    "by_url": "https://unsplash.com/@fantin"
+                },
+                "category": {
+                    "id": "01MAJJ7MD1B4AFEKMH0M7K4DVM",
+                    "name": "Pliers"
+                },
+                "brand": {
+                    "id": "01MAJJ7M51NDVDBSKWXZCK4PBC",
+                    "name": "ForgeFlex Tools"
+                }
+            }
+        }
+    ],
+    "payment": {
+        "payment_method": "gift-card",
+        "payment_details": {
+            "gift_card_number": "ABCD1234EFGH5678",
+            "validation_code": "AB12"
+        }
+    }
+}

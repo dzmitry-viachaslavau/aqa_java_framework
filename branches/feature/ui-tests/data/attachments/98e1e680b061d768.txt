@@ -1,0 +1,33 @@
+GET http://localhost:8091/categories/search?q=aqa18bbd1055cad
+HTTP/1.1 200 OK
+Time: 89 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=120, public
+Date: Wed, 23 Dec 2026 23:02:51 GMT
+ETag: "b687e62d2f4e92a94295a572e43d5bf7"
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+[
+    {
+        "id": "01majj987sbgdbs5anky44w5qk",
+        "name": "aqa18bbd1055cad Tools",
+        "slug": "aqa18bbd1055cad",
+        "parent_id": null,
+        "sub_categories": [
+            {
+                "id": "01majj98kg5vrphv7k1yhj4qh7",
+                "name": "aqa586e91fb7e54 Tools",
+                "slug": "aqa586e91fb7e54",
+                "parent_id": "01majj987sbgdbs5anky44w5qk",
+                "sub_categories": [
+                    
+                ]
+            }
+        ]
+    }
+]
