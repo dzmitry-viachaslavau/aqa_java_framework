@@ -37,7 +37,9 @@ a demo e-commerce application (Angular front end, Laravel REST API)
   <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" height="30" alt="GitHub Actions" title="GitHub Actions">&nbsp;&nbsp;
   <img src="https://img.shields.io/badge/Testcontainers-291A3F?style=for-the-badge&logo=testcontainers&logoColor=white" height="30" alt="Testcontainers" title="Testcontainers">&nbsp;&nbsp;
   <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" height="30" alt="AWS" title="AWS Lambda, Step Functions, S3, SQS, CloudWatch">&nbsp;&nbsp;
-  <img src="https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white" height="30" alt="Terraform" title="Terraform">
+  <img src="https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white" height="30" alt="Terraform" title="Terraform">&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" height="30" alt="Kubernetes" title="Kubernetes: kind and Amazon EKS">&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/Helm-0F1689?style=for-the-badge&logo=helm&logoColor=white" height="30" alt="Helm" title="Helm">
 </p>
 
 ---
@@ -50,12 +52,13 @@ the application in every job and runs on every pull request.
 
 | | |
 | --- | --- |
-| 🔌 **API** | ~330 tests in 35 classes across 15 resources: users, products, carts, invoices, payment, reports... |
+| 🔌 **API** | ~330 test methods (about 550 cases with parameters) in 29 classes across 14 resources: users, products, carts, invoices, payment, reports... |
 | 🥋 **Karate** | readable `.feature` regression and contract checks of `/status`, `/users/login`, `/products`, `/brands`, `/categories` next to REST Assured |
-| 🖥️ **UI** | end-to-end scenarios in Chrome: login, purchase through the checkout, invoice list and details, contact form |
+| 🖥️ **UI** | 25 end-to-end cases in Chrome: registration, login, product search, sorting and brand filter, cart, out-of-stock product, favorites, purchase through the checkout, invoice list and details, contact form |
 | 🚀 **Load** | Gatling simulations: a full customer journey with smoke / load / stress profiles, and probes that find where each endpoint degrades |
-| 📊 **Metrics** | every test result goes to InfluxDB; Grafana shows pass rate, duration and flaky tests over time |
+| 📊 **Metrics** | test results, API response times, Selenium actions and Gatling statistics go to InfluxDB; four Grafana dashboards show pass rate, flaky tests, API latency, UI speed and load results over time |
 | ☁️ **AWS** | the API suite as a serverless pipeline: Step Functions, Lambda, S3, SQS, CloudWatch alarms; Terraform, tested in LocalStack on every pull request, deployed with GitHub OIDC |
+| ☸️ **Kubernetes** | UI tests in Selenium Grid (Helm, KEDA, a browser pod with video per session): in kind on the CI runner, or on an EKS cluster that lives only for the run |
 | ⚙️ **CI** | GitHub Actions on every pull request and by hand, with a choice of scope, suite and environment; isolated stand per job; DB checks on Testcontainers; Allure report on GitHub Pages |
 
 ## ✨ Highlights
@@ -64,14 +67,14 @@ the application in every job and runs on every pull request.
   in Testcontainers for the DB checks) and seeds a fresh database, so jobs share no data and run in
   parallel without stepping on each other.
 - **Tests own their data.** A test creates what it needs through the API and cleans up after itself; UI
-  tests get their preconditions (a customer, a placed order) through the API instead of clicking through the UI.
+  tests get their preconditions (a customer, a product, a placed order) through the API instead of clicking through the UI.
 - **Parallel by class.** JUnit 5 runs classes concurrently and methods of one class in order, with a fixed
   thread count tuned per job (4 for API; UI runs in one recorded Chrome container, or 4 at a time in
   Selenium Grid on Kubernetes, a Chrome pod with its own video per session).
 - **Flaky tests are visible, not hidden.** Surefire reruns a failed test once and reports a pass on rerun
   as *flaky*; a test that still fails turns the job and the pull request check red, with the names of the
   failed tests in the job summary. CI never retries a whole job.
-- **Known bugs are documented, not hidden.** 35 bugs found in Toolshop are kept as skipped tests with the
+- **Known bugs are documented, not hidden.** 34 bugs found in Toolshop are kept as skipped tests with the
   bug as the reason (`@KnownBug`), so the pipeline is green only when nothing new broke.
 - **A failed UI test explains itself.** The Allure report gets a screenshot, the page source and, in CI,
   the video of that browser session.
@@ -117,7 +120,7 @@ flowchart LR
   ui --> api --> db
   apiT & uiT & karT --> allure["Allure report"]
   apiT & uiT & karT --> influx[("InfluxDB → Grafana")]
-  perfT --> gatling["Gatling HTML report"]
+  perfT --> gatling["Gatling HTML report"] --> influx
 ```
 
 ## 🧰 Tech stack in detail
@@ -132,9 +135,10 @@ flowchart LR
 | API, BDD-style | Karate DSL 1.5 (`karate-junit5`), JSON schema matching, `allure-karate` |
 | Load | Gatling 3 Java DSL, gatling-maven-plugin |
 | Reporting | Allure (with history), Gatling HTML report, JUnit XML as GitHub check runs |
-| Test metrics | InfluxDB 2 and Grafana: pass rate, duration and flaky tests over time |
+| Test metrics | InfluxDB and Grafana (Docker locally, Cloud for CI): pass rate, flaky tests, API latency, UI actions and page loads, load test results |
 | CI | GitHub Actions (`workflow_dispatch` inputs, composite actions), Testcontainers, GitHub Pages |
 | Cloud test infra | AWS Lambda (Java 21, arm64), Step Functions (JSONata), S3, SQS + DLQ, CloudWatch, SNS; Terraform, LocalStack, GitHub OIDC |
+| Kubernetes | Selenium Grid Helm chart with KEDA autoscaling, kind in CI, Amazon EKS (Terraform), Kustomize for the stand |
 
 ## 📁 Project structure
 
@@ -143,15 +147,15 @@ src/main/java
 ├── config/        Config (settings from -D / env / .env), DriverFactory (local, headless or remote Chrome)
 ├── api/client/    one client per API resource, built on a shared RequestSpecification
 ├── api/model/     requests/ and responses/ DTOs
-├── pages/         Page Objects: login, product, account, invoices, contact, checkout/ steps, components/
+├── pages/         Page Objects: home, login, registration, product, favorites, account, invoices, contact, checkout/ steps, components/
 ├── db/            DbClient (read-only JDBC + Allure attachments), RowMapper, dao/ with one DAO and row record per table
 ├── helpers/       factories of valid test data (users, products, invoices, payments...)
-└── enums/         payment methods, contact subjects
+└── enums/         payment methods, contact subjects, product sort orders
 src/test/java
 ├── api/           API tests by resource; base/ holds auth tokens and base test classes
-├── ui/            UI tests; support/ creates customers and orders through the API, attaches failure evidence
+├── ui/            UI tests; support/ creates customers, products and orders through the API, attaches failure evidence
 ├── karate/        KarateApiTest: JUnit 5 runner of the Karate features
-├── metrics/       JUnit listener and Karate hook that send test results to InfluxDB
+├── metrics/       what is sent to InfluxDB: test results (JUnit listener, Karate hook), API latency (REST Assured filter), UI actions (WebDriver listener)
 ├── stand/         ToolshopStand (MariaDB + API in Testcontainers) and the listener that starts it for -Dtestcontainers=true
 └── tags/          @Smoke, @Regression, @Db and @KnownBug meta-annotations
 src/test/resources
@@ -159,6 +163,7 @@ src/test/resources
 └── karate-config.js  global Karate config: apiUrl from config.Config
 src/perf
 ├── java/perf/     Gatling simulations (compiled only with -Pperf)
+├── java/metrics/  GatlingReportPublisher: statistics of the Gatling report → InfluxDB
 └── resources/     users.csv feeder, logback config (failed requests are logged in full)
 src/lambda                         TestRunnerHandler: the API tests as a Lambda (-Plambda), assembly of the zip
 aws-lambda/                        results-parser Lambda (own Maven project): Allure results → summary.json + CloudWatch
@@ -173,7 +178,7 @@ k8s/base, k8s/overlays/ci          the Toolshop stand in Kubernetes (Kustomize)
 .github/workflows/aws-deploy.yml   AWS stack in a real account, by hand (run / deploy / destroy)
 .github/workflows/eks-grid.yml     UI tests in Selenium Grid on EKS, by hand (run / deploy / destroy) + scheduled cleanup
 .github/actions/                   composite actions: toolshop-stand, k8s-stand, video-browser, kind-grid, eks-destroy, run-tests
-monitoring/                        Grafana data source and the "Test metrics" dashboard
+monitoring/                        Grafana: local data source and "Test metrics" dashboard, cloud/ with the Grafana Cloud dashboards
 docker-compose.monitoring.yml      InfluxDB 2 + Grafana for test metrics
 docker-compose.video.yml           Chrome in Docker with per-session video recording
 ```
@@ -209,6 +214,7 @@ Copy `.env.example` to `.env` and fill it in.
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | admin account for admin-only endpoints |
 | `PERF_USER_PASSWORD` | password of the seeded users used by Gatling |
 | `INFLUX_URL` / `INFLUX_TOKEN` / `INFLUX_ORG` / `INFLUX_BUCKET` | optional: InfluxDB that receives test results for Grafana (see **Test metrics in Grafana** below) |
+| `INFLUX_PERF_BUCKET` | optional: bucket of the Gatling statistics, default `perf` |
 | `DB_URL` / `DB_USER` / `DB_PASSWORD` | database of the stand for the `@Db` checks; URL and user default to `jdbc:mysql://localhost:3306/toolshop` and `user`, the password has no default |
 | `INFLUX_ADMIN_PASSWORD` | password of the local InfluxDB admin, 8+ characters |
 
@@ -373,16 +379,37 @@ The HTML report is written to `target/gatling/<simulation>-<timestamp>/index.htm
 Failed requests are logged with their request, response and session; add `-DhttpLog=TRACE` to log every
 request, `-DhttpLog=OFF` to log none.
 
+With InfluxDB configured, the statistics of the newest report can be sent to the **Performance** dashboard
+(see below):
+
+```bash
+mvn -Pperf exec:java -Dgatling.simulationClass=perf.CheckoutSimulation -Dprofile=load
+```
+
 ## 📈 Test metrics in Grafana
 
 Allure shows one run in detail; Grafana shows how the suite behaves over weeks: pass rate, test time and
-flaky tests. Every test result goes to InfluxDB 2, and the dashboard **Test metrics** reads it from there.
+flaky tests, and how fast the API and the UI are. The tests write to InfluxDB, and Grafana reads it from there.
 
 ```mermaid
 flowchart LR
-  tests["mvn test<br/>JUnit listener + Karate hook"] -- "line protocol, one request per run" --> influx[("InfluxDB 2<br/>:8086")]
-  influx --> grafana["Grafana :3000<br/>dashboard Test metrics"]
+  tests["mvn test<br/>JUnit listener, Karate hook,<br/>REST Assured filter, WebDriver listener"] -- "bucket tests" --> influx[("InfluxDB")]
+  gatling["mvn -Pperf exec:java<br/>Gatling report publisher"] -- "bucket perf" --> influx
+  influx --> grafana["Grafana dashboards"]
 ```
+
+### Dashboards
+
+| Dashboard | What it answers | Where |
+| --- | --- | --- |
+| [Test metrics](monitoring/grafana/dashboards/test-metrics.json) | pass rate, failed, flaky and slowest tests by suite | local Grafana, provisioned from the repository |
+| [API latency](monitoring/grafana/cloud/api-latency.json) | p50 / p95 / p99 of every endpoint, the last run against a baseline of `main`, slowest requests, 5xx | Grafana Cloud |
+| [UI tests](monitoring/grafana/cloud/ui-tests.json) | which Page Object methods and pages got slower, browser start time, where UI tests break and with which exception | Grafana Cloud |
+| [Performance](monitoring/grafana/cloud/performance.json) | Gatling runs: percentiles, throughput, errors and assertions, the last run against a baseline of `main` | Grafana Cloud |
+
+The baseline is the median of the last runs of `main`, so one slow run does not move it. The dashboards in
+`cloud/` query InfluxDB 3 with SQL, so they do not work with the local InfluxDB 2; to import them into another
+Grafana, replace the data source `uid` with your own.
 
 ### Run it locally
 
@@ -432,13 +459,19 @@ mvn clean test
 - **Flaky tests.** A Surefire rerun goes through the listener again and is written as `attempt=2`. A test with
   a failed and a passed attempt in the same run (`run_id`: the GitHub Actions run id, or `local-<time>`) is flaky.
   The pass rate counts first attempts only, so a rerun does not hide a flaky test.
+- **API latency.** `metrics.ApiLatencyFilter` is part of the shared request specification and reports the time of
+  each REST Assured request by path template (`/brands/{id}`), so all ids of an endpoint make one series.
+- **UI metrics.** `metrics.UiActionListener` (a Selenium `WebDriverListener`) reports clicks, typing and page loads
+  with the Page Object method that made them; `metrics.UiMetricsExtension` adds browser start time and failures.
+- **Load metrics.** `metrics.GatlingReportPublisher` reads the finished Gatling report, so Grafana and the HTML
+  report show the same numbers.
 - **Never breaks a run.** Results are sent in one request after the test plan; an unreachable InfluxDB is
   logged as a warning.
 
-**In CI** the InfluxDB has to be reachable from the GitHub runners, for example InfluxDB Cloud with Grafana
-Cloud, or a server of your own. Add `INFLUX_URL`, `INFLUX_TOKEN`, `INFLUX_ORG` and `INFLUX_BUCKET` as
-repository secrets and pass them to the test jobs; `GITHUB_RUN_ID`, `GITHUB_REF_NAME` and `GITHUB_JOB`
-become the `run_id`, `branch` and `job` tags. Without the secrets CI runs as before.
+**In CI** the metrics go to InfluxDB Cloud. `ci.yml` needs two repository secrets, `INFLUX_URL` and
+`INFLUX_TOKEN` (with write access to the buckets `tests` and `perf`); the organization and the bucket are set in the
+workflow. `GITHUB_RUN_ID`, `GITHUB_REF_NAME`, `GITHUB_JOB` and `GITHUB_SHA` become the `run_id`, `branch`, `job` and
+`sha` tags. Without the secrets, for example in a pull request from a fork, nothing is sent and CI runs as before.
 
 ## ⚙️ CI/CD in GitHub Actions
 
@@ -481,8 +514,9 @@ flowchart LR
   fails the job, and the `run-tests` action lists the failed tests in the job summary. Only `perf-smoke` and
   the jobs against the public site are allowed to fail.
 - `perf-smoke` runs one customer through the checkout on the `sprint5-performance` stand with a relaxed
-  p95 threshold and uploads the Gatling report as an artifact. It guards against a broken scenario and
-  gross regressions; real measurements are made on a dedicated machine.
+  p95 threshold, uploads the Gatling report as an artifact and sends its statistics to Grafana. It runs only with
+  `scope: perf` and guards against a broken scenario and gross regressions; real measurements are made on a
+  dedicated machine.
 - Secrets live in repository secrets (`DOTENV_FILE`, `DOTENV_PUBLIC_FILE`: the content of a `.env`), never
   in the repository.
 
@@ -556,8 +590,8 @@ flowchart LR
   `kubectl port-forward`, authenticated by IAM.
 - **No keys in the cluster.** The recorders upload videos to S3 with the role of their service account (EKS Pod
   Identity); the nodes have no access to the bucket.
-- **Time:** about 30 minutes, of which the tests take 2: AWS needs 11-13 minutes to create the cluster and as
-  much to delete it.
+- **Time:** about 30 minutes, of which the tests took 2 (measured with 13 UI tests): AWS needs 11-13 minutes to
+  create the cluster and as much to delete it.
 - **Cost:** about 0.30 USD per run (control plane 0.10 USD/h, nodes about 0.10 USD/h each). A forgotten cluster
   would cost about 10 USD a day, so `destroy` is a separate job that also runs after a failure, a timeout or a
   cancel, looks for the cluster by name even if the state lost it, and every 6 hours a scheduled run removes a
@@ -623,7 +657,7 @@ DLQ depth. Metrics are grouped by hour, and only the API suite runs in AWS, so t
 
 | Workflow | When | Where | What it checks |
 | --- | --- | --- | --- |
-| [`aws.yml`](.github/workflows/aws.yml) | every pull request that touches `infra/`, `aws-lambda/`, `src/lambda/` | LocalStack in the GitHub runner, `tflocal` | `terraform fmt` and `validate`, apply, the S3 → SQS → parser chain on fixed fixtures (exact counts), a full Step Functions run against a Toolshop stand on the same runner |
+| [`aws.yml`](.github/workflows/aws.yml) | every pull request that touches `infra/`, `aws-lambda/`, `src/lambda/`, `pom.xml` or the workflow itself | LocalStack in the GitHub runner, `tflocal` | `terraform fmt` and `validate`, apply, the S3 → SQS → parser chain on fixed fixtures (exact counts), a full Step Functions run against a Toolshop stand on the same runner |
 | [`aws-deploy.yml`](.github/workflows/aws-deploy.yml) | by hand: `run`, `deploy` or `destroy` | a real AWS account, `eu-north-1` | the same Terraform with remote state in S3; the smoke suite runs against the public Toolshop; `run` destroys the stack at the end, even after a failure |
 
 The Terraform code is the same in both: LocalStack differs only by `tflocal` endpoints, `x86_64` Lambdas
@@ -637,7 +671,7 @@ The Terraform code is the same in both: LocalStack differs only by `tflocal` end
   carry the permissions boundary `aqa-service-boundary`, so a Lambda role can never do more than the test
   pipeline needs, and the deploy role cannot change itself (explicit deny).
 - **Bootstrap apart.** [`infra/bootstrap`](infra/bootstrap/README.md) (state bucket, OIDC provider, deploy
-  role, boundary) is applied once from a laptop with an IAM Identity Center session.
+  role, boundary) is applied by hand from a laptop with a short-lived session, not with access keys.
 - Test accounts come from the `DOTENV_FILE` secret into a Terraform variable and are masked in the logs.
 
 ### Cost
@@ -657,7 +691,7 @@ Why the framework is built the way it is, and what each choice costs.
 | **Redis cache in the CI stand** instead of the file cache | the file store was the root cause of flaky 500 and 401 responses: a product write flushed the whole cache folder while other requests used it | one more container, and a stand that differs from the default Toolshop setup (it now matches the public site) |
 | **GitHub Actions** (moved from GitLab CI) | free runners for a public repository, check runs on pull requests, OIDC to AWS, GitHub Pages for Allure | vendor lock-in to workflow YAML; composite actions keep the duplication down |
 | **Failed test = red job**, one Surefire rerun | a pass on rerun is reported as flaky and stays visible in Allure and Grafana; a test that still fails blocks the merge | a real flaky test blocks merges until it is fixed, which is the point |
-| **Known bugs as skipped tests** (`@KnownBug`) | 35 Toolshop bugs are documented in the code; the pipeline is green only when nothing *new* broke | skipped tests must be revisited when the application is fixed |
+| **Known bugs as skipped tests** (`@KnownBug`) | 34 Toolshop bugs are documented in the code; the pipeline is green only when nothing *new* broke | skipped tests must be revisited when the application is fixed |
 | **Allure on GitHub Pages, a folder per branch** | a report link for every branch without a report server | the `gh-pages` branch grows; history is kept in the Actions cache, which can be evicted |
 | **InfluxDB Cloud + Grafana Cloud** for metrics in CI (InfluxDB 2 + Grafana in Docker locally) | GitHub runners need a public endpoint, and free tiers are enough for test metrics | the cloud InfluxDB is version 3 with SQL, so cloud dashboards use SQL and the local one uses Flux |
 | **Own Gatling collector** instead of Graphite → Telegraf | Gatling 3.12+ dropped the Graphite writer; percentiles per request are pushed after the simulation | metrics come at the end of a run, not live during it |
@@ -665,7 +699,7 @@ Why the framework is built the way it is, and what each choice costs.
 | **`run.json` marker** as the trigger | the parser starts once, when all suites are done, not on each of hundreds of result files | the marker must be written last; Step Functions does that |
 | **Tests inside a Lambda** instead of a container on ECS | no cluster to run, pay per run; the same JUnit tests, no rewrite | 15-minute limit and a 53 MB package deployed through S3; long or UI suites do not fit |
 | **LocalStack on every pull request**, real AWS by hand | infra changes are tested for free and without credentials; the real account sees only reviewed code | LocalStack differs in details (e.g. how `s3:putObject` stores a body), so the parser handles both; ECR is not in the LocalStack Hobby plan, so the Lambdas are zip packages |
-| **Selenium Grid in kind** for CI, the default browser still a Docker container | the Helm chart and values are tested for free on every run and move to EKS unchanged; parallel UI tests with a browser pod and a video per session | the cluster adds ~2 minutes to the job, so for 13 UI tests it is not faster than one container yet; it pays off as the UI suite grows |
+| **Selenium Grid in kind** for CI, the default browser still a Docker container | the Helm chart and values are tested for free on every run and move to EKS unchanged; parallel UI tests with a browser pod and a video per session | the cluster adds ~2 minutes to the job, so with the 13 UI tests it was measured on it was not faster than one container; it pays off as the UI suite grows |
 | **Stand outside the cluster, socat sidecar in the browser pod** | the same stand action as every other job, and no change to tests or to the Angular build, which calls the API on `localhost:8091` | one extra container per browser pod; the runner's IP on the kind network is looked up at install time |
 | **EKS cluster per run**, the stand inside it | the production-like way to run a Grid, for the price of a coffee per ten runs; no idle cost | creating and deleting the cluster takes longer than the tests, so it is started by hand and kind stays the everyday Grid |
 | **Public subnets and `port-forward`** in EKS instead of NAT and a load balancer | cheaper, faster to create, and the Hub is never on the internet | tests go through the Kubernetes API, which is fine for a few sessions, not for hundreds |
@@ -683,7 +717,7 @@ mvn clean test -Dgroups=known-bug -DknownBugs=true   # REST Assured tests of kno
 mvn clean test -Dgroups=karate -DknownBugs=true      # Karate features, @known-bug scenarios included
 ```
 
-35 bugs found so far:
+34 bugs found so far:
 
 <details>
 <summary>Show the list</summary>
@@ -720,17 +754,16 @@ mvn clean test -Dgroups=karate -DknownBugs=true      # Karate features, @known-b
 | POST /messages/{unknown id}/reply returns 500 instead of 404 | `MessagesWriteTest` |
 | PUT /messages/{id}/status works for any logged-in user (expected 403 for a non-admin) | `MessagesWriteTest` |
 | POST /payment/check accepts an unknown or missing payment method with 200 | `PaymentCheckTest` |
-| GET /products/{unknown id}/related returns 500 instead of 404 | `ProductsReadTest` |
+| GET /products/{unknown id}/related returns 500 instead of 404 | `ProductsReadTest`, `products.feature` |
 | The stand lets a customer change product specs (expected 403) | `ProductSpecsWriteTest` |
 | POST /products/{unknown id}/specs returns 500 instead of 404 | `ProductSpecsWriteTest` |
 | GET /reports/total-sales-of-years?years=abc returns 500 (TypeError), expected 4xx | `ReportsTest` |
-| GET /products/{unknown id}/related returns 500 instead of 404 (Karate) | `products.feature` |
 
 </details>
 
 ## 📐 Conventions
 
-- Conventional commits (`feat:`, `fix:`, `test:`, `docs:`...), feature branches, squash pull requests.
+- Conventional commits (`feat:`, `fix:`, `test:`, `docs:`...), feature branches, pull requests to `main`.
 - Every test is independent and can run alone or in parallel.
 - Tests are tagged `api` / `ui` through their base classes and `@Smoke` / `@Regression` per test;
   the Karate runner also has `karate`.
