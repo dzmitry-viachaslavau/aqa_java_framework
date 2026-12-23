@@ -59,4 +59,9 @@ public class Header extends BasePage {
     wait.until(ExpectedConditions.urlContains("/contact"));
     return new ContactPage();
   }
+
+  @Step("Read the user name in the header")
+  public String getUserName() {
+    return wait.until(ExpectedConditions.visibilityOfElementLocated(MENU)).getText();
+  }
 }

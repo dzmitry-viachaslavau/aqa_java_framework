@@ -83,4 +83,13 @@ public class UsersClient {
         .when()
         .post("users/forgot-password");
   }
+
+  @Step("Get the current user")
+  public Response me(@Param(mode = Mode.MASKED) String token) {
+    return given()
+        .spec(spec)
+        .auth().oauth2(token)
+        .when()
+        .get("/users/me");
+  }
 }
