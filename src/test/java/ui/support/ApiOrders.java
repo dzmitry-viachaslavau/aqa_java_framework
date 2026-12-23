@@ -1,6 +1,7 @@
 package ui.support;
 
 import api.base.AuthTokens;
+import api.client.BrandsClient;
 import api.client.CartsClient;
 import api.client.InvoicesClient;
 import api.client.PostcodeClient;
@@ -8,11 +9,14 @@ import api.client.ProductsClient;
 import api.client.RegisterUserClient;
 import api.model.requests.CartItemRequest;
 import api.model.requests.InvoiceRequest;
+import api.model.requests.ProductRequest;
 import api.model.requests.UserRequest;
+import api.model.responses.Brand;
 import api.model.responses.InvoiceResponse;
 import api.model.responses.PostcodeLookupResponse;
 import api.model.responses.ProductPage;
 import api.model.responses.ProductResponse;
+import helpers.BrandRequestFactory;
 import helpers.InvoiceRequestFactory;
 import helpers.ProductRequestFactory;
 import helpers.UserRequestFactory;
@@ -20,6 +24,7 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 
 import java.util.Map;
+import java.util.function.UnaryOperator;
 
 import static api.base.BaseApiTest.SPEC;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -65,12 +70,38 @@ public final class ApiOrders {
    */
   @Step("Create a product in stock through the API")
   public static ProductResponse createProduct() {
+    return createProduct(request -> request);
+  }
+
+  /**
+   * Creates a product like {@link #createProduct()}, with some fields changed, e.g.
+   * {@code createProduct(request -> request.withStock(0))}.
+   *
+   * @param changes what to change in the request of a product in stock
+   * @return the created product
+   */
+  @Step("Create a product with changed fields through the API")
+  public static ProductResponse createProduct(UnaryOperator<ProductRequest> changes) {
     ProductsClient products = new ProductsClient(SPEC);
     ProductResponse template = products.getProducts(1).as(ProductPage.class).data().get(0);
-    Response response = products.create(
-        ProductRequestFactory.valid(template).withStock(PRODUCT_STOCK), AuthTokens.admin());
+    ProductRequest request =
+        changes.apply(ProductRequestFactory.valid(template).withStock(PRODUCT_STOCK));
+    Response response = products.create(request, AuthTokens.admin());
     assertThat(response.statusCode()).as("precondition: create a product").isEqualTo(201);
     return response.as(ProductResponse.class);
+  }
+
+  /**
+   * Creates a brand with a unique name.
+   *
+   * @return the created brand
+   */
+  @Step("Create a brand through the API")
+  public static Brand createBrand() {
+    Response response =
+        new BrandsClient(SPEC).create(BrandRequestFactory.valid(), AuthTokens.admin());
+    assertThat(response.statusCode()).as("precondition: create a brand").isEqualTo(201);
+    return response.as(Brand.class);
   }
 
   /**

@@ -2,10 +2,14 @@ package pages.checkout;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import pages.BasePage;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * First step of the checkout: the cart ({@code /checkout}) with the products, their quantities and
@@ -26,6 +30,20 @@ public class CartPage extends BasePage {
           + "and normalize-space(translate(., ' ', ' '))='%s']]";
 
   private static final By PROCEED_TO_SIGN_IN = By.cssSelector("[data-test='proceed-1']");
+
+  private static final By TOTAL = By.cssSelector("[data-test='cart-total']");
+
+  private static final By PRODUCT_TITLE = By.cssSelector("[data-test='product-title']");
+
+  private static final By EMPTY_CART_MESSAGE = By.cssSelector("app-cart p");
+
+  private static By row(String title) {
+    return By.xpath(String.format(ROW_BY_TITLE, title));
+  }
+
+  private static By deleteButton(String title) {
+    return By.xpath(String.format(ROW_BY_TITLE, title) + "//a[contains(@class, 'btn-danger')]");
+  }
 
   private static By quantityInput(String title) {
     return By.xpath(String.format(ROW_BY_TITLE, title) + "//input[@data-test='product-quantity']");
@@ -94,5 +112,90 @@ public class CartPage extends BasePage {
   public CheckoutSignInPage proceedToSignIn() {
     wait.until(ExpectedConditions.elementToBeClickable(PROCEED_TO_SIGN_IN)).click();
     return new CheckoutSignInPage();
+  }
+
+  /**
+   * Reads the total of the whole cart.
+   *
+   * @return total without the currency sign
+   */
+  @Step("Read the total of the cart")
+  public BigDecimal getTotal() {
+    return new BigDecimal(
+        wait.until(ExpectedConditions.visibilityOfElementLocated(TOTAL))
+            .getText().replace("$", "").replace(",", "").trim());
+  }
+
+  /**
+   * Reads the names of all products in the cart right now; does not wait.
+   *
+   * @return product names in the order of the cart
+   */
+  @Step("Read the names of the products in the cart")
+  public List<String> getProductTitles() {
+    return driver.findElements(PRODUCT_TITLE).stream()
+        .map(title -> title.getText().replace('\u00a0', ' ').trim())
+        .toList();
+  }
+
+  /**
+   * Types a new quantity of a product and waits until the cart is loaded again with it.
+   *
+   * <p>The field is not cleared with {@code clear()}: that alone fires a change event, and the
+   * page saves the quantity 1 before the new one is typed. The page redraws the lines after it has
+   * read the cart back, so the old line going stale means the new totals are shown.
+   *
+   * @param title    product name, as shown in the cart
+   * @param quantity new quantity
+   * @return this page, to allow chaining
+   */
+  @Step("Change the quantity of '{title}' to {quantity}")
+  public CartPage changeQuantity(String title, int quantity) {
+    WebElement input =
+        wait.until(ExpectedConditions.elementToBeClickable(quantityInput(title)));
+    int length = input.getDomProperty("value").length();
+    // both keys: the caret may stand before or after the old number
+    input.sendKeys(
+        Keys.BACK_SPACE.toString().repeat(length) + Keys.DELETE.toString().repeat(length)
+            + quantity + Keys.TAB);
+    wait.until(ExpectedConditions.stalenessOf(input));
+    return this;
+  }
+
+  /**
+   * Removes a product from the cart and waits until the cart is loaded again without it.
+   *
+   * @param title product name, as shown in the cart
+   * @return this page, to allow chaining
+   */
+  @Step("Remove '{title}' from the cart")
+  public CartPage removeProduct(String title) {
+    WebElement row = wait.until(ExpectedConditions.visibilityOfElementLocated(row(title)));
+    wait.until(ExpectedConditions.elementToBeClickable(deleteButton(title))).click();
+    wait.until(ExpectedConditions.stalenessOf(row));
+    return this;
+  }
+
+  /**
+   * Reads the text shown instead of the table when the cart is empty, waiting until it is visible.
+   *
+   * @return message text
+   */
+  @Step("Read the message of the empty cart")
+  public String getEmptyCartMessage() {
+    return wait.until(ExpectedConditions.visibilityOfElementLocated(EMPTY_CART_MESSAGE))
+        .getText().trim();
+  }
+
+  /**
+   * Returns the id of the cart, which the page keeps in the session storage, for the cleanup
+   * through the API.
+   *
+   * @return cart id
+   */
+  @Step("Read the id of the cart")
+  public String getCartId() {
+    return (String) ((JavascriptExecutor) driver)
+        .executeScript("return sessionStorage.getItem('cart_id');");
   }
 }

@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 import pages.HomePage;
 import pages.LoginPage;
 import pages.model.ProductCard;
-import ui.support.ApiOrders;
 import ui.support.TestCustomer;
 
 import java.math.BigDecimal;
@@ -16,9 +15,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
 
-public class ProductSearchTest extends BaseUITest {
-  private String createdProductId;
-  private String createdCustomerId;
+public class ProductSearchTest extends BaseCatalogueUiTest {
 
   @Test
   @DisplayName("[UI]. Toolshop. Search: a customer finds a product by its name")
@@ -29,9 +26,8 @@ public class ProductSearchTest extends BaseUITest {
       4. Verify exactly one product is found, with the name and the price it was created with.
       """)
   void searchProductTest() {
-    TestCustomer customer = ApiOrders.registerCustomer();
-    ProductResponse product = ApiOrders.createProduct();
-    createdProductId = product.id();
+    TestCustomer customer = registerCustomer();
+    ProductResponse product = createProduct();
     String productTitle = product.name();
     BigDecimal expectedPrice = BigDecimal.valueOf(product.price());
 
@@ -50,7 +46,6 @@ public class ProductSearchTest extends BaseUITest {
         () -> assertThat(card.name())
             .as("product name on the card")
             .isEqualTo(productTitle),
-        () -> assertThat(card.price()),
         () -> assertThat(card.price())
             .as("price of '%s' on the card", productTitle)
             .isEqualByComparingTo(expectedPrice));
