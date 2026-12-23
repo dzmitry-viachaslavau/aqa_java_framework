@@ -1,0 +1,18 @@
+POST http://localhost:8091/brands
+HTTP/1.1 422 Unprocessable Content
+Time: 46 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Wed, 23 Dec 2026 23:13:15 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "slug": [
+        "The slug field must not be greater than 120 characters."
+    ]
+}
