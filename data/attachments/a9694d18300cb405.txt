@@ -1,0 +1,27 @@
+GET http://localhost:8091/messages/01majnj90c6w56jfzs1cywfh9q
+HTTP/1.1 200 OK
+Time: 60 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Thu, 24 Dec 2026 00:00:12 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01majnj90c6w56jfzs1cywfh9q",
+    "user_id": null,
+    "name": "AQA Tester",
+    "email": "aqa-949dadc2-ae3c-4563-bd10-f948e81e2870@example.com",
+    "subject": "AQA aqaeb00ea745cbb",
+    "message": "Message sent by an API test",
+    "status": "NEW",
+    "created_at": "2026-12-24 00:00:12",
+    "user": null,
+    "replies": [
+        
+    ]
+}
