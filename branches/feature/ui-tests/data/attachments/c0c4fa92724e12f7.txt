@@ -1,0 +1,21 @@
+PUT http://localhost:8091/messages/01majnjcy35neb5qycskhb3w4b/status
+HTTP/1.1 422 Unprocessable Content
+Time: 49 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Thu, 24 Dec 2026 00:00:16 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The status field is required.",
+    "errors": {
+        "status": [
+            "The status field is required."
+        ]
+    }
+}

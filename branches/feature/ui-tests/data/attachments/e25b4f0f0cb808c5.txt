@@ -1,0 +1,29 @@
+POST http://localhost:32770/users/register
+HTTP/1.1 201 Created
+Time: 452 ms
+
+Host: localhost:32770
+Connection: close
+Content-Type: application/json
+Cache-Control: no-cache, private
+Date: Wed, 23 Dec 2026 23:58:52 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "first_name": "Elena",
+    "last_name": "Novak",
+    "phone": "0987654321",
+    "dob": "1968-08-26",
+    "email": "user-b6e97aee-a5b4-4fe2-948f-5e2680cf1488@example.com",
+    "id": "01majnftwfq5rtxmhdqb34yk4v",
+    "created_at": "2026-12-23 23:58:52",
+    "address": {
+        "street": "Main street",
+        "house_number": "12",
+        "city": "Vienna",
+        "state": "Vienna",
+        "country": "AT",
+        "postal_code": "1010"
+    }
+}

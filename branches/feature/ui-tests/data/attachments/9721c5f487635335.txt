@@ -1,0 +1,57 @@
+GET http://localhost:8091/carts/01majnjrp7ykg1hawsaz5ky9zd
+HTTP/1.1 200 OK
+Time: 66 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Thu, 24 Dec 2026 00:00:29 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01majnjrp7ykg1hawsaz5ky9zd",
+    "additional_discount_percentage": null,
+    "lat": null,
+    "lng": null,
+    "cart_items": [
+        {
+            "id": "01majnjsjkbge0s35p98rb7sar",
+            "quantity": 1,
+            "discount_percentage": null,
+            "cart_id": "01majnjrp7ykg1hawsaz5ky9zd",
+            "product_id": "01majnjs34mbaj03v478hs6q4b",
+            "product": {
+                "id": "01majnjs34mbaj03v478hs6q4b",
+                "name": "aqae655e6c6651c Hammer",
+                "description": "Product created by an API test",
+                "price": 13.22,
+                "is_location_offer": false,
+                "is_rental": false,
+                "co2_rating": null,
+                "in_stock": false,
+                "is_eco_friendly": false
+            }
+        },
+        {
+            "id": "01majnjsmyzp1ff8cmp9eaz75j",
+            "quantity": 4,
+            "discount_percentage": null,
+            "cart_id": "01majnjrp7ykg1hawsaz5ky9zd",
+            "product_id": "01majnjsfet1hpfpbtk4nc5qww",
+            "product": {
+                "id": "01majnjsfet1hpfpbtk4nc5qww",
+                "name": "aqa88f0b40c3f69 Hammer",
+                "description": "Product created by an API test",
+                "price": 59,
+                "is_location_offer": false,
+                "is_rental": false,
+                "co2_rating": null,
+                "in_stock": false,
+                "is_eco_friendly": false
+            }
+        }
+    ]
+}

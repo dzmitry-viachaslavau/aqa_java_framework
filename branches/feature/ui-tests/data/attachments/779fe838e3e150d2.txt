@@ -1,0 +1,73 @@
+GET http://localhost:8091/invoices/01majnjx80xgks2kkpbv76k4gf
+HTTP/1.1 200 OK
+Time: 23 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Thu, 24 Dec 2026 00:00:33 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "id": "01majnjx80xgks2kkpbv76k4gf",
+    "invoice_date": "2026-12-24 00:00:33",
+    "additional_discount_percentage": null,
+    "additional_discount_amount": 0,
+    "eco_discount_percentage": 0,
+    "eco_discount_amount": 0,
+    "invoice_number": "INV-2026000007",
+    "billing_street": "AQA aqab448fb69f37d street",
+    "billing_city": "Mokrzyska",
+    "billing_state": "lubuskie",
+    "billing_country": "PL",
+    "billing_postal_code": "54-610",
+    "subtotal": 244.92,
+    "total": 244.92,
+    "status": "AWAITING_FULFILLMENT",
+    "status_message": null,
+    "created_at": "2026-12-24T00:00:33.000000Z",
+    "user_id": "01majnjwyvrjpgxv96zjysswwz",
+    "invoicelines": [
+        {
+            "id": "01majnjx84rbnp8rranedt4qh3",
+            "invoice_id": "01majnjx80xgks2kkpbv76k4gf",
+            "product_id": "01majnjx355d4cers4bg7k04r2",
+            "unit_price": 81.64,
+            "quantity": 3,
+            "discount_percentage": null,
+            "discounted_price": null,
+            "product": {
+                "id": "01majnjx355d4cers4bg7k04r2",
+                "name": "aqa7673c11a9147 Hammer",
+                "description": "Product created by an API test",
+                "price": 81.64,
+                "co2_rating": null,
+                "is_rental": false,
+                "in_stock": false,
+                "is_eco_friendly": false,
+                "product_image": {
+                    "id": "01MAJNFMYSQN1E1XNKR8Z5KG33",
+                    "by_name": "Helinton Fantin",
+                    "by_url": "https://unsplash.com/@fantin"
+                },
+                "category": {
+                    "id": "01MAJNFMYMV6B3WZF4GY5P210K",
+                    "name": "Pliers"
+                },
+                "brand": {
+                    "id": "01MAJNFMR5A8VTXSJ1SKC0EWM6",
+                    "name": "ForgeFlex Tools"
+                }
+            }
+        }
+    ],
+    "payment": {
+        "payment_method": "cash-on-delivery",
+        "payment_details": [
+            
+        ]
+    }
+}
