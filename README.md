@@ -54,7 +54,7 @@ the application in every job and runs on every pull request.
 | --- | --- |
 | 🔌 **API** | ~330 test methods (about 550 cases with parameters) in 29 classes across 14 resources: users, products, carts, invoices, payment, reports... |
 | 🥋 **Karate** | readable `.feature` regression and contract checks of `/status`, `/users/login`, `/products`, `/brands`, `/categories` next to REST Assured |
-| 🖥️ **UI** | 25 end-to-end cases in Chrome: registration, login, product search, sorting and brand filter, cart, out-of-stock product, favorites, purchase through the checkout, invoice list and details, contact form |
+| 🖥️ **UI** | 32 end-to-end cases in Chrome: registration, login, profile and password change, product search, sorting, brand and category filters, pagination, product comparison, cart and its rental discount, out-of-stock product, favorites, messages, purchase through the checkout, invoice list and details, contact form |
 | 🚀 **Load** | Gatling simulations: a full customer journey with smoke / load / stress profiles, and probes that find where each endpoint degrades |
 | 📊 **Metrics** | test results, API response times, Selenium actions and Gatling statistics go to InfluxDB; four Grafana dashboards show pass rate, flaky tests, API latency, UI speed and load results over time |
 | ☁️ **AWS** | the API suite as a serverless pipeline: Step Functions, Lambda, S3, SQS, CloudWatch alarms; Terraform, tested in LocalStack on every pull request, deployed with GitHub OIDC |
@@ -147,7 +147,7 @@ src/main/java
 ├── config/        Config (settings from -D / env / .env), DriverFactory (local, headless or remote Chrome)
 ├── api/client/    one client per API resource, built on a shared RequestSpecification
 ├── api/model/     requests/ and responses/ DTOs
-├── pages/         Page Objects: home, login, registration, product, favorites, account, invoices, contact, checkout/ steps, components/
+├── pages/         Page Objects: home, login, registration, product, comparison, favorites, account, profile, invoices, messages, contact, checkout/ steps, components/
 ├── db/            DbClient (read-only JDBC + Allure attachments), RowMapper, dao/ with one DAO and row record per table
 ├── helpers/       factories of valid test data (users, products, invoices, payments...)
 └── enums/         payment methods, contact subjects, product sort orders

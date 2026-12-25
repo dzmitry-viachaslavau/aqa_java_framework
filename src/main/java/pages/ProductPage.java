@@ -22,6 +22,8 @@ public class ProductPage extends BasePage {
   private static final By QUANTITY = By.cssSelector("[data-test='quantity']");
   private static final By OUT_OF_STOCK = By.cssSelector("[data-test='out-of-stock']");
   private static final By ADD_TO_FAVORITES = By.cssSelector("[data-test='add-to-favorites']");
+  private static final By ADD_TO_COMPARE = By.cssSelector("[data-test='add-to-compare']");
+  private static final By COMPARE_LINK = By.cssSelector("[data-test='compare-link']");
   private static final By CART = By.cssSelector("[data-test='nav-cart']");
   private static final By PRICE = By.cssSelector("[data-test='unit-price']");
 
@@ -127,6 +129,30 @@ public class ProductPage extends BasePage {
   public ProductPage addToFavorites() {
     wait.until(ExpectedConditions.elementToBeClickable(ADD_TO_FAVORITES)).click();
     return this;
+  }
+
+  /**
+   * Clicks "Compare", which adds this product to the comparison. The selection is kept for the
+   * browser tab, so it survives opening another product.
+   *
+   * @return this page, to allow chaining
+   */
+  @Step("Add the product to the comparison")
+  public ProductPage addToComparison() {
+    wait.until(ExpectedConditions.elementToBeClickable(ADD_TO_COMPARE)).click();
+    return this;
+  }
+
+  /**
+   * Clicks "Compare Now" in the bar at the bottom. The product page shows the bar only when at
+   * least two products are selected.
+   *
+   * @return the comparison page
+   */
+  @Step("Open the comparison")
+  public ComparisonPage openComparison() {
+    wait.until(ExpectedConditions.elementToBeClickable(COMPARE_LINK)).click();
+    return new ComparisonPage();
   }
 
   /**

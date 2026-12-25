@@ -8,6 +8,8 @@ import pages.BasePage;
 import pages.ContactPage;
 import pages.FavoritesPage;
 import pages.InvoicesPage;
+import pages.MessagesPage;
+import pages.ProfilePage;
 
 import java.util.List;
 
@@ -24,6 +26,10 @@ public class Header extends BasePage {
   private static final By MY_INVOICES = By.cssSelector("[data-test='nav-my-invoices']");
   /** "My favorites" item of the user menu. */
   private static final By MY_FAVORITES = By.cssSelector("[data-test='nav-my-favorites']");
+  /** "My profile" item of the user menu. */
+  private static final By MY_PROFILE = By.cssSelector("[data-test='nav-my-profile']");
+  /** "My messages" item of the user menu. */
+  private static final By MY_MESSAGES = By.cssSelector("[data-test='nav-my-messages']");
   /** Number on the cart icon; the icon is absent while the cart is empty. */
   private static final By CART_QUANTITY = By.cssSelector("[data-test='cart-quantity']");
   /** "Contact" link of the top bar; it is not inside the user menu. */
@@ -82,6 +88,30 @@ public class Header extends BasePage {
     selectMenuItem(MY_FAVORITES);
     wait.until(ExpectedConditions.urlContains("/account/favorites"));
     return new FavoritesPage();
+  }
+
+  /**
+   * Opens the user menu, clicks "My profile" and waits for the profile page.
+   *
+   * @return the profile page
+   */
+  @Step("Open the profile page from the user menu")
+  public ProfilePage openProfile() {
+    selectMenuItem(MY_PROFILE);
+    wait.until(ExpectedConditions.urlContains("/account/profile"));
+    return new ProfilePage();
+  }
+
+  /**
+   * Opens the user menu, clicks "My messages" and waits for the messages page.
+   *
+   * @return the messages page
+   */
+  @Step("Open the messages page from the user menu")
+  public MessagesPage openMessages() {
+    selectMenuItem(MY_MESSAGES);
+    wait.until(ExpectedConditions.urlContains("/account/messages"));
+    return new MessagesPage();
   }
 
   /**

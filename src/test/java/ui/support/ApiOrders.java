@@ -3,20 +3,24 @@ package ui.support;
 import api.base.AuthTokens;
 import api.client.BrandsClient;
 import api.client.CartsClient;
+import api.client.CategoriesClient;
 import api.client.InvoicesClient;
 import api.client.PostcodeClient;
 import api.client.ProductsClient;
 import api.client.RegisterUserClient;
 import api.model.requests.CartItemRequest;
+import api.model.requests.CategoryRequest;
 import api.model.requests.InvoiceRequest;
 import api.model.requests.ProductRequest;
 import api.model.requests.UserRequest;
 import api.model.responses.Brand;
+import api.model.responses.Category;
 import api.model.responses.InvoiceResponse;
 import api.model.responses.PostcodeLookupResponse;
 import api.model.responses.ProductPage;
 import api.model.responses.ProductResponse;
 import helpers.BrandRequestFactory;
+import helpers.CategoryRequestFactory;
 import helpers.InvoiceRequestFactory;
 import helpers.ProductRequestFactory;
 import helpers.UserRequestFactory;
@@ -102,6 +106,20 @@ public final class ApiOrders {
         new BrandsClient(SPEC).create(BrandRequestFactory.valid(), AuthTokens.admin());
     assertThat(response.statusCode()).as("precondition: create a brand").isEqualTo(201);
     return response.as(Brand.class);
+  }
+
+  /**
+   * Creates a category with a unique name.
+   *
+   * @param parentId id of the parent category, or {@code null} for a top-level category
+   * @return the created category
+   */
+  @Step("Create a category through the API")
+  public static Category createCategory(String parentId) {
+    CategoryRequest request = CategoryRequestFactory.valid().withParentId(parentId);
+    Response response = new CategoriesClient(SPEC).create(request, AuthTokens.admin());
+    assertThat(response.statusCode()).as("precondition: create a category").isEqualTo(201);
+    return response.as(Category.class);
   }
 
   /**
