@@ -1,0 +1,18 @@
+PATCH http://localhost:8091/brands/01maqqgvcqwez1qc6jy2bdq6em
+HTTP/1.1 422 Unprocessable Content
+Time: 48 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Fri, 25 Dec 2026 23:10:35 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "slug": [
+        "The slug field must only contain letters, numbers, dashes, and underscores."
+    ]
+}

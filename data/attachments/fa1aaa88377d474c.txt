@@ -1,0 +1,21 @@
+POST http://localhost:8091/carts/01maqqh4z70zvj74vy8ekqs2f6
+HTTP/1.1 422 Unprocessable Content
+Time: 34 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Fri, 25 Dec 2026 23:10:45 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "message": "The quantity field must be an integer.",
+    "errors": {
+        "quantity": [
+            "The quantity field must be an integer."
+        ]
+    }
+}
