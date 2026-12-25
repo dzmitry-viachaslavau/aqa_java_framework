@@ -1,0 +1,18 @@
+POST http://localhost:8091/messages/01maqqgeh04s6q2h98yf6b3dy3/attach-file
+HTTP/1.1 400 Bad Request
+Time: 144 ms
+
+Server: nginx
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Fri, 25 Dec 2026 23:10:21 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Content-Disposition
+
+{
+    "errors": [
+        "No file attached."
+    ]
+}
