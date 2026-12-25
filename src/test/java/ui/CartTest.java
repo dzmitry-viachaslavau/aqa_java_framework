@@ -100,6 +100,42 @@ class CartTest extends BaseCatalogueUiTest {
         .isEqualTo("The cart is empty. Nothing to display.");
   }
 
+  @Test
+  @DisplayName("[UI]. Toolshop. Cart: a rental with a regular product gives a 15% discount")
+  @Description("""
+      1. Create a regular product for $20 and a rental for $40 through the API (preconditions).
+      2. Add both to the cart and open the cart.
+      3. Verify the subtotal $60, the discount $9 and the total $51.
+      4. Remove the rental.
+      5. Verify there is no discount any more and the total is $20.
+      """)
+  void rentalWithRegularProductGivesDiscountTest() {
+    ProductResponse regular = createProduct(request -> request.withPrice(20.0));
+    ProductResponse rental =
+        createProduct(request -> request.withPrice(40.0).withRental(true));
+
+    CartPage cartPage = openCartWith(regular, rental);
+    assertAll(
+        () -> assertThat(cartPage.getSubtotal())
+            .as("subtotal of the cart")
+            .isEqualByComparingTo("60"),
+        () -> assertThat(cartPage.getDiscount())
+            .as("discount of the cart")
+            .isEqualByComparingTo("9"),
+        () -> assertThat(cartPage.getTotal())
+            .as("total of the cart")
+            .isEqualByComparingTo("51"));
+
+    cartPage.removeProduct(rental.name());
+    assertAll(
+        () -> assertThat(cartPage.hasDiscount())
+            .as("discount is shown without the rental")
+            .isFalse(),
+        () -> assertThat(cartPage.getTotal())
+            .as("total without the rental")
+            .isEqualByComparingTo("20"));
+  }
+
   /**
    * Adds 1 unit of each product to the cart and opens the cart.
    */

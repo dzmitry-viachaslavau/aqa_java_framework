@@ -2,10 +2,12 @@ package ui;
 
 import api.base.AuthTokens;
 import api.client.BrandsClient;
+import api.client.CategoriesClient;
 import api.client.ProductsClient;
 import api.client.UsersClient;
 import api.model.requests.ProductRequest;
 import api.model.responses.Brand;
+import api.model.responses.Category;
 import api.model.responses.ProductResponse;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
@@ -22,7 +24,8 @@ import java.util.function.UnaryOperator;
 import static api.base.BaseApiTest.SPEC;
 
 /**
- * Base class for UI tests that create their own products, brands and customers through the API.
+ * Base class for UI tests that create their own products, brands, categories and customers through
+ * the API.
  * Everything created with its methods is deleted after the test.
  */
 abstract class BaseCatalogueUiTest extends BaseUITest {
@@ -32,11 +35,13 @@ abstract class BaseCatalogueUiTest extends BaseUITest {
   private final List<String> createdCustomerIds = new ArrayList<>();
   private final List<String> createdProductIds = new ArrayList<>();
   private final List<String> createdBrandIds = new ArrayList<>();
+  private final List<String> createdCategoryIds = new ArrayList<>();
 
   /**
    * Deletes what the test created. The order matters: a customer is deleted with their favorites,
-   * and a product cannot be deleted while a favorite refers to it, nor a brand while a product
-   * does. A failed cleanup is logged and never fails a passed test.
+   * and a product cannot be deleted while a favorite refers to it, nor a brand or a category while
+   * a product does. Subcategories go before their parent. A failed cleanup is logged and never
+   * fails a passed test.
    */
   @AfterEach
   void deleteCreatedData() {
@@ -46,6 +51,9 @@ abstract class BaseCatalogueUiTest extends BaseUITest {
         () -> new ProductsClient(SPEC).delete(id, AuthTokens.admin())));
     createdBrandIds.forEach(id -> delete("/brands/" + id,
         () -> new BrandsClient(SPEC).delete(id, AuthTokens.admin())));
+    // created last is deleted first: a parent is always created before its subcategories
+    createdCategoryIds.reversed().forEach(id -> delete("/categories/" + id,
+        () -> new CategoriesClient(SPEC).delete(id, AuthTokens.admin())));
   }
 
   /**
@@ -98,5 +106,22 @@ abstract class BaseCatalogueUiTest extends BaseUITest {
     Brand brand = ApiOrders.createBrand();
     createdBrandIds.add(brand.id());
     return brand;
+  }
+
+  /**
+   * @return a new top-level category, deleted after the test
+   */
+  protected Category createCategory() {
+    return createSubcategory(null);
+  }
+
+  /**
+   * @param parentId id of the parent category
+   * @return a new category under the parent, deleted after the test
+   */
+  protected Category createSubcategory(String parentId) {
+    Category category = ApiOrders.createCategory(parentId);
+    createdCategoryIds.add(category.id());
+    return category;
   }
 }

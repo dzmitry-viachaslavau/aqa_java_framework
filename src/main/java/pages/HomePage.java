@@ -37,6 +37,16 @@ public class HomePage extends BasePage {
     return By.cssSelector("[data-test='brand-" + brandId + "']");
   }
 
+  private static By categoryCheckbox(String categoryId) {
+    return By.cssSelector("[data-test='category-" + categoryId + "']");
+  }
+
+  private static By pageLink(int page) {
+    return By.cssSelector("a.page-link[aria-label='Page-" + page + "']");
+  }
+
+  private static final By ACTIVE_PAGE = By.cssSelector(".page-item.active a.page-link");
+
   /**
    * Opens the home page and waits until the catalogue is loaded. Without this wait the answer with
    * the initial catalogue can arrive after a sort or a filter and overwrite its result.
@@ -75,6 +85,61 @@ public class HomePage extends BasePage {
     wait.until(ExpectedConditions.elementToBeClickable(brandCheckbox(brandId))).click();
     wait.until(ExpectedConditions.visibilityOfElementLocated(FILTER_COMPLETED));
     return this;
+  }
+
+  /**
+   * Ticks or unticks a category in the filter and waits until the products are filtered. A click on
+   * a top-level category does the same to all its subcategories.
+   *
+   * <p>For a top-level category the page does not mark the start of the filtering, so the wait is
+   * reliable only while no other filter was used on the page. A subcategory has no such limit.
+   *
+   * @param categoryId id of the category
+   * @return this page, to allow chaining
+   */
+  @Step("Toggle the category '{categoryId}' in the filter")
+  public HomePage toggleCategory(String categoryId) {
+    wait.until(ExpectedConditions.elementToBeClickable(categoryCheckbox(categoryId))).click();
+    wait.until(ExpectedConditions.visibilityOfElementLocated(FILTER_COMPLETED));
+    return this;
+  }
+
+  /**
+   * Checks right now whether a category is ticked in the filter; does not wait.
+   *
+   * @param categoryId id of the category
+   * @return {@code true} if the checkbox is ticked
+   */
+  @Step("Check whether the category '{categoryId}' is ticked")
+  public boolean isCategoryTicked(String categoryId) {
+    return driver.findElement(categoryCheckbox(categoryId)).isSelected();
+  }
+
+  /**
+   * Opens another page of the catalogue by its number and waits until its products are shown. The
+   * page number is highlighted before the products arrive, so the wait is for the old cards to go.
+   *
+   * @param page number of the page, not the one that is open
+   * @return this page, to allow chaining
+   */
+  @Step("Open page {page} of the catalogue")
+  public HomePage openCataloguePage(int page) {
+    WebElement oldCard = wait.until(ExpectedConditions.visibilityOfElementLocated(PRODUCT_CARD));
+    wait.until(ExpectedConditions.elementToBeClickable(pageLink(page))).click();
+    wait.until(ExpectedConditions.stalenessOf(oldCard));
+    wait.until(ExpectedConditions.visibilityOfElementLocated(PRODUCT_CARD));
+    return this;
+  }
+
+  /**
+   * Reads the number of the catalogue page that is highlighted in the pagination.
+   *
+   * @return page number, starting from 1
+   */
+  @Step("Read the number of the open catalogue page")
+  public int getActivePageNumber() {
+    return Integer.parseInt(
+        wait.until(ExpectedConditions.visibilityOfElementLocated(ACTIVE_PAGE)).getText().trim());
   }
 
   /**

@@ -33,6 +33,10 @@ public class CartPage extends BasePage {
 
   private static final By TOTAL = By.cssSelector("[data-test='cart-total']");
 
+  private static final By SUBTOTAL = By.cssSelector("[data-test='cart-subtotal']");
+
+  private static final By DISCOUNT = By.cssSelector("[data-test='cart-discount']");
+
   private static final By PRODUCT_TITLE = By.cssSelector("[data-test='product-title']");
 
   private static final By EMPTY_CART_MESSAGE = By.cssSelector("app-cart p");
@@ -124,6 +128,42 @@ public class CartPage extends BasePage {
     return new BigDecimal(
         wait.until(ExpectedConditions.visibilityOfElementLocated(TOTAL))
             .getText().replace("$", "").replace(",", "").trim());
+  }
+
+  /**
+   * Reads the price of the cart before the cart discount; shown only when there is a discount.
+   *
+   * @return subtotal without the currency sign
+   */
+  @Step("Read the subtotal of the cart")
+  public BigDecimal getSubtotal() {
+    return amount(SUBTOTAL);
+  }
+
+  /**
+   * Reads the amount of the cart discount, waiting until it is visible.
+   *
+   * @return discount as a positive number, without the minus and the currency sign
+   */
+  @Step("Read the discount of the cart")
+  public BigDecimal getDiscount() {
+    return amount(DISCOUNT);
+  }
+
+  /**
+   * Checks right now whether the cart shows a discount; does not wait.
+   *
+   * @return {@code true} if the discount line is present
+   */
+  @Step("Check whether the cart shows a discount")
+  public boolean hasDiscount() {
+    return !driver.findElements(DISCOUNT).isEmpty();
+  }
+
+  private BigDecimal amount(By locator) {
+    return new BigDecimal(
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator))
+            .getText().replaceAll("[^0-9.]", ""));
   }
 
   /**
